@@ -263,11 +263,9 @@ class SpeedIptvApp extends StatelessWidget {
     return MaterialApp(
       title: 'Speed iptv',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        brightness: Brightness.dark,
+      theme: baseTheme.copyWith(
         scaffoldBackgroundColor: const Color(0xFF1F1638),
         colorScheme: const ColorScheme.dark(primary: Color(0xFF22A7F0)),
-        fontFamily: GoogleFonts.cairo().fontFamily,
         textTheme: baseTheme.textTheme.apply(
           fontFamily: GoogleFonts.cairo().fontFamily,
           bodyColor: Colors.white,
@@ -426,20 +424,32 @@ class _HomeScreenState extends State<HomeScreen> {
         final data = jsonDecode(liveRes.body) as List;
         final List<IptvItem> l = [];
         final List<IptvItem> r = [];
+        final catNameMap = {for (var c in liveCats) c.id: c.name.toLowerCase()};
+
         for (final e in data) {
           final id = e['stream_id'].toString();
           final type = (e['stream_type'] ?? '').toString().toLowerCase();
           final catId = e['category_id']?.toString() ?? '0';
+          final nameLower = (e['name'] ?? '').toString().toLowerCase();
+          final catName = catNameMap[catId] ?? '';
+
+          final isRadio = type.contains('radio') ||
+              catName.contains('radio') ||
+              catName.contains('fm') ||
+              catName.contains('راديو') ||
+              nameLower.contains('radio') ||
+              nameLower.contains(' fm ');
+
           final item = IptvItem(
             id: 'live_$id',
             streamId: id,
             name: e['name'] ?? 'Channel',
             url: '$base/live/$username/$password/$id.ts',
             logo: e['stream_icon'] ?? '',
-            category: type.contains('radio') ? 'radio' : 'live',
+            category: isRadio ? 'radio' : 'live',
             categoryId: catId,
           );
-          if (item.category == 'radio') {
+          if (isRadio) {
             r.add(item);
           } else {
             l.add(item);
@@ -506,6 +516,7 @@ class _HomeScreenState extends State<HomeScreen> {
       if (res.statusCode == 200) {
         final lines = const LineSplitter().convert(res.body);
         final List<IptvItem> parsed = [];
+        final List<IptvItem> parsedRadio = [];
         final Map<String, IptvCategory> catMap = {};
         String currentName = '';
         String currentLogo = '';
@@ -523,18 +534,31 @@ class _HomeScreenState extends State<HomeScreen> {
             if (currentGroup.isEmpty) currentGroup = 'Other';
             catMap[currentGroup] = IptvCategory(id: currentGroup, name: currentGroup);
           } else if (line.startsWith('http')) {
-            parsed.add(IptvItem(
+            final grpLow = currentGroup.toLowerCase();
+            final nmLow = currentName.toLowerCase();
+            final isRadio = grpLow.contains('radio') ||
+                grpLow.contains('fm') ||
+                grpLow.contains('راديو') ||
+                nmLow.contains('radio') ||
+                nmLow.contains(' fm ');
+            final item = IptvItem(
               id: 'm3u_${c++}',
               name: currentName,
               url: line.trim(),
               logo: currentLogo,
-              category: 'live',
+              category: isRadio ? 'radio' : 'live',
               categoryId: currentGroup,
-            ));
+            );
+            if (isRadio) {
+              parsedRadio.add(item);
+            } else {
+              parsed.add(item);
+            }
           }
         }
         setState(() {
           liveList = parsed;
+          radioList = parsedRadio;
           liveCats = catMap.values.toList();
           isConnected = true;
           isLoading = false;
