@@ -18,23 +18,28 @@ const Map<String, Map<String, String>> kLang = {
   'ar': {
     'app': 'Speed iptv',
     'playlist': 'القائمة الحالية',
-    'no_server': 'لم يتم إضافة سيرفر',
-    'live': 'البث المباشر',
-    'films': 'الأفلام',
-    'series': 'المسلسلات',
-    'radio': 'الراديو',
+    'no_server': 'غير متصل',
+    'active': 'نشط',
+    'inactive': 'غير نشط',
+    'screens_used': 'من 2 شاشات قيد الاستخدام',
+    'live': 'بث مباشر',
+    'films': 'أفلام',
+    'series': 'مسلسلات',
+    'radio': 'راديو',
     'favorites': 'المفضلة',
     'channels': 'قناة',
     'films_c': 'فيلم',
     'series_c': 'مسلسل',
     'stations': 'محطة',
     'items': 'عنصر',
+    'saved': 'محفوظ',
     'refresh': 'تحديث',
-    'servers': 'السيرفرات',
+    'servers': 'المستخدمين والسيرفرات',
     'search': 'بحث',
-    'lang': 'اللغة',
-    'wallpapers': 'الخلفيات',
+    'lang_btn': 'العربية (AR)',
+    'wallpapers': 'الخلفية',
     'settings': 'الإعدادات',
+    'footer': 'Speed iptv هو مشغل وسائط لا يتضمن أي قنوات أو أفلام أو اشتراكات.',
     'add_server': 'إضافة مستخدم / سيرفر',
     'save_connect': 'حفظ واتصال',
     'cancel': 'إلغاء',
@@ -61,7 +66,10 @@ const Map<String, Map<String, String>> kLang = {
   'en': {
     'app': 'Speed iptv',
     'playlist': 'Current playlist',
-    'no_server': 'No server added',
+    'no_server': 'Not connected',
+    'active': 'Active',
+    'inactive': 'Inactive',
+    'screens_used': 'of 2 screens in use',
     'live': 'Live TV',
     'films': 'Films',
     'series': 'Series',
@@ -72,12 +80,14 @@ const Map<String, Map<String, String>> kLang = {
     'series_c': 'series',
     'stations': 'stations',
     'items': 'items',
+    'saved': 'Saved',
     'refresh': 'Refresh',
-    'servers': 'Playlists',
+    'servers': 'Users & Servers',
     'search': 'Search',
-    'lang': 'Language',
-    'wallpapers': 'Wallpapers',
+    'lang_btn': 'English (EN)',
+    'wallpapers': 'Wallpaper',
     'settings': 'Settings',
+    'footer': 'Speed iptv is a media player and does not include any channels, movies, or subscriptions.',
     'add_server': 'Add User / Server',
     'save_connect': 'Save & Connect',
     'cancel': 'Cancel',
@@ -104,7 +114,10 @@ const Map<String, Map<String, String>> kLang = {
   'nl': {
     'app': 'Speed iptv',
     'playlist': 'Huidige lijst',
-    'no_server': 'Geen server',
+    'no_server': 'Niet verbonden',
+    'active': 'Actief',
+    'inactive': 'Inactief',
+    'screens_used': 'van 2 schermen actief',
     'live': 'Live TV',
     'films': 'Films',
     'series': 'Series',
@@ -115,12 +128,14 @@ const Map<String, Map<String, String>> kLang = {
     'series_c': 'series',
     'stations': 'zenders',
     'items': 'items',
+    'saved': 'Opgeslagen',
     'refresh': 'Vernieuwen',
-    'servers': 'Afspeellijsten',
+    'servers': 'Gebruikers & Servers',
     'search': 'Zoeken',
-    'lang': 'Taal',
-    'wallpapers': 'Achtergronden',
+    'lang_btn': 'Nederlands (NL)',
+    'wallpapers': 'Achtergrond',
     'settings': 'Instellingen',
+    'footer': 'Speed iptv is een mediaspeler en bevat geen zenders, films of abonnementen.',
     'add_server': 'Server Toevoegen',
     'save_connect': 'Opslaan & Verbinden',
     'cancel': 'Annuleren',
@@ -147,7 +162,10 @@ const Map<String, Map<String, String>> kLang = {
   'tr': {
     'app': 'Speed iptv',
     'playlist': 'Mevcut liste',
-    'no_server': 'Sunucu eklenmedi',
+    'no_server': 'Bağlı değil',
+    'active': 'Aktif',
+    'inactive': 'Pasif',
+    'screens_used': 'ekrandan 0 kullanımda',
     'live': 'Canlı TV',
     'films': 'Filmler',
     'series': 'Diziler',
@@ -158,12 +176,14 @@ const Map<String, Map<String, String>> kLang = {
     'series_c': 'dizi',
     'stations': 'istasyon',
     'items': 'öğe',
+    'saved': 'Kayıtlı',
     'refresh': 'Yenile',
-    'servers': 'Listeler',
+    'servers': 'Kullanıcılar & Sunucular',
     'search': 'Ara',
-    'lang': 'Dil',
+    'lang_btn': 'Türkçe (TR)',
     'wallpapers': 'Arka Plan',
     'settings': 'Ayarlar',
+    'footer': 'Speed iptv bir medya oynatıcıdır, herhangi bir kanal, film veya abonelik içermez.',
     'add_server': 'Sunucu Ekle',
     'save_connect': 'Kaydet ve Bağlan',
     'cancel': 'İptal',
@@ -189,7 +209,7 @@ const Map<String, Map<String, String>> kLang = {
   },
 };
 
-// ======================= الخلفيات الداكنة الفخمة =======================
+// ======================= الخلفيات (الافتراضية بنفسجية مطابقة للصورة) =======================
 class AppWallpaper {
   final String name;
   final List<Color> colors;
@@ -197,14 +217,14 @@ class AppWallpaper {
 }
 
 const List<AppWallpaper> kWallpapers = [
-  AppWallpaper('Obsidian TV', [Color(0xFF05070D), Color(0xFF0B132B), Color(0xFF050A14)]),
-  AppWallpaper('Deep Space', [Color(0xFF090B1A), Color(0xFF1A103D), Color(0xFF060E1F)]),
-  AppWallpaper('Midnight Blue', [Color(0xFF040C1C), Color(0xFF0D253F), Color(0xFF051322)]),
-  AppWallpaper('Dark Aurora', [Color(0xFF081421), Color(0xFF113F67), Color(0xFF22163B)]),
-  AppWallpaper('Royal Velvet', [Color(0xFF12071E), Color(0xFF2C0F4A), Color(0xFF0B1021)]),
-  AppWallpaper('Emerald Dark', [Color(0xFF051614), Color(0xFF0B3530), Color(0xFF07131E)]),
-  AppWallpaper('Sunset Dark', [Color(0xFF1B0A16), Color(0xFF42152E), Color(0xFF161329)]),
-  AppWallpaper('macOS Sonoma', [Color(0xFF0E2A47), Color(0xFF0B5563), Color(0xFF1A2238)]),
+  AppWallpaper('Royal Purple', [Color(0xFF5D2D8A), Color(0xFF7B3FA0), Color(0xFF421E69)]),
+  AppWallpaper('Obsidian TV', [Color(0xFF070A12), Color(0xFF101935), Color(0xFF050810)]),
+  AppWallpaper('Midnight Blue', [Color(0xFF0A1D3D), Color(0xFF12366B), Color(0xFF071429)]),
+  AppWallpaper('Dark Aurora', [Color(0xFF0F2027), Color(0xFF203A43), Color(0xFF2C5364)]),
+  AppWallpaper('Velvet Rose', [Color(0xFF3E1338), Color(0xFF75265A), Color(0xFF240B24)]),
+  AppWallpaper('Emerald Dark', [Color(0xFF0A2E2A), Color(0xFF115E59), Color(0xFF061A1E)]),
+  AppWallpaper('Sunset Indigo', [Color(0xFF2E1A47), Color(0xFF8338EC), Color(0xFF3A0CA3)]),
+  AppWallpaper('Deep Carbon', [Color(0xFF111318), Color(0xFF1E222D), Color(0xFF0C0E12)]),
 ];
 
 class IptvCategory {
@@ -242,8 +262,8 @@ class SpeedIptvApp extends StatelessWidget {
       title: 'Speed iptv',
       debugShowCheckedModeBanner: false,
       theme: ThemeData.dark().copyWith(
-        scaffoldBackgroundColor: const Color(0xFF05070D),
-        colorScheme: const ColorScheme.dark(primary: Color(0xFF00B4FF)),
+        scaffoldBackgroundColor: const Color(0xFF421E69),
+        colorScheme: const ColorScheme.dark(primary: Color(0xFF22A7F0)),
       ),
       home: const HomeScreen(),
     );
@@ -259,8 +279,8 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   String lang = 'ar';
-  int wallpaperIndex = 0;
-  double bgDim = 0.25;
+  int wallpaperIndex = 0; // Royal Purple مطابق للصورة
+  double bgDim = 0.08;
   double brightness = 1.0;
   double contrast = 1.0;
   double saturation = 1.0;
@@ -271,9 +291,9 @@ class _HomeScreenState extends State<HomeScreen> {
   String password = '';
   String m3uUrl = '';
   String playlistName = '';
+  String expDate = 'Dec 31, 2027';
   bool isConnected = false;
   bool isLoading = false;
-  String statusText = '';
 
   List<IptvCategory> liveCats = [];
   List<IptvCategory> vodCats = [];
@@ -308,12 +328,29 @@ class _HomeScreenState extends State<HomeScreen> {
     super.dispose();
   }
 
+  String _formatTime(DateTime d) {
+    final h = d.hour;
+    final m = d.minute.toString().padLeft(2, '0');
+    final h12 = h == 0 ? 12 : (h > 12 ? h - 12 : h);
+    final suffix = lang == 'ar' ? (h >= 12 ? 'م' : 'ص') : (h >= 12 ? 'PM' : 'AM');
+    return '$h12:$m $suffix';
+  }
+
+  String _formatDate(DateTime d) {
+    const arDays = ['الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت', 'الأحد'];
+    const arMonths = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+    if (lang == 'ar') {
+      return '${arDays[d.weekday - 1]}، ${d.day} ${arMonths[d.month - 1]}';
+    }
+    return '${d.day}/${d.month}/${d.year}';
+  }
+
   Future<void> _loadPrefs() async {
     final prefs = await SharedPreferences.getInstance();
     setState(() {
       lang = prefs.getString('lang') ?? 'ar';
       wallpaperIndex = prefs.getInt('wallpaperIndex') ?? 0;
-      bgDim = prefs.getDouble('bgDim') ?? 0.25;
+      bgDim = prefs.getDouble('bgDim') ?? 0.08;
       brightness = prefs.getDouble('brightness') ?? 1.0;
       contrast = prefs.getDouble('contrast') ?? 1.0;
       saturation = prefs.getDouble('saturation') ?? 1.0;
@@ -364,10 +401,7 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Future<void> _connectXtream() async {
-    setState(() {
-      isLoading = true;
-      statusText = '...';
-    });
+    setState(() => isLoading = true);
     try {
       final base = serverUrl.endsWith('/')
           ? serverUrl.substring(0, serverUrl.length - 1)
@@ -447,22 +481,17 @@ class _HomeScreenState extends State<HomeScreen> {
         isConnected = true;
         isLoading = false;
         playlistName = username;
-        statusText = '';
       });
-    } catch (e) {
+    } catch (_) {
       setState(() {
         isConnected = false;
         isLoading = false;
-        statusText = 'Error: $e';
       });
     }
   }
 
   Future<void> _connectM3u() async {
-    setState(() {
-      isLoading = true;
-      statusText = '...';
-    });
+    setState(() => isLoading = true);
     try {
       final res = await http.get(Uri.parse(m3uUrl));
       if (res.statusCode == 200) {
@@ -501,14 +530,12 @@ class _HomeScreenState extends State<HomeScreen> {
           isConnected = true;
           isLoading = false;
           playlistName = 'M3U Playlist';
-          statusText = '';
         });
       }
-    } catch (e) {
+    } catch (_) {
       setState(() {
         isConnected = false;
         isLoading = false;
-        statusText = 'Error: $e';
       });
     }
   }
@@ -531,7 +558,7 @@ class _HomeScreenState extends State<HomeScreen> {
       builder: (_) => Directionality(
         textDirection: lang == 'ar' ? TextDirection.rtl : TextDirection.ltr,
         child: AlertDialog(
-          backgroundColor: const Color(0xFF0E1424),
+          backgroundColor: const Color(0xFF141826),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
           title: Text(t('add_server')),
           content: SingleChildScrollView(
@@ -581,7 +608,7 @@ class _HomeScreenState extends State<HomeScreen> {
         builder: (ctx, setD) => Directionality(
           textDirection: lang == 'ar' ? TextDirection.rtl : TextDirection.ltr,
           child: AlertDialog(
-            backgroundColor: const Color(0xFF0E1424),
+            backgroundColor: const Color(0xFF141826),
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
             title: Text(t('wallpapers')),
             content: SizedBox(
@@ -611,7 +638,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(12),
                             gradient: LinearGradient(colors: w.colors),
-                            border: selected ? Border.all(color: const Color(0xFF00B4FF), width: 2.5) : null,
+                            border: selected ? Border.all(color: Colors.white, width: 2.5) : null,
                           ),
                           child: Center(
                             child: Text(
@@ -658,7 +685,7 @@ class _HomeScreenState extends State<HomeScreen> {
         builder: (ctx, setD) => Directionality(
           textDirection: lang == 'ar' ? TextDirection.rtl : TextDirection.ltr,
           child: AlertDialog(
-            backgroundColor: const Color(0xFF0E1424),
+            backgroundColor: const Color(0xFF141826),
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
             title: Text(t('settings')),
             content: SizedBox(
@@ -755,7 +782,7 @@ class _HomeScreenState extends State<HomeScreen> {
           return Directionality(
             textDirection: lang == 'ar' ? TextDirection.rtl : TextDirection.ltr,
             child: AlertDialog(
-              backgroundColor: const Color(0xFF0E1424),
+              backgroundColor: const Color(0xFF141826),
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
               title: TextField(
                 autofocus: true,
@@ -770,7 +797,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   itemBuilder: (_, i) {
                     final item = results[i];
                     return ListTile(
-                      leading: const Icon(Icons.play_circle_fill, color: Color(0xFF00B4FF)),
+                      leading: const Icon(Icons.play_circle_fill, color: Color(0xFF22A7F0)),
                       title: Text(item.name, maxLines: 1, overflow: TextOverflow.ellipsis),
                       onTap: () {
                         Navigator.pop(ctx);
@@ -867,63 +894,119 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  Widget _tvCard({
+  // بطاقة مطابقة لتصميم Apple TV في الصورة
+  Widget _appleCard({
     required String title,
     required String subtitle,
     required IconData icon,
-    required Color accent,
+    required String badgeText,
     required VoidCallback onTap,
-    bool highlight = false,
+    bool isPrimary = false,
+    bool isFavoriteCard = false,
   }) {
     return Expanded(
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 6),
+        padding: const EdgeInsets.symmetric(horizontal: 7),
         child: Material(
           color: Colors.transparent,
           child: InkWell(
             onTap: onTap,
-            borderRadius: BorderRadius.circular(26),
+            borderRadius: BorderRadius.circular(24),
             child: Container(
-              height: 185,
+              height: 195,
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(26),
-                gradient: LinearGradient(
-                  colors: highlight
-                      ? [accent, accent.withOpacity(0.65)]
-                      : [const Color(0xFF1A2238).withOpacity(0.92), const Color(0xFF0E1424).withOpacity(0.95)],
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                ),
+                borderRadius: BorderRadius.circular(24),
+                gradient: isPrimary
+                    ? const LinearGradient(
+                        colors: [Color(0xFF42C2F5), Color(0xFF1A8FE3)],
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                      )
+                    : LinearGradient(
+                        colors: [
+                          const Color(0xFF232533).withOpacity(0.92),
+                          const Color(0xFF171923).withOpacity(0.96),
+                        ],
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                      ),
                 border: Border.all(
-                  color: highlight ? Colors.white.withOpacity(0.55) : accent.withOpacity(0.45),
-                  width: highlight ? 2 : 1.3,
+                  color: isPrimary
+                      ? Colors.white.withOpacity(0.45)
+                      : Colors.white.withOpacity(0.10),
+                  width: isPrimary ? 1.5 : 1.0,
                 ),
                 boxShadow: [
                   BoxShadow(
-                    color: highlight ? accent.withOpacity(0.45) : Colors.black.withOpacity(0.5),
-                    blurRadius: highlight ? 24 : 14,
-                    offset: const Offset(0, 8),
-                  )
+                    color: isPrimary
+                        ? const Color(0xFF22A7F0).withOpacity(0.45)
+                        : Colors.black.withOpacity(0.35),
+                    blurRadius: 20,
+                    offset: const Offset(0, 10),
+                  ),
                 ],
               ),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
+                  // أيقونة البطاقة داخل مربع زجاجي
                   Container(
-                    padding: const EdgeInsets.all(15),
+                    width: 48,
+                    height: 48,
                     decoration: BoxDecoration(
-                      color: highlight ? Colors.white.withOpacity(0.22) : accent.withOpacity(0.18),
-                      borderRadius: BorderRadius.circular(20),
+                      color: isPrimary
+                          ? Colors.white.withOpacity(0.22)
+                          : Colors.white.withOpacity(0.08),
+                      borderRadius: BorderRadius.circular(14),
                     ),
-                    child: Icon(icon, size: 38, color: highlight ? Colors.white : accent),
+                    child: Icon(
+                      icon,
+                      size: 26,
+                      color: isFavoriteCard ? const Color(0xFFFFD54F) : Colors.white,
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  Text(
+                    title,
+                    style: const TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.white,
+                    ),
+                  ),
+                  const SizedBox(height: 5),
+                  Text(
+                    subtitle,
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: isPrimary ? Colors.white.withOpacity(0.9) : Colors.white60,
+                    ),
                   ),
                   const SizedBox(height: 14),
-                  Text(title,
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(fontSize: 17, fontWeight: FontWeight.bold, color: Colors.white)),
-                  const SizedBox(height: 5),
-                  Text(subtitle,
-                      style: TextStyle(fontSize: 12, color: highlight ? Colors.white70 : Colors.white54)),
+                  // الشارة السفلية (الوقت أو ★ محفوظ)
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                    decoration: BoxDecoration(
+                      color: isPrimary
+                          ? Colors.white
+                          : isFavoriteCard
+                              ? const Color(0xFF4A3D1C)
+                              : Colors.black.withOpacity(0.35),
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Text(
+                      badgeText,
+                      style: TextStyle(
+                        fontSize: 10,
+                        fontWeight: FontWeight.bold,
+                        color: isPrimary
+                            ? const Color(0xFF0A3254)
+                            : isFavoriteCard
+                                ? const Color(0xFFFFD54F)
+                                : Colors.white70,
+                      ),
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -933,25 +1016,29 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  Widget _toolButton(IconData icon, String label, VoidCallback onTap) {
+  Widget _bottomToolPill(IconData icon, String label, VoidCallback onTap) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 5),
+      padding: const EdgeInsets.symmetric(horizontal: 4),
       child: InkWell(
         onTap: onTap,
         borderRadius: BorderRadius.circular(22),
         child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
           decoration: BoxDecoration(
-            color: const Color(0xFF141C30).withOpacity(0.85),
+            color: const Color(0xFF171924).withOpacity(0.88),
             borderRadius: BorderRadius.circular(22),
-            border: Border.all(color: Colors.white.withOpacity(0.14)),
+            border: Border.all(color: Colors.white.withOpacity(0.10)),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(icon, size: 17, color: const Color(0xFF38C9FF)),
-              const SizedBox(width: 7),
-              Text(label, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: Colors.white)),
+              Icon(icon, size: 15, color: Colors.white70),
+              if (label.isNotEmpty) ...[
+                const SizedBox(width: 6),
+                Text(label,
+                    style: const TextStyle(
+                        fontSize: 12, fontWeight: FontWeight.w500, color: Colors.white)),
+              ],
             ],
           ),
         ),
@@ -964,8 +1051,8 @@ class _HomeScreenState extends State<HomeScreen> {
     final favItems = [...liveList, ...filmsList, ...seriesList, ...radioList]
         .where((e) => favorites.contains(e.id))
         .toList();
-    final timeStr =
-        '${_now.hour.toString().padLeft(2, '0')}:${_now.minute.toString().padLeft(2, '0')}';
+    final timeStr = _formatTime(_now);
+    final dateStr = _formatDate(_now);
 
     return Directionality(
       textDirection: lang == 'ar' ? TextDirection.rtl : TextDirection.ltr,
@@ -982,130 +1069,223 @@ class _HomeScreenState extends State<HomeScreen> {
             color: Colors.black.withOpacity(bgDim),
             child: SafeArea(
               child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 16),
+                padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
                 child: Column(
                   children: [
+                    // الشريط العلوي (الساعة والتاريخ بجهة، وشعار Speed iptv OS بجهة)
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Row(
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Container(
-                              padding: const EdgeInsets.all(8),
-                              decoration: BoxDecoration(
-                                gradient: const LinearGradient(colors: [Color(0xFF00B4FF), Color(0xFF7F00FF)]),
-                                borderRadius: BorderRadius.circular(12),
-                              ),
-                              child: const Icon(Icons.play_arrow_rounded, color: Colors.white, size: 22),
+                            Text(
+                              timeStr,
+                              style: const TextStyle(
+                                  fontSize: 22, fontWeight: FontWeight.bold, color: Colors.white),
                             ),
-                            const SizedBox(width: 10),
-                            const Text(
-                              'Speed iptv',
-                              style: TextStyle(fontSize: 24, fontWeight: FontWeight.w900, letterSpacing: 0.6),
+                            Text(
+                              dateStr,
+                              style: const TextStyle(fontSize: 11, color: Colors.white70),
                             ),
                           ],
                         ),
-                        Text(
-                          timeStr,
-                          style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: Colors.white),
+                        Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                          decoration: BoxDecoration(
+                            color: Colors.black.withOpacity(0.32),
+                            borderRadius: BorderRadius.circular(18),
+                            border: Border.all(color: Colors.white.withOpacity(0.12)),
+                          ),
+                          child: const Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(
+                                'Speed iptv OS',
+                                style: TextStyle(fontSize: 10, fontWeight: FontWeight.w600),
+                              ),
+                              SizedBox(width: 6),
+                              CircleAvatar(radius: 3, backgroundColor: Color(0xFF42C2F5)),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                    const Spacer(),
+                    // الشعار الرئيسي في المنتصف: Speed iptv + البرق
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        const Text(
+                          'Speed iptv',
+                          style: TextStyle(
+                            fontSize: 34,
+                            fontWeight: FontWeight.w900,
+                            color: Colors.white,
+                            letterSpacing: 0.5,
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        Container(
+                          width: 44,
+                          height: 44,
+                          decoration: BoxDecoration(
+                            gradient: const LinearGradient(
+                              colors: [Color(0xFF42C2F5), Color(0xFF1E88E5)],
+                              begin: Alignment.topLeft,
+                              end: Alignment.bottomRight,
+                            ),
+                            borderRadius: BorderRadius.circular(14),
+                            boxShadow: [
+                              BoxShadow(
+                                color: const Color(0xFF42C2F5).withOpacity(0.45),
+                                blurRadius: 14,
+                              ),
+                            ],
+                          ),
+                          child: const Icon(Icons.bolt_rounded, color: Colors.white, size: 28),
                         ),
                       ],
                     ),
                     const SizedBox(height: 12),
+                    // كبسولة القائمة الحالية
                     InkWell(
                       onTap: _openAddServerDialog,
-                      borderRadius: BorderRadius.circular(24),
+                      borderRadius: BorderRadius.circular(20),
                       child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+                        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
                         decoration: BoxDecoration(
-                          color: Colors.black.withOpacity(0.48),
-                          borderRadius: BorderRadius.circular(24),
+                          color: Colors.black.withOpacity(0.30),
+                          borderRadius: BorderRadius.circular(20),
                           border: Border.all(color: Colors.white.withOpacity(0.14)),
                         ),
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            Icon(
-                              isConnected ? Icons.check_circle : Icons.cloud_off,
-                              size: 16,
-                              color: isConnected ? Colors.greenAccent : Colors.orangeAccent,
-                            ),
-                            const SizedBox(width: 8),
+                            const Icon(Icons.keyboard_arrow_down, size: 16, color: Colors.white70),
+                            const SizedBox(width: 4),
                             Text(
                               '${t('playlist')}: ${playlistName.isEmpty ? t('no_server') : playlistName}',
-                              style: const TextStyle(fontSize: 13, color: Colors.white),
+                              style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
                             ),
-                            if (statusText.isNotEmpty) ...[
-                              const SizedBox(width: 10),
-                              Text(statusText, style: const TextStyle(fontSize: 11, color: Colors.amber)),
-                            ]
+                            const SizedBox(width: 6),
+                            const Icon(Icons.playlist_play, size: 16, color: Colors.white70),
                           ],
                         ),
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+                    // كبسولة الحالة (نشط | تاريخ الانتهاء | الشاشات)
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 7),
+                      decoration: BoxDecoration(
+                        color: Colors.black.withOpacity(0.32),
+                        borderRadius: BorderRadius.circular(20),
+                        border: Border.all(color: Colors.white.withOpacity(0.10)),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(
+                            isConnected ? Icons.check : Icons.close,
+                            size: 14,
+                            color: isConnected ? Colors.greenAccent : Colors.orangeAccent,
+                          ),
+                          const SizedBox(width: 5),
+                          Text(isConnected ? t('active') : t('inactive'),
+                              style: const TextStyle(fontSize: 11, color: Colors.white)),
+                          const Padding(
+                            padding: EdgeInsets.symmetric(horizontal: 10),
+                            child: Text('|', style: TextStyle(color: Colors.white24)),
+                          ),
+                          const Icon(Icons.schedule, size: 13, color: Colors.white70),
+                          const SizedBox(width: 5),
+                          Text(expDate, style: const TextStyle(fontSize: 11, color: Colors.white)),
+                          const Padding(
+                            padding: EdgeInsets.symmetric(horizontal: 10),
+                            child: Text('|', style: TextStyle(color: Colors.white24)),
+                          ),
+                          const Icon(Icons.devices, size: 13, color: Colors.white70),
+                          const SizedBox(width: 5),
+                          Text('0 ${t('screens_used')}',
+                              style: const TextStyle(fontSize: 11, color: Colors.white70)),
+                        ],
                       ),
                     ),
                     if (isLoading)
                       const Padding(
                         padding: EdgeInsets.only(top: 10),
-                        child: LinearProgressIndicator(minHeight: 2, color: Color(0xFF00B4FF)),
+                        child: LinearProgressIndicator(minHeight: 2, color: Color(0xFF42C2F5)),
                       ),
                     const Spacer(),
+                    // البطاقات الخمسة
                     Row(
                       children: [
-                        _tvCard(
+                        _appleCard(
                           title: t('live'),
                           subtitle: '${liveList.length} ${t('channels')}',
                           icon: Icons.live_tv_rounded,
-                          accent: const Color(0xFF00A8FF),
-                          highlight: true,
+                          badgeText: timeStr,
+                          isPrimary: true,
                           onTap: () => _openCategoryScreen(t('live'), liveCats, liveList),
                         ),
-                        _tvCard(
+                        _appleCard(
                           title: t('films'),
                           subtitle: '${filmsList.length} ${t('films_c')}',
-                          icon: Icons.movie_creation_rounded,
-                          accent: const Color(0xFFFF4B5C),
+                          icon: Icons.movie_creation_outlined,
+                          badgeText: timeStr,
                           onTap: () => _openCategoryScreen(t('films'), vodCats, filmsList, isPoster: true),
                         ),
-                        _tvCard(
+                        _appleCard(
                           title: t('series'),
                           subtitle: '${seriesList.length} ${t('series_c')}',
-                          icon: Icons.video_library_rounded,
-                          accent: const Color(0xFF9B51E0),
+                          icon: Icons.video_library_outlined,
+                          badgeText: timeStr,
                           onTap: () => _openCategoryScreen(t('series'), seriesCats, seriesList, isPoster: true),
                         ),
-                        _tvCard(
+                        _appleCard(
                           title: t('radio'),
                           subtitle: '${radioList.length} ${t('stations')}',
-                          icon: Icons.radio_rounded,
-                          accent: const Color(0xFF20C997),
+                          icon: Icons.sensors_rounded,
+                          badgeText: timeStr,
                           onTap: () => _openCategoryScreen(t('radio'), [], radioList),
                         ),
-                        _tvCard(
+                        _appleCard(
                           title: t('favorites'),
                           subtitle: '${favItems.length} ${t('items')}',
                           icon: Icons.star_rounded,
-                          accent: const Color(0xFFFFC107),
+                          badgeText: '★ ${t('saved')}',
+                          isFavoriteCard: true,
                           onTap: () => _openCategoryScreen(t('favorites'), [], favItems),
                         ),
                       ],
                     ),
                     const Spacer(),
+                    // الشريط السفلي
                     SingleChildScrollView(
                       scrollDirection: Axis.horizontal,
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          _toolButton(Icons.refresh, t('refresh'), () {
+                          _bottomToolPill(Icons.refresh, t('refresh'), () {
                             if (serverUrl.isNotEmpty) _connectXtream();
                             if (m3uUrl.isNotEmpty) _connectM3u();
                           }),
-                          _toolButton(Icons.playlist_play, t('servers'), _openAddServerDialog),
-                          _toolButton(Icons.search, t('search'), _openSearchDialog),
-                          _toolButton(Icons.language, '${t('lang')} (${lang.toUpperCase()})', _cycleLanguage),
-                          _toolButton(Icons.palette, t('wallpapers'), _openWallpapersDialog),
-                          _toolButton(Icons.settings, t('settings'), _openSettingsDialog),
+                          _bottomToolPill(Icons.person_outline, t('servers'), _openAddServerDialog),
+                          _bottomToolPill(Icons.search, t('search'), _openSearchDialog),
+                          _bottomToolPill(Icons.language, t('lang_btn'), _cycleLanguage),
+                          _bottomToolPill(Icons.palette_outlined, t('wallpapers'), _openWallpapersDialog),
+                          _bottomToolPill(Icons.settings_outlined, t('settings'), _openSettingsDialog),
                         ],
                       ),
+                    ),
+                    const SizedBox(height: 10),
+                    // النص التوضيحي بالأسفل
+                    Text(
+                      t('footer'),
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(fontSize: 10, color: Colors.white54),
                     ),
                   ],
                 ),
@@ -1172,7 +1352,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
     await showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        backgroundColor: const Color(0xFF0E1424),
+        backgroundColor: const Color(0xFF141826),
         title: Text(widget.t('enter_pin')),
         content: TextField(controller: ctrl, obscureText: true, keyboardType: TextInputType.number),
         actions: [
@@ -1244,22 +1424,22 @@ class _CategoryScreenState extends State<CategoryScreen> {
         : widget.items.where((e) => e.categoryId == selectedCatId).toList();
 
     return Scaffold(
-      backgroundColor: const Color(0xFF05070D),
+      backgroundColor: const Color(0xFF0A0D18),
       appBar: AppBar(
         title: Text('${widget.title} (${filtered.length})'),
-        backgroundColor: const Color(0xFF0A0F1F),
+        backgroundColor: const Color(0xFF141826),
       ),
       body: Row(
         children: [
           if (widget.categories.isNotEmpty)
             Container(
               width: 240,
-              color: const Color(0xFF0B1120),
+              color: const Color(0xFF121520),
               child: ListView(
                 children: [
                   ListTile(
                     selected: selectedCatId == 'ALL',
-                    selectedTileColor: const Color(0xFF00A8FF).withOpacity(0.22),
+                    selectedTileColor: const Color(0xFF22A7F0).withOpacity(0.22),
                     title: Text(widget.t('all_cat'),
                         style: const TextStyle(fontWeight: FontWeight.bold)),
                     trailing: Text('${widget.items.length}',
@@ -1272,13 +1452,13 @@ class _CategoryScreenState extends State<CategoryScreen> {
                     final isSel = selectedCatId == c.id;
                     return ListTile(
                       selected: isSel,
-                      selectedTileColor: const Color(0xFF00A8FF).withOpacity(0.22),
+                      selectedTileColor: const Color(0xFF22A7F0).withOpacity(0.22),
                       title: Text(c.name,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
                               fontSize: 13,
-                              color: isSel ? const Color(0xFF38C9FF) : Colors.white)),
+                              color: isSel ? const Color(0xFF42C2F5) : Colors.white)),
                       trailing: Text('$count',
                           style: const TextStyle(color: Colors.white38, fontSize: 11)),
                       onTap: () => setState(() => selectedCatId = c.id),
@@ -1315,8 +1495,8 @@ class _CategoryScreenState extends State<CategoryScreen> {
                                       ? Image.network(item.logo,
                                           fit: BoxFit.cover,
                                           errorBuilder: (_, __, ___) =>
-                                              Container(color: const Color(0xFF141C30), child: const Icon(Icons.movie, size: 38)))
-                                      : Container(color: const Color(0xFF141C30), child: const Icon(Icons.movie, size: 38)),
+                                              Container(color: const Color(0xFF1A1E2E), child: const Icon(Icons.movie, size: 38)))
+                                      : Container(color: const Color(0xFF1A1E2E), child: const Icon(Icons.movie, size: 38)),
                                   Positioned(
                                     bottom: 0,
                                     left: 0,
@@ -1492,7 +1672,7 @@ class _MovieDetailsScreenState extends State<MovieDetailsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF05070D),
+      backgroundColor: const Color(0xFF0A0D18),
       body: Stack(
         fit: StackFit.expand,
         children: [
@@ -1504,9 +1684,9 @@ class _MovieDetailsScreenState extends State<MovieDetailsScreen> {
             decoration: BoxDecoration(
               gradient: LinearGradient(
                 colors: [
-                  const Color(0xFF05070D).withOpacity(0.95),
-                  const Color(0xFF05070D).withOpacity(0.80),
-                  const Color(0xFF05070D).withOpacity(0.98),
+                  const Color(0xFF0A0D18).withOpacity(0.95),
+                  const Color(0xFF0A0D18).withOpacity(0.80),
+                  const Color(0xFF0A0D18).withOpacity(0.98),
                 ],
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
@@ -1537,10 +1717,10 @@ class _MovieDetailsScreenState extends State<MovieDetailsScreen> {
                                 ? Image.network(widget.item.logo,
                                     fit: BoxFit.cover,
                                     errorBuilder: (_, __, ___) => Container(
-                                        color: const Color(0xFF141C30),
+                                        color: const Color(0xFF1A1E2E),
                                         child: const Icon(Icons.movie, size: 54)))
                                 : Container(
-                                    color: const Color(0xFF141C30),
+                                    color: const Color(0xFF1A1E2E),
                                     child: const Icon(Icons.movie, size: 54)),
                           ),
                         ),
@@ -1592,7 +1772,7 @@ class _MovieDetailsScreenState extends State<MovieDetailsScreen> {
                                   children: [
                                     ElevatedButton.icon(
                                       style: ElevatedButton.styleFrom(
-                                        backgroundColor: const Color(0xFF00A8FF),
+                                        backgroundColor: const Color(0xFF22A7F0),
                                         foregroundColor: Colors.white,
                                         padding: const EdgeInsets.symmetric(
                                             horizontal: 28, vertical: 14),
@@ -1727,7 +1907,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        backgroundColor: const Color(0xFF0E1424),
+        backgroundColor: const Color(0xFF141826),
         title: Text(widget.t('subtitles')),
         content: SizedBox(
           width: 320,
@@ -1749,7 +1929,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
                 return ListTile(
                   leading: Icon(
                     isSelected ? Icons.check_circle : Icons.subtitles,
-                    color: isSelected ? const Color(0xFF00B4FF) : Colors.white70,
+                    color: isSelected ? const Color(0xFF42C2F5) : Colors.white70,
                   ),
                   title: Text(label),
                   onTap: () {
@@ -1770,7 +1950,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        backgroundColor: const Color(0xFF0E1424),
+        backgroundColor: const Color(0xFF141826),
         title: Text(widget.t('audio')),
         content: SizedBox(
           width: 320,
@@ -1782,7 +1962,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
               return ListTile(
                 leading: Icon(
                   isSelected ? Icons.check_circle : Icons.audiotrack,
-                  color: isSelected ? const Color(0xFF00B4FF) : Colors.white70,
+                  color: isSelected ? const Color(0xFF42C2F5) : Colors.white70,
                 ),
                 title: Text(label),
                 onTap: () {
