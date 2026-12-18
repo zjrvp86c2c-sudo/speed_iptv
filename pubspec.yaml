@@ -7,14 +7,13 @@ environment:
   sdk: '>=3.0.0 <4.0.0'
 
 dependencies:
-google_fonts: ^6.2.1
   flutter:
     sdk: flutter
-  http: ^1.2.2
+  http: ^1.2.1
+  shared_preferences: ^2.2.3
   media_kit: ^1.1.11
   media_kit_video: ^1.2.5
-  media_kit_libs_video: ^1.0.5
-  shared_preferences: ^2.3.2
+  google_fonts: ^6.2.1
 
 flutter:
   uses-material-design: true
