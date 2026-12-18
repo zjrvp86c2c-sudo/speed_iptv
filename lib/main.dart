@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:http/http.dart' as http;
 import 'package:media_kit/media_kit.dart';
 import 'package:media_kit_video/media_kit_video.dart';
@@ -209,7 +210,7 @@ const Map<String, Map<String, String>> kLang = {
   },
 };
 
-// ======================= الخلفيات (الافتراضية بنفسجية مطابقة للصورة) =======================
+// ======================= الخلفيات (الأولى مطابقة لتدرج المتصفح تماماً) =======================
 class AppWallpaper {
   final String name;
   final List<Color> colors;
@@ -217,13 +218,13 @@ class AppWallpaper {
 }
 
 const List<AppWallpaper> kWallpapers = [
-  AppWallpaper('Royal Purple', [Color(0xFF5D2D8A), Color(0xFF7B3FA0), Color(0xFF421E69)]),
+  AppWallpaper('Browser Glow', [Color(0xFF6B2D96), Color(0xFF533483), Color(0xFF1F6E8C)]),
   AppWallpaper('Obsidian TV', [Color(0xFF070A12), Color(0xFF101935), Color(0xFF050810)]),
+  AppWallpaper('Royal Purple', [Color(0xFF5D2D8A), Color(0xFF7B3FA0), Color(0xFF421E69)]),
   AppWallpaper('Midnight Blue', [Color(0xFF0A1D3D), Color(0xFF12366B), Color(0xFF071429)]),
   AppWallpaper('Dark Aurora', [Color(0xFF0F2027), Color(0xFF203A43), Color(0xFF2C5364)]),
   AppWallpaper('Velvet Rose', [Color(0xFF3E1338), Color(0xFF75265A), Color(0xFF240B24)]),
   AppWallpaper('Emerald Dark', [Color(0xFF0A2E2A), Color(0xFF115E59), Color(0xFF061A1E)]),
-  AppWallpaper('Sunset Indigo', [Color(0xFF2E1A47), Color(0xFF8338EC), Color(0xFF3A0CA3)]),
   AppWallpaper('Deep Carbon', [Color(0xFF111318), Color(0xFF1E222D), Color(0xFF0C0E12)]),
 ];
 
@@ -258,12 +259,17 @@ class SpeedIptvApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final baseTheme = ThemeData.dark();
     return MaterialApp(
       title: 'Speed iptv',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData.dark().copyWith(
-        scaffoldBackgroundColor: const Color(0xFF421E69),
+      theme: baseTheme.copyWith(
+        scaffoldBackgroundColor: const Color(0xFF1F1638),
         colorScheme: const ColorScheme.dark(primary: Color(0xFF22A7F0)),
+        textTheme: GoogleFonts.cairoTextTheme(baseTheme.textTheme).apply(
+          bodyColor: Colors.white,
+          displayColor: Colors.white,
+        ),
       ),
       home: const HomeScreen(),
     );
@@ -279,8 +285,8 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   String lang = 'ar';
-  int wallpaperIndex = 0; // Royal Purple مطابق للصورة
-  double bgDim = 0.08;
+  int wallpaperIndex = 0; // Browser Glow مطابق للمتصفح
+  double bgDim = 0.05;
   double brightness = 1.0;
   double contrast = 1.0;
   double saturation = 1.0;
@@ -350,7 +356,7 @@ class _HomeScreenState extends State<HomeScreen> {
     setState(() {
       lang = prefs.getString('lang') ?? 'ar';
       wallpaperIndex = prefs.getInt('wallpaperIndex') ?? 0;
-      bgDim = prefs.getDouble('bgDim') ?? 0.08;
+      bgDim = prefs.getDouble('bgDim') ?? 0.05;
       brightness = prefs.getDouble('brightness') ?? 1.0;
       contrast = prefs.getDouble('contrast') ?? 1.0;
       saturation = prefs.getDouble('saturation') ?? 1.0;
@@ -894,7 +900,6 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  // بطاقة مطابقة لتصميم Apple TV في الصورة
   Widget _appleCard({
     required String title,
     required String subtitle,
@@ -913,7 +918,7 @@ class _HomeScreenState extends State<HomeScreen> {
             onTap: onTap,
             borderRadius: BorderRadius.circular(24),
             child: Container(
-              height: 195,
+              height: 190,
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(24),
                 gradient: isPrimary
@@ -924,8 +929,8 @@ class _HomeScreenState extends State<HomeScreen> {
                       )
                     : LinearGradient(
                         colors: [
-                          const Color(0xFF232533).withOpacity(0.92),
-                          const Color(0xFF171923).withOpacity(0.96),
+                          const Color(0xFF232533).withOpacity(0.90),
+                          const Color(0xFF171923).withOpacity(0.94),
                         ],
                         begin: Alignment.topCenter,
                         end: Alignment.bottomCenter,
@@ -940,8 +945,8 @@ class _HomeScreenState extends State<HomeScreen> {
                   BoxShadow(
                     color: isPrimary
                         ? const Color(0xFF22A7F0).withOpacity(0.45)
-                        : Colors.black.withOpacity(0.35),
-                    blurRadius: 20,
+                        : Colors.black.withOpacity(0.32),
+                    blurRadius: 18,
                     offset: const Offset(0, 10),
                   ),
                 ],
@@ -949,7 +954,6 @@ class _HomeScreenState extends State<HomeScreen> {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  // أيقونة البطاقة داخل مربع زجاجي
                   Container(
                     width: 48,
                     height: 48,
@@ -965,7 +969,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       color: isFavoriteCard ? const Color(0xFFFFD54F) : Colors.white,
                     ),
                   ),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: 14),
                   Text(
                     title,
                     style: const TextStyle(
@@ -974,7 +978,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       color: Colors.white,
                     ),
                   ),
-                  const SizedBox(height: 5),
+                  const SizedBox(height: 4),
                   Text(
                     subtitle,
                     style: TextStyle(
@@ -982,8 +986,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       color: isPrimary ? Colors.white.withOpacity(0.9) : Colors.white60,
                     ),
                   ),
-                  const SizedBox(height: 14),
-                  // الشارة السفلية (الوقت أو ★ محفوظ)
+                  const SizedBox(height: 12),
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
                     decoration: BoxDecoration(
@@ -1025,7 +1028,7 @@ class _HomeScreenState extends State<HomeScreen> {
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
           decoration: BoxDecoration(
-            color: const Color(0xFF171924).withOpacity(0.88),
+            color: const Color(0xFF171924).withOpacity(0.85),
             borderRadius: BorderRadius.circular(22),
             border: Border.all(color: Colors.white.withOpacity(0.10)),
           ),
@@ -1037,7 +1040,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 const SizedBox(width: 6),
                 Text(label,
                     style: const TextStyle(
-                        fontSize: 12, fontWeight: FontWeight.w500, color: Colors.white)),
+                        fontSize: 12, fontWeight: FontWeight.w600, color: Colors.white)),
               ],
             ],
           ),
@@ -1069,10 +1072,9 @@ class _HomeScreenState extends State<HomeScreen> {
             color: Colors.black.withOpacity(bgDim),
             child: SafeArea(
               child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+                padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
                 child: Column(
                   children: [
-                    // الشريط العلوي (الساعة والتاريخ بجهة، وشعار Speed iptv OS بجهة)
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -1113,7 +1115,6 @@ class _HomeScreenState extends State<HomeScreen> {
                       ],
                     ),
                     const Spacer(),
-                    // الشعار الرئيسي في المنتصف: Speed iptv + البرق
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
@@ -1123,7 +1124,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             fontSize: 34,
                             fontWeight: FontWeight.w900,
                             color: Colors.white,
-                            letterSpacing: 0.5,
+                            letterSpacing: 0.4,
                           ),
                         ),
                         const SizedBox(width: 12),
@@ -1148,8 +1149,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         ),
                       ],
                     ),
-                    const SizedBox(height: 12),
-                    // كبسولة القائمة الحالية
+                    const SizedBox(height: 10),
                     InkWell(
                       onTap: _openAddServerDialog,
                       borderRadius: BorderRadius.circular(20),
@@ -1176,7 +1176,6 @@ class _HomeScreenState extends State<HomeScreen> {
                       ),
                     ),
                     const SizedBox(height: 10),
-                    // كبسولة الحالة (نشط | تاريخ الانتهاء | الشاشات)
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 7),
                       decoration: BoxDecoration(
@@ -1219,7 +1218,6 @@ class _HomeScreenState extends State<HomeScreen> {
                         child: LinearProgressIndicator(minHeight: 2, color: Color(0xFF42C2F5)),
                       ),
                     const Spacer(),
-                    // البطاقات الخمسة
                     Row(
                       children: [
                         _appleCard(
@@ -1262,7 +1260,6 @@ class _HomeScreenState extends State<HomeScreen> {
                       ],
                     ),
                     const Spacer(),
-                    // الشريط السفلي
                     SingleChildScrollView(
                       scrollDirection: Axis.horizontal,
                       child: Row(
@@ -1281,7 +1278,6 @@ class _HomeScreenState extends State<HomeScreen> {
                       ),
                     ),
                     const SizedBox(height: 10),
-                    // النص التوضيحي بالأسفل
                     Text(
                       t('footer'),
                       textAlign: TextAlign.center,
