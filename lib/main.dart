@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
 import 'package:media_kit/media_kit.dart';
 import 'package:media_kit_video/media_kit_video.dart';
@@ -48,9 +49,14 @@ const Map<String, Map<String, String>> kLang = {
     'enter_pin': 'أدخل رمز PIN (الافتراضي 0000)',
     'empty': 'لا توجد عناصر في هذه الباقة',
     'all_cat': 'الكل',
-    'categories': 'الباقات',
     'search_hint': 'ابحث عن قناة، فيلم، مسلسل...',
     'reset_all': 'إلغاء القفل والإخفاء للكل',
+    'watch_movie': 'تشغيل الفيلم',
+    'no_plot': 'لا توجد نبذة متوفرة لهذا الفيلم من السيرفر.',
+    'cast': 'الممثلين',
+    'subtitles': 'اختيار الترجمة (Subtitles)',
+    'sub_off': 'إيقاف الترجمة (Off)',
+    'audio': 'لغة الصوت (Audio)',
   },
   'en': {
     'app': 'Speed iptv',
@@ -86,9 +92,14 @@ const Map<String, Map<String, String>> kLang = {
     'enter_pin': 'Enter PIN (Default 0000)',
     'empty': 'No items in this category',
     'all_cat': 'All',
-    'categories': 'Categories',
     'search_hint': 'Search channels, films, series...',
     'reset_all': 'Unlock & Unhide All',
+    'watch_movie': 'Watch Movie',
+    'no_plot': 'No description available for this movie.',
+    'cast': 'Cast',
+    'subtitles': 'Subtitles',
+    'sub_off': 'Off',
+    'audio': 'Audio Track',
   },
   'nl': {
     'app': 'Speed iptv',
@@ -124,9 +135,14 @@ const Map<String, Map<String, String>> kLang = {
     'enter_pin': 'Voer PIN in (standaard 0000)',
     'empty': 'Geen items in deze groep',
     'all_cat': 'Alles',
-    'categories': 'Categorieën',
     'search_hint': 'Zoek zenders, films, series...',
     'reset_all': 'Alles ontgrendelen',
+    'watch_movie': 'Film Afspelen',
+    'no_plot': 'Geen beschrijving beschikbaar.',
+    'cast': 'Cast',
+    'subtitles': 'Ondertiteling',
+    'sub_off': 'Uit',
+    'audio': 'Audio',
   },
   'tr': {
     'app': 'Speed iptv',
@@ -162,13 +178,18 @@ const Map<String, Map<String, String>> kLang = {
     'enter_pin': 'PIN girin (Varsayılan 0000)',
     'empty': 'Bu kategoride içerik yok',
     'all_cat': 'Tümü',
-    'categories': 'Kategoriler',
     'search_hint': 'Kanal, film, dizi ara...',
     'reset_all': 'Tüm Kilitleri Kaldır',
+    'watch_movie': 'Filmi İzle',
+    'no_plot': 'Bu film için özet bulunamadı.',
+    'cast': 'Oyuncular',
+    'subtitles': 'Altyazı',
+    'sub_off': 'Kapalı',
+    'audio': 'Ses Dili',
   },
 };
 
-// ======================= الخلفيات (داكنة وفخمة + زاهية) =======================
+// ======================= الخلفيات الداكنة الفخمة =======================
 class AppWallpaper {
   final String name;
   final List<Color> colors;
@@ -194,6 +215,7 @@ class IptvCategory {
 
 class IptvItem {
   final String id;
+  final String streamId;
   final String name;
   final String url;
   final String logo;
@@ -202,6 +224,7 @@ class IptvItem {
 
   IptvItem({
     required this.id,
+    this.streamId = '',
     required this.name,
     required this.url,
     required this.logo,
@@ -236,7 +259,7 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   String lang = 'ar';
-  int wallpaperIndex = 0; // الافتراضي: Obsidian TV الداكن الفخم
+  int wallpaperIndex = 0;
   double bgDim = 0.25;
   double brightness = 1.0;
   double contrast = 1.0;
@@ -350,12 +373,10 @@ class _HomeScreenState extends State<HomeScreen> {
           ? serverUrl.substring(0, serverUrl.length - 1)
           : serverUrl;
 
-      // 1. جلب الباقات (Categories)
       liveCats = await _fetchCats(base, 'get_live_categories');
       vodCats = await _fetchCats(base, 'get_vod_categories');
       seriesCats = await _fetchCats(base, 'get_series_categories');
 
-      // 2. جلب القنوات المباشرة والراديو
       final liveRes = await http.get(Uri.parse(
           '$base/player_api.php?username=$username&password=$password&action=get_live_streams'));
       if (liveRes.statusCode == 200) {
@@ -368,6 +389,7 @@ class _HomeScreenState extends State<HomeScreen> {
           final catId = e['category_id']?.toString() ?? '0';
           final item = IptvItem(
             id: 'live_$id',
+            streamId: id,
             name: e['name'] ?? 'Channel',
             url: '$base/live/$username/$password/$id.ts',
             logo: e['stream_icon'] ?? '',
@@ -384,7 +406,6 @@ class _HomeScreenState extends State<HomeScreen> {
         radioList = r;
       }
 
-      // 3. جلب الأفلام
       final vodRes = await http.get(Uri.parse(
           '$base/player_api.php?username=$username&password=$password&action=get_vod_streams'));
       if (vodRes.statusCode == 200) {
@@ -394,6 +415,7 @@ class _HomeScreenState extends State<HomeScreen> {
           final ext = e['container_extension'] ?? 'mp4';
           return IptvItem(
             id: 'film_$id',
+            streamId: id,
             name: e['name'] ?? 'Film',
             url: '$base/movie/$username/$password/$id.$ext',
             logo: e['stream_icon'] ?? '',
@@ -403,7 +425,6 @@ class _HomeScreenState extends State<HomeScreen> {
         }).toList();
       }
 
-      // 4. جلب المسلسلات
       final serRes = await http.get(Uri.parse(
           '$base/player_api.php?username=$username&password=$password&action=get_series'));
       if (serRes.statusCode == 200) {
@@ -412,6 +433,7 @@ class _HomeScreenState extends State<HomeScreen> {
           final id = e['series_id'].toString();
           return IptvItem(
             id: 'series_$id',
+            streamId: id,
             name: e['name'] ?? 'Series',
             url: '',
             logo: e['cover'] ?? '',
@@ -752,16 +774,43 @@ class _HomeScreenState extends State<HomeScreen> {
                       title: Text(item.name, maxLines: 1, overflow: TextOverflow.ellipsis),
                       onTap: () {
                         Navigator.pop(ctx);
-                        if (item.url.isNotEmpty) {
+                        if (item.category == 'film') {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => Directionality(
+                                textDirection: lang == 'ar' ? TextDirection.rtl : TextDirection.ltr,
+                                child: MovieDetailsScreen(
+                                  item: item,
+                                  serverUrl: serverUrl,
+                                  username: username,
+                                  password: password,
+                                  brightness: brightness,
+                                  contrast: contrast,
+                                  saturation: saturation,
+                                  isFavorite: favorites.contains(item.id),
+                                  t: t,
+                                  onToggleFavorite: () {
+                                    setState(() => favorites.contains(item.id)
+                                        ? favorites.remove(item.id)
+                                        : favorites.add(item.id));
+                                    _savePrefs();
+                                  },
+                                ),
+                              ),
+                            ),
+                          );
+                        } else if (item.url.isNotEmpty) {
                           Navigator.push(
                             context,
                             MaterialPageRoute(
                               builder: (_) => PlayerScreen(
-                                title: item.name,
-                                url: item.url,
+                                playlist: results,
+                                initialIndex: i,
                                 brightness: brightness,
                                 contrast: contrast,
                                 saturation: saturation,
+                                t: t,
                               ),
                             ),
                           );
@@ -793,6 +842,9 @@ class _HomeScreenState extends State<HomeScreen> {
             favorites: favorites,
             lockedIds: lockedIds,
             pinCode: pinCode,
+            serverUrl: serverUrl,
+            username: username,
+            password: password,
             t: t,
             brightness: brightness,
             contrast: contrast,
@@ -815,7 +867,6 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  // بطاقة Apple TV زجاجية داكنة وفخمة
   Widget _tvCard({
     required String title,
     required String subtitle,
@@ -998,7 +1049,6 @@ class _HomeScreenState extends State<HomeScreen> {
                         child: LinearProgressIndicator(minHeight: 2, color: Color(0xFF00B4FF)),
                       ),
                     const Spacer(),
-                    // 5 بطاقات فخمة داكنة مع تمييز البث المباشر
                     Row(
                       children: [
                         _tvCard(
@@ -1077,6 +1127,9 @@ class CategoryScreen extends StatefulWidget {
   final Set<String> favorites;
   final Set<String> lockedIds;
   final String pinCode;
+  final String serverUrl;
+  final String username;
+  final String password;
   final String Function(String) t;
   final double brightness;
   final double contrast;
@@ -1094,6 +1147,9 @@ class CategoryScreen extends StatefulWidget {
     required this.favorites,
     required this.lockedIds,
     required this.pinCode,
+    required this.serverUrl,
+    required this.username,
+    required this.password,
     required this.t,
     required this.brightness,
     required this.contrast,
@@ -1134,22 +1190,48 @@ class _CategoryScreenState extends State<CategoryScreen> {
     return ok;
   }
 
-  Future<void> _openItem(IptvItem item) async {
+  Future<void> _openItem(IptvItem item, List<IptvItem> playlist, int index) async {
     if (widget.lockedIds.contains(item.id)) {
       final ok = await _verifyPin();
       if (!ok) return;
     }
-    if (item.url.isEmpty) return;
     if (!mounted) return;
+
+    if (item.category == 'film') {
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (_) => MovieDetailsScreen(
+            item: item,
+            serverUrl: widget.serverUrl,
+            username: widget.username,
+            password: widget.password,
+            brightness: widget.brightness,
+            contrast: widget.contrast,
+            saturation: widget.saturation,
+            isFavorite: widget.favorites.contains(item.id),
+            t: widget.t,
+            onToggleFavorite: () {
+              widget.onToggleFavorite(item.id);
+              setState(() {});
+            },
+          ),
+        ),
+      );
+      return;
+    }
+
+    if (item.url.isEmpty) return;
     Navigator.push(
       context,
       MaterialPageRoute(
         builder: (_) => PlayerScreen(
-          title: item.name,
-          url: item.url,
+          playlist: playlist,
+          initialIndex: index,
           brightness: widget.brightness,
           contrast: widget.contrast,
           saturation: widget.saturation,
+          t: widget.t,
         ),
       ),
     );
@@ -1169,7 +1251,6 @@ class _CategoryScreenState extends State<CategoryScreen> {
       ),
       body: Row(
         children: [
-          // القائمة الجانبية للباقات (Categories)
           if (widget.categories.isNotEmpty)
             Container(
               width: 240,
@@ -1206,7 +1287,6 @@ class _CategoryScreenState extends State<CategoryScreen> {
                 ],
               ),
             ),
-          // محتوى الباقة المختارة
           Expanded(
             child: filtered.isEmpty
                 ? Center(child: Text(widget.t('empty'), style: const TextStyle(color: Colors.white60)))
@@ -1225,7 +1305,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
                           final isFav = widget.favorites.contains(item.id);
                           final isLocked = widget.lockedIds.contains(item.id);
                           return InkWell(
-                            onTap: () => _openItem(item),
+                            onTap: () => _openItem(item, filtered, i),
                             child: ClipRRect(
                               borderRadius: BorderRadius.circular(14),
                               child: Stack(
@@ -1321,7 +1401,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
                                 ),
                               ],
                             ),
-                            onTap: () => _openItem(item),
+                            onTap: () => _openItem(item, filtered, i),
                           );
                         },
                       ),
@@ -1332,20 +1412,261 @@ class _CategoryScreenState extends State<CategoryScreen> {
   }
 }
 
-class PlayerScreen extends StatefulWidget {
-  final String title;
-  final String url;
+// ======================= شاشة تفاصيل ونبذة الفيلم =======================
+class MovieDetailsScreen extends StatefulWidget {
+  final IptvItem item;
+  final String serverUrl;
+  final String username;
+  final String password;
   final double brightness;
   final double contrast;
   final double saturation;
+  final bool isFavorite;
+  final String Function(String) t;
+  final VoidCallback onToggleFavorite;
 
-  const PlayerScreen({
+  const MovieDetailsScreen({
     super.key,
-    required this.title,
-    required this.url,
+    required this.item,
+    required this.serverUrl,
+    required this.username,
+    required this.password,
     required this.brightness,
     required this.contrast,
     required this.saturation,
+    required this.isFavorite,
+    required this.t,
+    required this.onToggleFavorite,
+  });
+
+  @override
+  State<MovieDetailsScreen> createState() => _MovieDetailsScreenState();
+}
+
+class _MovieDetailsScreenState extends State<MovieDetailsScreen> {
+  bool isLoading = true;
+  String plot = '';
+  String cast = '';
+  String genre = '';
+  String releaseDate = '';
+  String duration = '';
+  String rating = '';
+  late bool fav;
+
+  @override
+  void initState() {
+    super.initState();
+    fav = widget.isFavorite;
+    _fetchMovieInfo();
+  }
+
+  Future<void> _fetchMovieInfo() async {
+    if (widget.serverUrl.isEmpty || widget.item.streamId.isEmpty) {
+      setState(() => isLoading = false);
+      return;
+    }
+    try {
+      final base = widget.serverUrl.endsWith('/')
+          ? widget.serverUrl.substring(0, widget.serverUrl.length - 1)
+          : widget.serverUrl;
+      final res = await http.get(Uri.parse(
+          '$base/player_api.php?username=${widget.username}&password=${widget.password}&action=get_vod_info&vod_id=${widget.item.streamId}'));
+      if (res.statusCode == 200) {
+        final data = jsonDecode(res.body);
+        final info = data['info'] ?? {};
+        setState(() {
+          plot = (info['plot'] ?? info['description'] ?? '').toString();
+          cast = (info['cast'] ?? '').toString();
+          genre = (info['genre'] ?? '').toString();
+          releaseDate = (info['releasedate'] ?? '').toString();
+          duration = (info['duration'] ?? '').toString();
+          rating = (info['rating'] ?? '').toString();
+          isLoading = false;
+        });
+        return;
+      }
+    } catch (_) {}
+    setState(() => isLoading = false);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: const Color(0xFF05070D),
+      body: Stack(
+        fit: StackFit.expand,
+        children: [
+          if (widget.item.logo.isNotEmpty)
+            Image.network(widget.item.logo,
+                fit: BoxFit.cover,
+                errorBuilder: (_, __, ___) => const SizedBox()),
+          Container(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                colors: [
+                  const Color(0xFF05070D).withOpacity(0.95),
+                  const Color(0xFF05070D).withOpacity(0.80),
+                  const Color(0xFF05070D).withOpacity(0.98),
+                ],
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+              ),
+            ),
+          ),
+          SafeArea(
+            child: Padding(
+              padding: const EdgeInsets.all(24),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  IconButton(
+                    icon: const Icon(Icons.arrow_back, color: Colors.white, size: 28),
+                    onPressed: () => Navigator.pop(context),
+                  ),
+                  const SizedBox(height: 12),
+                  Expanded(
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(18),
+                          child: SizedBox(
+                            width: 190,
+                            height: 280,
+                            child: widget.item.logo.isNotEmpty
+                                ? Image.network(widget.item.logo,
+                                    fit: BoxFit.cover,
+                                    errorBuilder: (_, __, ___) => Container(
+                                        color: const Color(0xFF141C30),
+                                        child: const Icon(Icons.movie, size: 54)))
+                                : Container(
+                                    color: const Color(0xFF141C30),
+                                    child: const Icon(Icons.movie, size: 54)),
+                          ),
+                        ),
+                        const SizedBox(width: 28),
+                        Expanded(
+                          child: SingleChildScrollView(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(widget.item.name,
+                                    style: const TextStyle(
+                                        fontSize: 28,
+                                        fontWeight: FontWeight.bold,
+                                        color: Colors.white)),
+                                const SizedBox(height: 12),
+                                if (isLoading)
+                                  const CircularProgressIndicator()
+                                else ...[
+                                  Wrap(
+                                    spacing: 10,
+                                    runSpacing: 8,
+                                    children: [
+                                      if (rating.isNotEmpty && rating != '0')
+                                        Chip(
+                                          backgroundColor: Colors.amber.withOpacity(0.2),
+                                          label: Text('⭐ $rating',
+                                              style: const TextStyle(color: Colors.amber)),
+                                        ),
+                                      if (releaseDate.isNotEmpty) Chip(label: Text(releaseDate)),
+                                      if (duration.isNotEmpty) Chip(label: Text(duration)),
+                                      if (genre.isNotEmpty) Chip(label: Text(genre)),
+                                    ],
+                                  ),
+                                  const SizedBox(height: 18),
+                                  Text(
+                                    plot.isNotEmpty ? plot : widget.t('no_plot'),
+                                    style: const TextStyle(
+                                        fontSize: 15, height: 1.6, color: Colors.white70),
+                                  ),
+                                  if (cast.isNotEmpty) ...[
+                                    const SizedBox(height: 14),
+                                    Text('${widget.t('cast')}: $cast',
+                                        style: const TextStyle(
+                                            fontSize: 13, color: Colors.white54)),
+                                  ],
+                                ],
+                                const SizedBox(height: 26),
+                                Row(
+                                  children: [
+                                    ElevatedButton.icon(
+                                      style: ElevatedButton.styleFrom(
+                                        backgroundColor: const Color(0xFF00A8FF),
+                                        foregroundColor: Colors.white,
+                                        padding: const EdgeInsets.symmetric(
+                                            horizontal: 28, vertical: 14),
+                                        shape: RoundedRectangleBorder(
+                                            borderRadius: BorderRadius.circular(14)),
+                                      ),
+                                      icon: const Icon(Icons.play_arrow_rounded, size: 28),
+                                      label: Text(widget.t('watch_movie'),
+                                          style: const TextStyle(
+                                              fontSize: 17, fontWeight: FontWeight.bold)),
+                                      onPressed: () {
+                                        Navigator.push(
+                                          context,
+                                          MaterialPageRoute(
+                                            builder: (_) => PlayerScreen(
+                                              playlist: [widget.item],
+                                              initialIndex: 0,
+                                              brightness: widget.brightness,
+                                              contrast: widget.contrast,
+                                              saturation: widget.saturation,
+                                              t: widget.t,
+                                            ),
+                                          ),
+                                        );
+                                      },
+                                    ),
+                                    const SizedBox(width: 14),
+                                    IconButton(
+                                      iconSize: 32,
+                                      icon: Icon(
+                                        fav ? Icons.star : Icons.star_border,
+                                        color: Colors.amber,
+                                      ),
+                                      onPressed: () {
+                                        widget.onToggleFavorite();
+                                        setState(() => fav = !fav);
+                                      },
+                                    ),
+                                  ],
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+// ======================= مشغل الفيديو (تبديل القنوات + الترجمة + الصوت) =======================
+class PlayerScreen extends StatefulWidget {
+  final List<IptvItem> playlist;
+  final int initialIndex;
+  final double brightness;
+  final double contrast;
+  final double saturation;
+  final String Function(String) t;
+
+  const PlayerScreen({
+    super.key,
+    required this.playlist,
+    required this.initialIndex,
+    required this.brightness,
+    required this.contrast,
+    required this.saturation,
+    required this.t,
   });
 
   @override
@@ -1355,37 +1676,244 @@ class PlayerScreen extends StatefulWidget {
 class _PlayerScreenState extends State<PlayerScreen> {
   late final Player player;
   late final VideoController controller;
+  late int currentIndex;
+  bool showOverlay = true;
+  Timer? _hideTimer;
+  final FocusNode _focusNode = FocusNode();
 
   @override
   void initState() {
     super.initState();
+    currentIndex = widget.initialIndex;
     player = Player();
     controller = VideoController(player);
-    player.open(Media(widget.url));
+    _playCurrent();
+  }
+
+  void _playCurrent() {
+    final item = widget.playlist[currentIndex];
+    if (item.url.isNotEmpty) {
+      player.open(Media(item.url));
+    }
+    _showOverlayTemp();
+  }
+
+  void _nextChannel() {
+    if (widget.playlist.length <= 1) return;
+    setState(() {
+      currentIndex = (currentIndex + 1) % widget.playlist.length;
+    });
+    _playCurrent();
+  }
+
+  void _prevChannel() {
+    if (widget.playlist.length <= 1) return;
+    setState(() {
+      currentIndex = (currentIndex - 1 + widget.playlist.length) % widget.playlist.length;
+    });
+    _playCurrent();
+  }
+
+  void _showOverlayTemp() {
+    _hideTimer?.cancel();
+    setState(() => showOverlay = true);
+    _hideTimer = Timer(const Duration(seconds: 4), () {
+      if (mounted) setState(() => showOverlay = false);
+    });
+  }
+
+  void _showSubtitleDialog() {
+    final tracks = player.state.tracks.subtitle;
+    showDialog(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        backgroundColor: const Color(0xFF0E1424),
+        title: Text(widget.t('subtitles')),
+        content: SizedBox(
+          width: 320,
+          child: ListView(
+            shrinkWrap: true,
+            children: [
+              ListTile(
+                leading: const Icon(Icons.subtitles_off, color: Colors.redAccent),
+                title: Text(widget.t('sub_off')),
+                onTap: () {
+                  player.setSubtitleTrack(SubtitleTrack.no());
+                  Navigator.pop(ctx);
+                },
+              ),
+              const Divider(color: Colors.white12),
+              ...tracks.where((t) => t.id != 'no' && t.id != 'auto').map((track) {
+                final label = track.title ?? track.language ?? 'Track ${track.id}';
+                final isSelected = player.state.track.subtitle.id == track.id;
+                return ListTile(
+                  leading: Icon(
+                    isSelected ? Icons.check_circle : Icons.subtitles,
+                    color: isSelected ? const Color(0xFF00B4FF) : Colors.white70,
+                  ),
+                  title: Text(label),
+                  onTap: () {
+                    player.setSubtitleTrack(track);
+                    Navigator.pop(ctx);
+                  },
+                );
+              }),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _showAudioDialog() {
+    final tracks = player.state.tracks.audio;
+    showDialog(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        backgroundColor: const Color(0xFF0E1424),
+        title: Text(widget.t('audio')),
+        content: SizedBox(
+          width: 320,
+          child: ListView(
+            shrinkWrap: true,
+            children: tracks.where((t) => t.id != 'no' && t.id != 'auto').map((track) {
+              final label = track.title ?? track.language ?? 'Audio ${track.id}';
+              final isSelected = player.state.track.audio.id == track.id;
+              return ListTile(
+                leading: Icon(
+                  isSelected ? Icons.check_circle : Icons.audiotrack,
+                  color: isSelected ? const Color(0xFF00B4FF) : Colors.white70,
+                ),
+                title: Text(label),
+                onTap: () {
+                  player.setAudioTrack(track);
+                  Navigator.pop(ctx);
+                },
+              );
+            }).toList(),
+          ),
+        ),
+      ),
+    );
   }
 
   @override
   void dispose() {
+    _hideTimer?.cancel();
+    _focusNode.dispose();
     player.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
+    final item = widget.playlist[currentIndex];
     final b = (widget.brightness - 1.0) * 255.0;
     final c = widget.contrast;
-    return Scaffold(
-      backgroundColor: Colors.black,
-      appBar: AppBar(title: Text(widget.title), backgroundColor: Colors.black54),
-      body: Center(
-        child: ColorFiltered(
-          colorFilter: ColorFilter.matrix([
-            c, 0, 0, 0, b,
-            0, c, 0, 0, b,
-            0, 0, c, 0, b,
-            0, 0, 0, 1, 0,
-          ]),
-          child: Video(controller: controller),
+
+    return Focus(
+      focusNode: _focusNode,
+      autofocus: true,
+      onKeyEvent: (node, event) {
+        if (event is KeyDownEvent) {
+          if (event.logicalKey == LogicalKeyboardKey.arrowUp ||
+              event.logicalKey == LogicalKeyboardKey.channelUp) {
+            _nextChannel();
+            return KeyEventResult.handled;
+          } else if (event.logicalKey == LogicalKeyboardKey.arrowDown ||
+              event.logicalKey == LogicalKeyboardKey.channelDown) {
+            _prevChannel();
+            return KeyEventResult.handled;
+          } else if (event.logicalKey == LogicalKeyboardKey.select ||
+              event.logicalKey == LogicalKeyboardKey.enter) {
+            _showOverlayTemp();
+            return KeyEventResult.handled;
+          }
+        }
+        return KeyEventResult.ignored;
+      },
+      child: Scaffold(
+        backgroundColor: Colors.black,
+        body: GestureDetector(
+          onTap: _showOverlayTemp,
+          child: Stack(
+            children: [
+              Center(
+                child: ColorFiltered(
+                  colorFilter: ColorFilter.matrix([
+                    c, 0, 0, 0, b,
+                    0, c, 0, 0, b,
+                    0, 0, c, 0, b,
+                    0, 0, 0, 1, 0,
+                  ]),
+                  child: Video(controller: controller),
+                ),
+              ),
+              if (showOverlay)
+                Positioned(
+                  bottom: 24,
+                  left: 24,
+                  right: 24,
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+                    decoration: BoxDecoration(
+                      color: Colors.black.withOpacity(0.78),
+                      borderRadius: BorderRadius.circular(18),
+                      border: Border.all(color: Colors.white24),
+                    ),
+                    child: Row(
+                      children: [
+                        if (widget.playlist.length > 1)
+                          IconButton(
+                            icon: const Icon(Icons.skip_previous, color: Colors.white, size: 28),
+                            onPressed: _prevChannel,
+                          ),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(
+                                item.name,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: const TextStyle(
+                                    fontSize: 18, fontWeight: FontWeight.bold, color: Colors.white),
+                              ),
+                              if (widget.playlist.length > 1)
+                                Text(
+                                  '${currentIndex + 1} / ${widget.playlist.length}',
+                                  style: const TextStyle(fontSize: 12, color: Colors.white60),
+                                ),
+                            ],
+                          ),
+                        ),
+                        IconButton(
+                          icon: const Icon(Icons.subtitles, color: Colors.white),
+                          tooltip: widget.t('subtitles'),
+                          onPressed: _showSubtitleDialog,
+                        ),
+                        IconButton(
+                          icon: const Icon(Icons.audiotrack, color: Colors.white),
+                          tooltip: widget.t('audio'),
+                          onPressed: _showAudioDialog,
+                        ),
+                        if (widget.playlist.length > 1)
+                          IconButton(
+                            icon: const Icon(Icons.skip_next, color: Colors.white, size: 28),
+                            onPressed: _nextChannel,
+                          ),
+                        IconButton(
+                          icon: const Icon(Icons.close, color: Colors.redAccent),
+                          onPressed: () => Navigator.pop(context),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+            ],
+          ),
         ),
       ),
     );
