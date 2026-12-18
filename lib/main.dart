@@ -18,8 +18,6 @@ const Map<String, Map<String, String>> kLang = {
     'app': 'Speed iptv',
     'playlist': 'القائمة الحالية',
     'no_server': 'لم يتم إضافة سيرفر',
-    'active': 'نشط',
-    'disconnected': 'غير متصل',
     'live': 'البث المباشر',
     'films': 'الأفلام',
     'series': 'المسلسلات',
@@ -43,17 +41,14 @@ const Map<String, Map<String, String>> kLang = {
     'username': 'اسم المستخدم (Username)',
     'password': 'كلمة المرور (Password)',
     'm3u_url': 'أو رابط M3U مباشر',
-    'display': 'تعديل الصورة',
     'brightness': 'السطوع',
     'contrast': 'التباين',
     'saturation': 'التشبع',
     'dim': 'تعتيم الخلفية',
-    'lock': 'قفل القنوات',
-    'hide': 'إخفاء القنوات',
     'enter_pin': 'أدخل رمز PIN (الافتراضي 0000)',
-    'wrong_pin': 'رمز خاطئ!',
-    'watch_now': 'مشاهدة الآن',
-    'empty': 'لا توجد عناصر هنا بعد',
+    'empty': 'لا توجد عناصر في هذه الباقة',
+    'all_cat': 'الكل',
+    'categories': 'الباقات',
     'search_hint': 'ابحث عن قناة، فيلم، مسلسل...',
     'reset_all': 'إلغاء القفل والإخفاء للكل',
   },
@@ -61,8 +56,6 @@ const Map<String, Map<String, String>> kLang = {
     'app': 'Speed iptv',
     'playlist': 'Current playlist',
     'no_server': 'No server added',
-    'active': 'Active',
-    'disconnected': 'Disconnected',
     'live': 'Live TV',
     'films': 'Films',
     'series': 'Series',
@@ -86,17 +79,14 @@ const Map<String, Map<String, String>> kLang = {
     'username': 'Username',
     'password': 'Password',
     'm3u_url': 'Or Direct M3U URL',
-    'display': 'Picture Settings',
     'brightness': 'Brightness',
     'contrast': 'Contrast',
     'saturation': 'Saturation',
     'dim': 'Background Dim',
-    'lock': 'Parental Lock',
-    'hide': 'Hide Channels',
     'enter_pin': 'Enter PIN (Default 0000)',
-    'wrong_pin': 'Wrong PIN!',
-    'watch_now': 'Watch Now',
-    'empty': 'No items available yet',
+    'empty': 'No items in this category',
+    'all_cat': 'All',
+    'categories': 'Categories',
     'search_hint': 'Search channels, films, series...',
     'reset_all': 'Unlock & Unhide All',
   },
@@ -104,8 +94,6 @@ const Map<String, Map<String, String>> kLang = {
     'app': 'Speed iptv',
     'playlist': 'Huidige lijst',
     'no_server': 'Geen server',
-    'active': 'Actief',
-    'disconnected': 'Niet verbonden',
     'live': 'Live TV',
     'films': 'Films',
     'series': 'Series',
@@ -129,17 +117,14 @@ const Map<String, Map<String, String>> kLang = {
     'username': 'Gebruikersnaam',
     'password': 'Wachtwoord',
     'm3u_url': 'Of directe M3U URL',
-    'display': 'Beeldinstellingen',
     'brightness': 'Helderheid',
     'contrast': 'Contrast',
     'saturation': 'Verzadiging',
     'dim': 'Achtergrond Dimmen',
-    'lock': 'Kinderslot',
-    'hide': 'Zenders Verbergen',
     'enter_pin': 'Voer PIN in (standaard 0000)',
-    'wrong_pin': 'Verkeerde PIN!',
-    'watch_now': 'Nu Kijken',
-    'empty': 'Nog geen items',
+    'empty': 'Geen items in deze groep',
+    'all_cat': 'Alles',
+    'categories': 'Categorieën',
     'search_hint': 'Zoek zenders, films, series...',
     'reset_all': 'Alles ontgrendelen',
   },
@@ -147,8 +132,6 @@ const Map<String, Map<String, String>> kLang = {
     'app': 'Speed iptv',
     'playlist': 'Mevcut liste',
     'no_server': 'Sunucu eklenmedi',
-    'active': 'Aktif',
-    'disconnected': 'Bağlı değil',
     'live': 'Canlı TV',
     'films': 'Filmler',
     'series': 'Diziler',
@@ -172,23 +155,20 @@ const Map<String, Map<String, String>> kLang = {
     'username': 'Kullanıcı Adı',
     'password': 'Şifre',
     'm3u_url': 'Veya M3U Bağlantısı',
-    'display': 'Görüntü Ayarları',
     'brightness': 'Parlaklık',
     'contrast': 'Kontrast',
     'saturation': 'Doygunluk',
     'dim': 'Arka Plan Karartma',
-    'lock': 'Kanal Kilidi',
-    'hide': 'Kanalları Gizle',
     'enter_pin': 'PIN girin (Varsayılan 0000)',
-    'wrong_pin': 'Hatalı PIN!',
-    'watch_now': 'Şimdi İzle',
-    'empty': 'Henüz içerik yok',
+    'empty': 'Bu kategoride içerik yok',
+    'all_cat': 'Tümü',
+    'categories': 'Kategoriler',
     'search_hint': 'Kanal, film, dizi ara...',
     'reset_all': 'Tüm Kilitleri Kaldır',
   },
 };
 
-// ======================= الخلفيات الزاهية (Apple TV / macOS) =======================
+// ======================= الخلفيات (داكنة وفخمة + زاهية) =======================
 class AppWallpaper {
   final String name;
   final List<Color> colors;
@@ -196,15 +176,21 @@ class AppWallpaper {
 }
 
 const List<AppWallpaper> kWallpapers = [
-  AppWallpaper('Midnight TV', [Color(0xFF0A1633), Color(0xFF1A0F3B), Color(0xFF091D2A)]),
-  AppWallpaper('macOS Sonoma', [Color(0xFF1D4E89), Color(0xFF00B2CA), Color(0xFF7DCFB6)]),
-  AppWallpaper('macOS Sequoia', [Color(0xFFFF5F6D), Color(0xFF8E2DE2), Color(0xFF4A00E0)]),
-  AppWallpaper('iPhone Aurora', [Color(0xFF00C6FF), Color(0xFF0072FF), Color(0xFF7F00FF)]),
-  AppWallpaper('Sunset Mojave', [Color(0xFFFA709A), Color(0xFFFEE140), Color(0xFFFF4E50)]),
-  AppWallpaper('Neon Berry', [Color(0xFFFC00FF), Color(0xFF00DBDE), Color(0xFF1A0033)]),
-  AppWallpaper('Deep Ocean', [Color(0xFF0F2027), Color(0xFF203A43), Color(0xFF2C5364)]),
-  AppWallpaper('Emerald Sky', [Color(0xFF11998E), Color(0xFF38EF7D), Color(0xFF05386B)]),
+  AppWallpaper('Obsidian TV', [Color(0xFF05070D), Color(0xFF0B132B), Color(0xFF050A14)]),
+  AppWallpaper('Deep Space', [Color(0xFF090B1A), Color(0xFF1A103D), Color(0xFF060E1F)]),
+  AppWallpaper('Midnight Blue', [Color(0xFF040C1C), Color(0xFF0D253F), Color(0xFF051322)]),
+  AppWallpaper('Dark Aurora', [Color(0xFF081421), Color(0xFF113F67), Color(0xFF22163B)]),
+  AppWallpaper('Royal Velvet', [Color(0xFF12071E), Color(0xFF2C0F4A), Color(0xFF0B1021)]),
+  AppWallpaper('Emerald Dark', [Color(0xFF051614), Color(0xFF0B3530), Color(0xFF07131E)]),
+  AppWallpaper('Sunset Dark', [Color(0xFF1B0A16), Color(0xFF42152E), Color(0xFF161329)]),
+  AppWallpaper('macOS Sonoma', [Color(0xFF0E2A47), Color(0xFF0B5563), Color(0xFF1A2238)]),
 ];
+
+class IptvCategory {
+  final String id;
+  final String name;
+  IptvCategory({required this.id, required this.name});
+}
 
 class IptvItem {
   final String id;
@@ -212,6 +198,7 @@ class IptvItem {
   final String url;
   final String logo;
   final String category; // live, film, series, radio
+  final String categoryId;
 
   IptvItem({
     required this.id,
@@ -219,6 +206,7 @@ class IptvItem {
     required this.url,
     required this.logo,
     required this.category,
+    required this.categoryId,
   });
 }
 
@@ -231,7 +219,7 @@ class SpeedIptvApp extends StatelessWidget {
       title: 'Speed iptv',
       debugShowCheckedModeBanner: false,
       theme: ThemeData.dark().copyWith(
-        scaffoldBackgroundColor: const Color(0xFF090D18),
+        scaffoldBackgroundColor: const Color(0xFF05070D),
         colorScheme: const ColorScheme.dark(primary: Color(0xFF00B4FF)),
       ),
       home: const HomeScreen(),
@@ -248,7 +236,7 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   String lang = 'ar';
-  int wallpaperIndex = 0;
+  int wallpaperIndex = 0; // الافتراضي: Obsidian TV الداكن الفخم
   double bgDim = 0.25;
   double brightness = 1.0;
   double contrast = 1.0;
@@ -263,6 +251,10 @@ class _HomeScreenState extends State<HomeScreen> {
   bool isConnected = false;
   bool isLoading = false;
   String statusText = '';
+
+  List<IptvCategory> liveCats = [];
+  List<IptvCategory> vodCats = [];
+  List<IptvCategory> seriesCats = [];
 
   List<IptvItem> liveList = [];
   List<IptvItem> filmsList = [];
@@ -331,6 +323,23 @@ class _HomeScreenState extends State<HomeScreen> {
     await prefs.setStringList('hiddenIds', hiddenIds.toList());
   }
 
+  Future<List<IptvCategory>> _fetchCats(String base, String action) async {
+    try {
+      final res = await http.get(Uri.parse(
+          '$base/player_api.php?username=$username&password=$password&action=$action'));
+      if (res.statusCode == 200) {
+        final data = jsonDecode(res.body) as List;
+        return data
+            .map((e) => IptvCategory(
+                  id: e['category_id']?.toString() ?? '0',
+                  name: e['category_name']?.toString() ?? 'Other',
+                ))
+            .toList();
+      }
+    } catch (_) {}
+    return [];
+  }
+
   Future<void> _connectXtream() async {
     setState(() {
       isLoading = true;
@@ -341,6 +350,12 @@ class _HomeScreenState extends State<HomeScreen> {
           ? serverUrl.substring(0, serverUrl.length - 1)
           : serverUrl;
 
+      // 1. جلب الباقات (Categories)
+      liveCats = await _fetchCats(base, 'get_live_categories');
+      vodCats = await _fetchCats(base, 'get_vod_categories');
+      seriesCats = await _fetchCats(base, 'get_series_categories');
+
+      // 2. جلب القنوات المباشرة والراديو
       final liveRes = await http.get(Uri.parse(
           '$base/player_api.php?username=$username&password=$password&action=get_live_streams'));
       if (liveRes.statusCode == 200) {
@@ -350,12 +365,14 @@ class _HomeScreenState extends State<HomeScreen> {
         for (final e in data) {
           final id = e['stream_id'].toString();
           final type = (e['stream_type'] ?? '').toString().toLowerCase();
+          final catId = e['category_id']?.toString() ?? '0';
           final item = IptvItem(
             id: 'live_$id',
             name: e['name'] ?? 'Channel',
             url: '$base/live/$username/$password/$id.ts',
             logo: e['stream_icon'] ?? '',
             category: type.contains('radio') ? 'radio' : 'live',
+            categoryId: catId,
           );
           if (item.category == 'radio') {
             r.add(item);
@@ -367,6 +384,7 @@ class _HomeScreenState extends State<HomeScreen> {
         radioList = r;
       }
 
+      // 3. جلب الأفلام
       final vodRes = await http.get(Uri.parse(
           '$base/player_api.php?username=$username&password=$password&action=get_vod_streams'));
       if (vodRes.statusCode == 200) {
@@ -380,10 +398,12 @@ class _HomeScreenState extends State<HomeScreen> {
             url: '$base/movie/$username/$password/$id.$ext',
             logo: e['stream_icon'] ?? '',
             category: 'film',
+            categoryId: e['category_id']?.toString() ?? '0',
           );
         }).toList();
       }
 
+      // 4. جلب المسلسلات
       final serRes = await http.get(Uri.parse(
           '$base/player_api.php?username=$username&password=$password&action=get_series'));
       if (serRes.statusCode == 200) {
@@ -396,6 +416,7 @@ class _HomeScreenState extends State<HomeScreen> {
             url: '',
             logo: e['cover'] ?? '',
             category: 'series',
+            categoryId: e['category_id']?.toString() ?? '0',
           );
         }).toList();
       }
@@ -425,15 +446,22 @@ class _HomeScreenState extends State<HomeScreen> {
       if (res.statusCode == 200) {
         final lines = const LineSplitter().convert(res.body);
         final List<IptvItem> parsed = [];
+        final Map<String, IptvCategory> catMap = {};
         String currentName = '';
         String currentLogo = '';
+        String currentGroup = 'Other';
         int c = 0;
+
         for (final line in lines) {
           if (line.startsWith('#EXTINF')) {
             final comma = line.lastIndexOf(',');
             currentName = comma != -1 ? line.substring(comma + 1).trim() : 'Channel $c';
             final logoMatch = RegExp(r'tvg-logo="([^"]*)"').firstMatch(line);
             currentLogo = logoMatch?.group(1) ?? '';
+            final groupMatch = RegExp(r'group-title="([^"]*)"').firstMatch(line);
+            currentGroup = groupMatch?.group(1)?.trim() ?? 'Other';
+            if (currentGroup.isEmpty) currentGroup = 'Other';
+            catMap[currentGroup] = IptvCategory(id: currentGroup, name: currentGroup);
           } else if (line.startsWith('http')) {
             parsed.add(IptvItem(
               id: 'm3u_${c++}',
@@ -441,11 +469,13 @@ class _HomeScreenState extends State<HomeScreen> {
               url: line.trim(),
               logo: currentLogo,
               category: 'live',
+              categoryId: currentGroup,
             ));
           }
         }
         setState(() {
           liveList = parsed;
+          liveCats = catMap.values.toList();
           isConnected = true;
           isLoading = false;
           playlistName = 'M3U Playlist';
@@ -479,7 +509,7 @@ class _HomeScreenState extends State<HomeScreen> {
       builder: (_) => Directionality(
         textDirection: lang == 'ar' ? TextDirection.rtl : TextDirection.ltr,
         child: AlertDialog(
-          backgroundColor: const Color(0xFF12182B),
+          backgroundColor: const Color(0xFF0E1424),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
           title: Text(t('add_server')),
           content: SingleChildScrollView(
@@ -529,7 +559,7 @@ class _HomeScreenState extends State<HomeScreen> {
         builder: (ctx, setD) => Directionality(
           textDirection: lang == 'ar' ? TextDirection.rtl : TextDirection.ltr,
           child: AlertDialog(
-            backgroundColor: const Color(0xFF12182B),
+            backgroundColor: const Color(0xFF0E1424),
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
             title: Text(t('wallpapers')),
             content: SizedBox(
@@ -559,7 +589,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(12),
                             gradient: LinearGradient(colors: w.colors),
-                            border: selected ? Border.all(color: Colors.white, width: 2.5) : null,
+                            border: selected ? Border.all(color: const Color(0xFF00B4FF), width: 2.5) : null,
                           ),
                           child: Center(
                             child: Text(
@@ -592,9 +622,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 ],
               ),
             ),
-            actions: [
-              TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('OK')),
-            ],
+            actions: [TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('OK'))],
           ),
         ),
       ),
@@ -608,7 +636,7 @@ class _HomeScreenState extends State<HomeScreen> {
         builder: (ctx, setD) => Directionality(
           textDirection: lang == 'ar' ? TextDirection.rtl : TextDirection.ltr,
           child: AlertDialog(
-            backgroundColor: const Color(0xFF12182B),
+            backgroundColor: const Color(0xFF0E1424),
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
             title: Text(t('settings')),
             content: SizedBox(
@@ -683,9 +711,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 ],
               ),
             ),
-            actions: [
-              TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('OK')),
-            ],
+            actions: [TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('OK'))],
           ),
         ),
       ),
@@ -702,12 +728,12 @@ class _HomeScreenState extends State<HomeScreen> {
       builder: (_) => StatefulBuilder(
         builder: (ctx, setD) {
           final results = query.isEmpty
-              ? all.take(20).toList()
-              : all.where((e) => e.name.toLowerCase().contains(query.toLowerCase())).toList();
+              ? all.take(25).toList()
+              : all.where((e) => e.name.toLowerCase().contains(query.toLowerCase())).take(50).toList();
           return Directionality(
             textDirection: lang == 'ar' ? TextDirection.rtl : TextDirection.ltr,
             child: AlertDialog(
-              backgroundColor: const Color(0xFF12182B),
+              backgroundColor: const Color(0xFF0E1424),
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
               title: TextField(
                 autofocus: true,
@@ -715,7 +741,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 onChanged: (v) => setD(() => query = v),
               ),
               content: SizedBox(
-                width: 400,
+                width: 420,
                 height: 300,
                 child: ListView.builder(
                   itemCount: results.length,
@@ -752,7 +778,7 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  void _openCategory(String title, List<IptvItem> items, {bool isPoster = false}) {
+  void _openCategoryScreen(String title, List<IptvCategory> cats, List<IptvItem> items, {bool isPoster = false}) {
     final visible = items.where((e) => !hiddenIds.contains(e.id)).toList();
     Navigator.push(
       context,
@@ -761,6 +787,7 @@ class _HomeScreenState extends State<HomeScreen> {
           textDirection: lang == 'ar' ? TextDirection.rtl : TextDirection.ltr,
           child: CategoryScreen(
             title: title,
+            categories: cats,
             items: visible,
             isPosterGrid: isPoster,
             favorites: favorites,
@@ -788,12 +815,14 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
+  // بطاقة Apple TV زجاجية داكنة وفخمة
   Widget _tvCard({
     required String title,
     required String subtitle,
     required IconData icon,
-    required List<Color> gradient,
+    required Color accent,
     required VoidCallback onTap,
+    bool highlight = false,
   }) {
     return Expanded(
       child: Padding(
@@ -802,21 +831,26 @@ class _HomeScreenState extends State<HomeScreen> {
           color: Colors.transparent,
           child: InkWell(
             onTap: onTap,
-            borderRadius: BorderRadius.circular(28),
+            borderRadius: BorderRadius.circular(26),
             child: Container(
-              height: 175,
+              height: 185,
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(28),
+                borderRadius: BorderRadius.circular(26),
                 gradient: LinearGradient(
-                  colors: gradient,
+                  colors: highlight
+                      ? [accent, accent.withOpacity(0.65)]
+                      : [const Color(0xFF1A2238).withOpacity(0.92), const Color(0xFF0E1424).withOpacity(0.95)],
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                 ),
-                border: Border.all(color: Colors.white.withOpacity(0.28), width: 1.5),
+                border: Border.all(
+                  color: highlight ? Colors.white.withOpacity(0.55) : accent.withOpacity(0.45),
+                  width: highlight ? 2 : 1.3,
+                ),
                 boxShadow: [
                   BoxShadow(
-                    color: gradient.first.withOpacity(0.45),
-                    blurRadius: 18,
+                    color: highlight ? accent.withOpacity(0.45) : Colors.black.withOpacity(0.5),
+                    blurRadius: highlight ? 24 : 14,
                     offset: const Offset(0, 8),
                   )
                 ],
@@ -825,20 +859,20 @@ class _HomeScreenState extends State<HomeScreen> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Container(
-                    padding: const EdgeInsets.all(14),
+                    padding: const EdgeInsets.all(15),
                     decoration: BoxDecoration(
-                      color: Colors.white.withOpacity(0.2),
+                      color: highlight ? Colors.white.withOpacity(0.22) : accent.withOpacity(0.18),
                       borderRadius: BorderRadius.circular(20),
                     ),
-                    child: Icon(icon, size: 38, color: Colors.white),
+                    child: Icon(icon, size: 38, color: highlight ? Colors.white : accent),
                   ),
-                  const SizedBox(height: 12),
+                  const SizedBox(height: 14),
                   Text(title,
                       textAlign: TextAlign.center,
-                      style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.white)),
-                  const SizedBox(height: 4),
+                      style: const TextStyle(fontSize: 17, fontWeight: FontWeight.bold, color: Colors.white)),
+                  const SizedBox(height: 5),
                   Text(subtitle,
-                      style: const TextStyle(fontSize: 12, color: Colors.white70)),
+                      style: TextStyle(fontSize: 12, color: highlight ? Colors.white70 : Colors.white54)),
                 ],
               ),
             ),
@@ -850,23 +884,23 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Widget _toolButton(IconData icon, String label, VoidCallback onTap) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 4),
+      padding: const EdgeInsets.symmetric(horizontal: 5),
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(22),
         child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
+          padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
           decoration: BoxDecoration(
-            color: Colors.white.withOpacity(0.12),
-            borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: Colors.white.withOpacity(0.18)),
+            color: const Color(0xFF141C30).withOpacity(0.85),
+            borderRadius: BorderRadius.circular(22),
+            border: Border.all(color: Colors.white.withOpacity(0.14)),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(icon, size: 17, color: Colors.white),
-              const SizedBox(width: 6),
-              Text(label, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600)),
+              Icon(icon, size: 17, color: const Color(0xFF38C9FF)),
+              const SizedBox(width: 7),
+              Text(label, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: Colors.white)),
             ],
           ),
         ),
@@ -897,10 +931,9 @@ class _HomeScreenState extends State<HomeScreen> {
             color: Colors.black.withOpacity(bgDim),
             child: SafeArea(
               child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+                padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 16),
                 child: Column(
                   children: [
-                    // الساعة في الأعلى
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
@@ -909,35 +942,34 @@ class _HomeScreenState extends State<HomeScreen> {
                             Container(
                               padding: const EdgeInsets.all(8),
                               decoration: BoxDecoration(
-                                color: const Color(0xFF00B4FF).withOpacity(0.25),
+                                gradient: const LinearGradient(colors: [Color(0xFF00B4FF), Color(0xFF7F00FF)]),
                                 borderRadius: BorderRadius.circular(12),
                               ),
-                              child: const Icon(Icons.play_arrow_rounded, color: Color(0xFF38C9FF), size: 22),
+                              child: const Icon(Icons.play_arrow_rounded, color: Colors.white, size: 22),
                             ),
                             const SizedBox(width: 10),
                             const Text(
                               'Speed iptv',
-                              style: TextStyle(fontSize: 22, fontWeight: FontWeight.w900, letterSpacing: 0.6),
+                              style: TextStyle(fontSize: 24, fontWeight: FontWeight.w900, letterSpacing: 0.6),
                             ),
                           ],
                         ),
                         Text(
                           timeStr,
-                          style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: Colors.white),
+                          style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: Colors.white),
                         ),
                       ],
                     ),
-                    const SizedBox(height: 10),
-                    // شريط حالة السيرفر
+                    const SizedBox(height: 12),
                     InkWell(
                       onTap: _openAddServerDialog,
                       borderRadius: BorderRadius.circular(24),
                       child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 7),
+                        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
                         decoration: BoxDecoration(
-                          color: Colors.black.withOpacity(0.35),
+                          color: Colors.black.withOpacity(0.48),
                           borderRadius: BorderRadius.circular(24),
-                          border: Border.all(color: Colors.white.withOpacity(0.18)),
+                          border: Border.all(color: Colors.white.withOpacity(0.14)),
                         ),
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
@@ -950,7 +982,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             const SizedBox(width: 8),
                             Text(
                               '${t('playlist')}: ${playlistName.isEmpty ? t('no_server') : playlistName}',
-                              style: const TextStyle(fontSize: 13),
+                              style: const TextStyle(fontSize: 13, color: Colors.white),
                             ),
                             if (statusText.isNotEmpty) ...[
                               const SizedBox(width: 10),
@@ -963,51 +995,51 @@ class _HomeScreenState extends State<HomeScreen> {
                     if (isLoading)
                       const Padding(
                         padding: EdgeInsets.only(top: 10),
-                        child: LinearProgressIndicator(minHeight: 2),
+                        child: LinearProgressIndicator(minHeight: 2, color: Color(0xFF00B4FF)),
                       ),
                     const Spacer(),
-                    // 5 بطاقات زجاجية على ستايل Apple TV
+                    // 5 بطاقات فخمة داكنة مع تمييز البث المباشر
                     Row(
                       children: [
                         _tvCard(
                           title: t('live'),
                           subtitle: '${liveList.length} ${t('channels')}',
                           icon: Icons.live_tv_rounded,
-                          gradient: const [Color(0xFF00B4FF), Color(0xFF0052D4)],
-                          onTap: () => _openCategory(t('live'), liveList),
+                          accent: const Color(0xFF00A8FF),
+                          highlight: true,
+                          onTap: () => _openCategoryScreen(t('live'), liveCats, liveList),
                         ),
                         _tvCard(
                           title: t('films'),
                           subtitle: '${filmsList.length} ${t('films_c')}',
                           icon: Icons.movie_creation_rounded,
-                          gradient: const [Color(0xFFFF416C), Color(0xFFFF4B2B)],
-                          onTap: () => _openCategory(t('films'), filmsList, isPoster: true),
+                          accent: const Color(0xFFFF4B5C),
+                          onTap: () => _openCategoryScreen(t('films'), vodCats, filmsList, isPoster: true),
                         ),
                         _tvCard(
                           title: t('series'),
                           subtitle: '${seriesList.length} ${t('series_c')}',
                           icon: Icons.video_library_rounded,
-                          gradient: const [Color(0xFF8E2DE2), Color(0xFF4A00E0)],
-                          onTap: () => _openCategory(t('series'), seriesList, isPoster: true),
+                          accent: const Color(0xFF9B51E0),
+                          onTap: () => _openCategoryScreen(t('series'), seriesCats, seriesList, isPoster: true),
                         ),
                         _tvCard(
                           title: t('radio'),
                           subtitle: '${radioList.length} ${t('stations')}',
                           icon: Icons.radio_rounded,
-                          gradient: const [Color(0xFF11998E), Color(0xFF0F766E)],
-                          onTap: () => _openCategory(t('radio'), radioList),
+                          accent: const Color(0xFF20C997),
+                          onTap: () => _openCategoryScreen(t('radio'), [], radioList),
                         ),
                         _tvCard(
                           title: t('favorites'),
                           subtitle: '${favItems.length} ${t('items')}',
                           icon: Icons.star_rounded,
-                          gradient: const [Color(0xFFF7971E), Color(0xFFFFD200)],
-                          onTap: () => _openCategory(t('favorites'), favItems),
+                          accent: const Color(0xFFFFC107),
+                          onTap: () => _openCategoryScreen(t('favorites'), [], favItems),
                         ),
                       ],
                     ),
                     const Spacer(),
-                    // الشريط السفلي
                     SingleChildScrollView(
                       scrollDirection: Axis.horizontal,
                       child: Row(
@@ -1036,8 +1068,10 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 }
 
+// ======================= شاشة الباقات والقنوات/الأفلام =======================
 class CategoryScreen extends StatefulWidget {
   final String title;
+  final List<IptvCategory> categories;
   final List<IptvItem> items;
   final bool isPosterGrid;
   final Set<String> favorites;
@@ -1054,6 +1088,7 @@ class CategoryScreen extends StatefulWidget {
   const CategoryScreen({
     super.key,
     required this.title,
+    required this.categories,
     required this.items,
     required this.isPosterGrid,
     required this.favorites,
@@ -1073,13 +1108,15 @@ class CategoryScreen extends StatefulWidget {
 }
 
 class _CategoryScreenState extends State<CategoryScreen> {
+  String selectedCatId = 'ALL';
+
   Future<bool> _verifyPin() async {
     final ctrl = TextEditingController();
     bool ok = false;
     await showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        backgroundColor: const Color(0xFF12182B),
+        backgroundColor: const Color(0xFF0E1424),
         title: Text(widget.t('enter_pin')),
         content: TextField(controller: ctrl, obscureText: true, keyboardType: TextInputType.number),
         actions: [
@@ -1120,126 +1157,177 @@ class _CategoryScreenState extends State<CategoryScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final filtered = selectedCatId == 'ALL'
+        ? widget.items
+        : widget.items.where((e) => e.categoryId == selectedCatId).toList();
+
     return Scaffold(
-      backgroundColor: const Color(0xFF0A0D18),
-      appBar: AppBar(title: Text(widget.title), backgroundColor: Colors.black54),
-      body: widget.items.isEmpty
-          ? Center(child: Text(widget.t('empty'), style: const TextStyle(color: Colors.white60)))
-          : widget.isPosterGrid
-              ? GridView.builder(
-                  padding: const EdgeInsets.all(16),
-                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 5,
-                    childAspectRatio: 0.66,
-                    crossAxisSpacing: 14,
-                    mainAxisSpacing: 14,
+      backgroundColor: const Color(0xFF05070D),
+      appBar: AppBar(
+        title: Text('${widget.title} (${filtered.length})'),
+        backgroundColor: const Color(0xFF0A0F1F),
+      ),
+      body: Row(
+        children: [
+          // القائمة الجانبية للباقات (Categories)
+          if (widget.categories.isNotEmpty)
+            Container(
+              width: 240,
+              color: const Color(0xFF0B1120),
+              child: ListView(
+                children: [
+                  ListTile(
+                    selected: selectedCatId == 'ALL',
+                    selectedTileColor: const Color(0xFF00A8FF).withOpacity(0.22),
+                    title: Text(widget.t('all_cat'),
+                        style: const TextStyle(fontWeight: FontWeight.bold)),
+                    trailing: Text('${widget.items.length}',
+                        style: const TextStyle(color: Colors.white54, fontSize: 12)),
+                    onTap: () => setState(() => selectedCatId = 'ALL'),
                   ),
-                  itemCount: widget.items.length,
-                  itemBuilder: (_, i) {
-                    final item = widget.items[i];
-                    final isFav = widget.favorites.contains(item.id);
-                    final isLocked = widget.lockedIds.contains(item.id);
-                    return InkWell(
-                      onTap: () => _openItem(item),
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(16),
-                        child: Stack(
-                          fit: StackFit.expand,
-                          children: [
-                            item.logo.isNotEmpty
-                                ? Image.network(item.logo,
-                                    fit: BoxFit.cover,
-                                    errorBuilder: (_, __, ___) =>
-                                        Container(color: Colors.blueGrey.shade900, child: const Icon(Icons.movie, size: 42)))
-                                : Container(color: Colors.blueGrey.shade900, child: const Icon(Icons.movie, size: 42)),
-                            Positioned(
-                              bottom: 0,
-                              left: 0,
-                              right: 0,
-                              child: Container(
-                                padding: const EdgeInsets.all(8),
-                                color: Colors.black87,
-                                child: Text(item.name,
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
-                              ),
-                            ),
-                            Positioned(
-                              top: 4,
-                              right: 4,
-                              child: Row(
-                                mainAxisSize: MainAxisSize.min,
+                  const Divider(height: 1, color: Colors.white12),
+                  ...widget.categories.map((c) {
+                    final count = widget.items.where((e) => e.categoryId == c.id).length;
+                    final isSel = selectedCatId == c.id;
+                    return ListTile(
+                      selected: isSel,
+                      selectedTileColor: const Color(0xFF00A8FF).withOpacity(0.22),
+                      title: Text(c.name,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                              fontSize: 13,
+                              color: isSel ? const Color(0xFF38C9FF) : Colors.white)),
+                      trailing: Text('$count',
+                          style: const TextStyle(color: Colors.white38, fontSize: 11)),
+                      onTap: () => setState(() => selectedCatId = c.id),
+                    );
+                  }),
+                ],
+              ),
+            ),
+          // محتوى الباقة المختارة
+          Expanded(
+            child: filtered.isEmpty
+                ? Center(child: Text(widget.t('empty'), style: const TextStyle(color: Colors.white60)))
+                : widget.isPosterGrid
+                    ? GridView.builder(
+                        padding: const EdgeInsets.all(14),
+                        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                          crossAxisCount: 5,
+                          childAspectRatio: 0.66,
+                          crossAxisSpacing: 12,
+                          mainAxisSpacing: 12,
+                        ),
+                        itemCount: filtered.length,
+                        itemBuilder: (_, i) {
+                          final item = filtered[i];
+                          final isFav = widget.favorites.contains(item.id);
+                          final isLocked = widget.lockedIds.contains(item.id);
+                          return InkWell(
+                            onTap: () => _openItem(item),
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.circular(14),
+                              child: Stack(
+                                fit: StackFit.expand,
                                 children: [
-                                  IconButton(
-                                    icon: Icon(isFav ? Icons.star : Icons.star_border, color: Colors.amber, size: 20),
-                                    onPressed: () {
-                                      widget.onToggleFavorite(item.id);
-                                      setState(() {});
-                                    },
+                                  item.logo.isNotEmpty
+                                      ? Image.network(item.logo,
+                                          fit: BoxFit.cover,
+                                          errorBuilder: (_, __, ___) =>
+                                              Container(color: const Color(0xFF141C30), child: const Icon(Icons.movie, size: 38)))
+                                      : Container(color: const Color(0xFF141C30), child: const Icon(Icons.movie, size: 38)),
+                                  Positioned(
+                                    bottom: 0,
+                                    left: 0,
+                                    right: 0,
+                                    child: Container(
+                                      padding: const EdgeInsets.all(7),
+                                      color: Colors.black87,
+                                      child: Text(item.name,
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold)),
+                                    ),
                                   ),
-                                  IconButton(
-                                    icon: Icon(isLocked ? Icons.lock : Icons.lock_open,
-                                        color: isLocked ? Colors.redAccent : Colors.white70, size: 18),
-                                    onPressed: () {
-                                      widget.onToggleLock(item.id);
-                                      setState(() {});
-                                    },
+                                  Positioned(
+                                    top: 4,
+                                    right: 4,
+                                    child: Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        IconButton(
+                                          icon: Icon(isFav ? Icons.star : Icons.star_border, color: Colors.amber, size: 19),
+                                          onPressed: () {
+                                            widget.onToggleFavorite(item.id);
+                                            setState(() {});
+                                          },
+                                        ),
+                                        IconButton(
+                                          icon: Icon(isLocked ? Icons.lock : Icons.lock_open,
+                                              color: isLocked ? Colors.redAccent : Colors.white70, size: 17),
+                                          onPressed: () {
+                                            widget.onToggleLock(item.id);
+                                            setState(() {});
+                                          },
+                                        ),
+                                      ],
+                                    ),
                                   ),
                                 ],
                               ),
                             ),
-                          ],
-                        ),
+                          );
+                        },
+                      )
+                    : ListView.builder(
+                        itemCount: filtered.length,
+                        itemBuilder: (_, i) {
+                          final item = filtered[i];
+                          final isFav = widget.favorites.contains(item.id);
+                          final isLocked = widget.lockedIds.contains(item.id);
+                          return ListTile(
+                            leading: item.logo.isNotEmpty
+                                ? Image.network(item.logo,
+                                    width: 42,
+                                    height: 42,
+                                    errorBuilder: (_, __, ___) => const Icon(Icons.tv))
+                                : const Icon(Icons.tv),
+                            title: Text(item.name),
+                            trailing: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                IconButton(
+                                  icon: Icon(isFav ? Icons.star : Icons.star_border, color: Colors.amber),
+                                  onPressed: () {
+                                    widget.onToggleFavorite(item.id);
+                                    setState(() {});
+                                  },
+                                ),
+                                IconButton(
+                                  icon: Icon(isLocked ? Icons.lock : Icons.lock_open,
+                                      color: isLocked ? Colors.redAccent : Colors.white60),
+                                  onPressed: () {
+                                    widget.onToggleLock(item.id);
+                                    setState(() {});
+                                  },
+                                ),
+                                IconButton(
+                                  icon: const Icon(Icons.visibility_off, color: Colors.white38),
+                                  onPressed: () {
+                                    widget.onHide(item.id);
+                                    setState(() => widget.items.remove(item));
+                                  },
+                                ),
+                              ],
+                            ),
+                            onTap: () => _openItem(item),
+                          );
+                        },
                       ),
-                    );
-                  },
-                )
-              : ListView.builder(
-                  itemCount: widget.items.length,
-                  itemBuilder: (_, i) {
-                    final item = widget.items[i];
-                    final isFav = widget.favorites.contains(item.id);
-                    final isLocked = widget.lockedIds.contains(item.id);
-                    return ListTile(
-                      leading: item.logo.isNotEmpty
-                          ? Image.network(item.logo,
-                              width: 44,
-                              height: 44,
-                              errorBuilder: (_, __, ___) => const Icon(Icons.tv))
-                          : const Icon(Icons.tv),
-                      title: Text(item.name),
-                      trailing: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          IconButton(
-                            icon: Icon(isFav ? Icons.star : Icons.star_border, color: Colors.amber),
-                            onPressed: () {
-                              widget.onToggleFavorite(item.id);
-                              setState(() {});
-                            },
-                          ),
-                          IconButton(
-                            icon: Icon(isLocked ? Icons.lock : Icons.lock_open,
-                                color: isLocked ? Colors.redAccent : Colors.white60),
-                            onPressed: () {
-                              widget.onToggleLock(item.id);
-                              setState(() {});
-                            },
-                          ),
-                          IconButton(
-                            icon: const Icon(Icons.visibility_off, color: Colors.white38),
-                            onPressed: () {
-                              widget.onHide(item.id);
-                              setState(() => widget.items.removeAt(i));
-                            },
-                          ),
-                        ],
-                      ),
-                      onTap: () => _openItem(item),
-                    );
-                  },
-                ),
+          ),
+        ],
+      ),
     );
   }
 }
