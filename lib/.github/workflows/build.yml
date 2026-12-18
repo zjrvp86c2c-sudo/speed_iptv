@@ -1,0 +1,47 @@
+name: Build Speed IPTV APK
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'zulu'
+          java-version: '17'
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+
+      - name: Generate Android project files
+        run: flutter create . --platforms=android --org=com.speediptv
+
+      - name: Configure AndroidManifest for IPTV & Android TV
+        run: |
+          MANIFEST="android/app/src/main/AndroidManifest.xml"
+          sed -i 's/<application/<uses-permission android:name="android.permission.INTERNET" \/>\n    <uses-feature android:name="android.hardware.touchscreen" android:required="false" \/>\n    <uses-feature android:name="android.software.leanback" android:required="false" \/>\n    <application android:usesCleartextTraffic="true"/g' "$MANIFEST"
+          sed -i 's/android:label="[^"]*"/android:label="Speed iptv"/g' "$MANIFEST"
+          sed -i 's|<category android:name="android.intent.category.LAUNCHER"/>|<category android:name="android.intent.category.LAUNCHER"/>\n                <category android:name="android.intent.category.LEANBACK_LAUNCHER"/>|g' "$MANIFEST"
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Build APK
+        run: flutter build apk --release
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: speed-iptv-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
