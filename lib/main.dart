@@ -254,6 +254,72 @@ class IptvItem {
   });
 }
 
+// ======================= عنصر قابل للتركيز بالريموت مع إطار مضيء =======================
+class TvFocusable extends StatefulWidget {
+  final Widget child;
+  final VoidCallback onTap;
+  final BorderRadius borderRadius;
+  final bool autofocus;
+
+  const TvFocusable({
+    super.key,
+    required this.child,
+    required this.onTap,
+    this.borderRadius = const BorderRadius.all(Radius.circular(24)),
+    this.autofocus = false,
+  });
+
+  @override
+  State<TvFocusable> createState() => _TvFocusableState();
+}
+
+class _TvFocusableState extends State<TvFocusable> {
+  bool _isFocused = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return Focus(
+      autofocus: widget.autofocus,
+      onFocusChange: (focused) => setState(() => _isFocused = focused),
+      onKeyEvent: (node, event) {
+        if (event is KeyDownEvent &&
+            (event.logicalKey == LogicalKeyboardKey.select ||
+                event.logicalKey == LogicalKeyboardKey.enter ||
+                event.logicalKey == LogicalKeyboardKey.gameButtonA)) {
+          widget.onTap();
+          return KeyEventResult.handled;
+        }
+        return KeyEventResult.ignored;
+      },
+      child: GestureDetector(
+        onTap: widget.onTap,
+        child: AnimatedScale(
+          scale: _isFocused ? 1.05 : 1.0,
+          duration: const Duration(milliseconds: 140),
+          child: Container(
+            decoration: BoxDecoration(
+              borderRadius: widget.borderRadius,
+              border: _isFocused
+                  ? Border.all(color: Colors.white, width: 3.0)
+                  : Border.all(color: Colors.transparent, width: 3.0),
+              boxShadow: _isFocused
+                  ? [
+                      BoxShadow(
+                        color: const Color(0xFF42C2F5).withOpacity(0.65),
+                        blurRadius: 16,
+                        spreadRadius: 1,
+                      ),
+                    ]
+                  : null,
+            ),
+            child: widget.child,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 class SpeedIptvApp extends StatelessWidget {
   const SpeedIptvApp({super.key});
 
@@ -263,6 +329,10 @@ class SpeedIptvApp extends StatelessWidget {
     return MaterialApp(
       title: 'Speed iptv',
       debugShowCheckedModeBanner: false,
+      shortcuts: {
+        ...WidgetsApp.defaultShortcuts,
+        const SingleActivator(LogicalKeyboardKey.select): const ActivateIntent(),
+      },
       theme: baseTheme.copyWith(
         scaffoldBackgroundColor: const Color(0xFF1F1638),
         colorScheme: const ColorScheme.dark(primary: Color(0xFF22A7F0)),
@@ -661,7 +731,8 @@ class _HomeScreenState extends State<HomeScreen> {
                     itemBuilder: (_, i) {
                       final w = kWallpapers[i];
                       final selected = i == wallpaperIndex;
-                      return InkWell(
+                      return TvFocusable(
+                        borderRadius: BorderRadius.circular(12),
                         onTap: () {
                           setState(() => wallpaperIndex = i);
                           setD(() {});
@@ -671,7 +742,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(12),
                             gradient: LinearGradient(colors: w.colors),
-                            border: selected ? Border.all(color: Colors.white, width: 2.5) : null,
+                            border: selected ? Border.all(color: Colors.white, width: 2) : null,
                           ),
                           child: Center(
                             child: Text(
@@ -938,107 +1009,96 @@ class _HomeScreenState extends State<HomeScreen> {
   }) {
     return Expanded(
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 7),
-        child: Material(
-          color: Colors.transparent,
-          child: InkWell(
-            onTap: onTap,
-            borderRadius: BorderRadius.circular(24),
-            child: Container(
-              height: 190,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(24),
-                gradient: isPrimary
-                    ? const LinearGradient(
-                        colors: [Color(0xFF42C2F5), Color(0xFF1A8FE3)],
-                        begin: Alignment.topCenter,
-                        end: Alignment.bottomCenter,
-                      )
-                    : LinearGradient(
-                        colors: [
-                          const Color(0xFF232533).withOpacity(0.90),
-                          const Color(0xFF171923).withOpacity(0.94),
-                        ],
-                        begin: Alignment.topCenter,
-                        end: Alignment.bottomCenter,
-                      ),
-                border: Border.all(
-                  color: isPrimary
-                      ? Colors.white.withOpacity(0.45)
-                      : Colors.white.withOpacity(0.10),
-                  width: isPrimary ? 1.5 : 1.0,
-                ),
-                boxShadow: [
-                  BoxShadow(
+        padding: const EdgeInsets.symmetric(horizontal: 5),
+        child: TvFocusable(
+          autofocus: isPrimary,
+          borderRadius: BorderRadius.circular(24),
+          onTap: onTap,
+          child: Container(
+            height: 185,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(21),
+              gradient: isPrimary
+                  ? const LinearGradient(
+                      colors: [Color(0xFF42C2F5), Color(0xFF1A8FE3)],
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                    )
+                  : LinearGradient(
+                      colors: [
+                        const Color(0xFF232533).withOpacity(0.90),
+                        const Color(0xFF171923).withOpacity(0.94),
+                      ],
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                    ),
+              border: Border.all(
+                color: isPrimary
+                    ? Colors.white.withOpacity(0.45)
+                    : Colors.white.withOpacity(0.10),
+                width: 1.0,
+              ),
+            ),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Container(
+                  width: 48,
+                  height: 48,
+                  decoration: BoxDecoration(
                     color: isPrimary
-                        ? const Color(0xFF22A7F0).withOpacity(0.45)
-                        : Colors.black.withOpacity(0.32),
-                    blurRadius: 18,
-                    offset: const Offset(0, 10),
+                        ? Colors.white.withOpacity(0.22)
+                        : Colors.white.withOpacity(0.08),
+                    borderRadius: BorderRadius.circular(14),
                   ),
-                ],
-              ),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Container(
-                    width: 48,
-                    height: 48,
-                    decoration: BoxDecoration(
-                      color: isPrimary
-                          ? Colors.white.withOpacity(0.22)
-                          : Colors.white.withOpacity(0.08),
-                      borderRadius: BorderRadius.circular(14),
-                    ),
-                    child: Icon(
-                      icon,
-                      size: 26,
-                      color: isFavoriteCard ? const Color(0xFFFFD54F) : Colors.white,
-                    ),
+                  child: Icon(
+                    icon,
+                    size: 26,
+                    color: isFavoriteCard ? const Color(0xFFFFD54F) : Colors.white,
                   ),
-                  const SizedBox(height: 14),
-                  Text(
-                    title,
-                    style: const TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.white,
-                    ),
+                ),
+                const SizedBox(height: 12),
+                Text(
+                  title,
+                  style: const TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.white,
                   ),
-                  const SizedBox(height: 4),
-                  Text(
-                    subtitle,
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  subtitle,
+                  style: TextStyle(
+                    fontSize: 12,
+                    color: isPrimary ? Colors.white.withOpacity(0.9) : Colors.white60,
+                  ),
+                ),
+                const SizedBox(height: 10),
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                  decoration: BoxDecoration(
+                    color: isPrimary
+                        ? Colors.white
+                        : isFavoriteCard
+                            ? const Color(0xFF4A3D1C)
+                            : Colors.black.withOpacity(0.35),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Text(
+                    badgeText,
                     style: TextStyle(
-                      fontSize: 12,
-                      color: isPrimary ? Colors.white.withOpacity(0.9) : Colors.white60,
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-                  Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-                    decoration: BoxDecoration(
+                      fontSize: 10,
+                      fontWeight: FontWeight.bold,
                       color: isPrimary
-                          ? Colors.white
+                          ? const Color(0xFF0A3254)
                           : isFavoriteCard
-                              ? const Color(0xFF4A3D1C)
-                              : Colors.black.withOpacity(0.35),
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    child: Text(
-                      badgeText,
-                      style: TextStyle(
-                        fontSize: 10,
-                        fontWeight: FontWeight.bold,
-                        color: isPrimary
-                            ? const Color(0xFF0A3254)
-                            : isFavoriteCard
-                                ? const Color(0xFFFFD54F)
-                                : Colors.white70,
-                      ),
+                              ? const Color(0xFFFFD54F)
+                              : Colors.white70,
                     ),
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
           ),
         ),
@@ -1048,15 +1108,15 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Widget _bottomToolPill(IconData icon, String label, VoidCallback onTap) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 4),
-      child: InkWell(
-        onTap: onTap,
+      padding: const EdgeInsets.symmetric(horizontal: 3),
+      child: TvFocusable(
         borderRadius: BorderRadius.circular(22),
+        onTap: onTap,
         child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
           decoration: BoxDecoration(
             color: const Color(0xFF171924).withOpacity(0.85),
-            borderRadius: BorderRadius.circular(22),
+            borderRadius: BorderRadius.circular(19),
             border: Border.all(color: Colors.white.withOpacity(0.10)),
           ),
           child: Row(
@@ -1177,14 +1237,14 @@ class _HomeScreenState extends State<HomeScreen> {
                       ],
                     ),
                     const SizedBox(height: 10),
-                    InkWell(
-                      onTap: _openAddServerDialog,
+                    TvFocusable(
                       borderRadius: BorderRadius.circular(20),
+                      onTap: _openAddServerDialog,
                       child: Container(
                         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
                         decoration: BoxDecoration(
                           color: Colors.black.withOpacity(0.30),
-                          borderRadius: BorderRadius.circular(20),
+                          borderRadius: BorderRadius.circular(17),
                           border: Border.all(color: Colors.white.withOpacity(0.14)),
                         ),
                         child: Row(
@@ -1461,6 +1521,8 @@ class _CategoryScreenState extends State<CategoryScreen> {
               child: ListView(
                 children: [
                   ListTile(
+                    autofocus: true,
+                    focusColor: const Color(0xFF22A7F0).withOpacity(0.40),
                     selected: selectedCatId == 'ALL',
                     selectedTileColor: const Color(0xFF22A7F0).withOpacity(0.22),
                     title: Text(widget.t('all_cat'),
@@ -1474,6 +1536,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
                     final count = widget.items.where((e) => e.categoryId == c.id).length;
                     final isSel = selectedCatId == c.id;
                     return ListTile(
+                      focusColor: const Color(0xFF22A7F0).withOpacity(0.40),
                       selected: isSel,
                       selectedTileColor: const Color(0xFF22A7F0).withOpacity(0.22),
                       title: Text(c.name,
@@ -1507,10 +1570,11 @@ class _CategoryScreenState extends State<CategoryScreen> {
                           final item = filtered[i];
                           final isFav = widget.favorites.contains(item.id);
                           final isLocked = widget.lockedIds.contains(item.id);
-                          return InkWell(
+                          return TvFocusable(
+                            borderRadius: BorderRadius.circular(14),
                             onTap: () => _openItem(item, filtered, i),
                             child: ClipRRect(
-                              borderRadius: BorderRadius.circular(14),
+                              borderRadius: BorderRadius.circular(11),
                               child: Stack(
                                 fit: StackFit.expand,
                                 children: [
@@ -1570,6 +1634,8 @@ class _CategoryScreenState extends State<CategoryScreen> {
                           final isFav = widget.favorites.contains(item.id);
                           final isLocked = widget.lockedIds.contains(item.id);
                           return ListTile(
+                            autofocus: i == 0 && widget.categories.isEmpty,
+                            focusColor: const Color(0xFF22A7F0).withOpacity(0.35),
                             leading: item.logo.isNotEmpty
                                 ? Image.network(item.logo,
                                     width: 42,
@@ -1794,6 +1860,7 @@ class _MovieDetailsScreenState extends State<MovieDetailsScreen> {
                                 Row(
                                   children: [
                                     ElevatedButton.icon(
+                                      autofocus: true,
                                       style: ElevatedButton.styleFrom(
                                         backgroundColor: const Color(0xFF22A7F0),
                                         foregroundColor: Colors.white,
