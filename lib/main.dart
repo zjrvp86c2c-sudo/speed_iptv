@@ -254,16 +254,16 @@ class IptvItem {
   });
 }
 
-// ======================= عنصر قابل للتركيز بالريموت مع إطار مضيء =======================
+// ======================= عنصر قابل للتركيز بالريموت (يمرر isFocused) =======================
 class TvFocusable extends StatefulWidget {
-  final Widget child;
+  final Widget Function(bool isFocused) builder;
   final VoidCallback onTap;
   final BorderRadius borderRadius;
   final bool autofocus;
 
   const TvFocusable({
     super.key,
-    required this.child,
+    required this.builder,
     required this.onTap,
     this.borderRadius = const BorderRadius.all(Radius.circular(24)),
     this.autofocus = false,
@@ -294,26 +294,9 @@ class _TvFocusableState extends State<TvFocusable> {
       child: GestureDetector(
         onTap: widget.onTap,
         child: AnimatedScale(
-          scale: _isFocused ? 1.05 : 1.0,
+          scale: _isFocused ? 1.06 : 1.0,
           duration: const Duration(milliseconds: 140),
-          child: Container(
-            decoration: BoxDecoration(
-              borderRadius: widget.borderRadius,
-              border: _isFocused
-                  ? Border.all(color: Colors.white, width: 3.0)
-                  : Border.all(color: Colors.transparent, width: 3.0),
-              boxShadow: _isFocused
-                  ? [
-                      BoxShadow(
-                        color: const Color(0xFF42C2F5).withOpacity(0.65),
-                        blurRadius: 16,
-                        spreadRadius: 1,
-                      ),
-                    ]
-                  : null,
-            ),
-            child: widget.child,
-          ),
+          child: widget.builder(_isFocused),
         ),
       ),
     );
@@ -329,10 +312,6 @@ class SpeedIptvApp extends StatelessWidget {
     return MaterialApp(
       title: 'Speed iptv',
       debugShowCheckedModeBanner: false,
-      shortcuts: {
-        ...WidgetsApp.defaultShortcuts,
-        const SingleActivator(LogicalKeyboardKey.select): const ActivateIntent(),
-      },
       theme: baseTheme.copyWith(
         scaffoldBackgroundColor: const Color(0xFF1F1638),
         colorScheme: const ColorScheme.dark(primary: Color(0xFF22A7F0)),
@@ -656,29 +635,92 @@ class _HomeScreenState extends State<HomeScreen> {
     final passCtrl = TextEditingController(text: password);
     final m3uCtrl = TextEditingController(text: m3uUrl);
 
+    final urlFocus = FocusNode();
+    final userFocus = FocusNode();
+    final passFocus = FocusNode();
+    final m3uFocus = FocusNode();
+
+    InputDecoration tvInputDec(String label) => InputDecoration(
+          labelText: label,
+          filled: true,
+          fillColor: Colors.white.withOpacity(0.06),
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(12),
+            borderSide: const BorderSide(color: Colors.white24),
+          ),
+          focusedBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(12),
+            borderSide: const BorderSide(color: Color(0xFF42C2F5), width: 2.5),
+          ),
+        );
+
     showDialog(
       context: context,
-      builder: (_) => Directionality(
+      builder: (ctx) => Directionality(
         textDirection: lang == 'ar' ? TextDirection.rtl : TextDirection.ltr,
         child: AlertDialog(
           backgroundColor: const Color(0xFF141826),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
           title: Text(t('add_server')),
-          content: SingleChildScrollView(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                TextField(controller: urlCtrl, decoration: InputDecoration(labelText: t('server_url'))),
-                TextField(controller: userCtrl, decoration: InputDecoration(labelText: t('username'))),
-                TextField(controller: passCtrl, obscureText: true, decoration: InputDecoration(labelText: t('password'))),
-                const Divider(height: 28),
-                TextField(controller: m3uCtrl, decoration: InputDecoration(labelText: t('m3u_url'))),
-              ],
+          content: SizedBox(
+            width: 440,
+            child: FocusTraversalGroup(
+              policy: OrderedTraversalPolicy(),
+              child: SingleChildScrollView(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    TextField(
+                      controller: urlCtrl,
+                      focusNode: urlFocus,
+                      autofocus: true,
+                      keyboardType: TextInputType.url,
+                      textInputAction: TextInputAction.next,
+                      onSubmitted: (_) => FocusScope.of(ctx).requestFocus(userFocus),
+                      decoration: tvInputDec(t('server_url')),
+                    ),
+                    const SizedBox(height: 12),
+                    TextField(
+                      controller: userCtrl,
+                      focusNode: userFocus,
+                      keyboardType: TextInputType.text,
+                      textInputAction: TextInputAction.next,
+                      onSubmitted: (_) => FocusScope.of(ctx).requestFocus(passFocus),
+                      decoration: tvInputDec(t('username')),
+                    ),
+                    const SizedBox(height: 12),
+                    TextField(
+                      controller: passCtrl,
+                      focusNode: passFocus,
+                      obscureText: true,
+                      keyboardType: TextInputType.visiblePassword,
+                      textInputAction: TextInputAction.next,
+                      onSubmitted: (_) => FocusScope.of(ctx).requestFocus(m3uFocus),
+                      decoration: tvInputDec(t('password')),
+                    ),
+                    const Divider(height: 24, color: Colors.white24),
+                    TextField(
+                      controller: m3uCtrl,
+                      focusNode: m3uFocus,
+                      keyboardType: TextInputType.url,
+                      textInputAction: TextInputAction.done,
+                      decoration: tvInputDec(t('m3u_url')),
+                    ),
+                  ],
+                ),
+              ),
             ),
           ),
           actions: [
-            TextButton(onPressed: () => Navigator.pop(context), child: Text(t('cancel'))),
+            TextButton(
+              onPressed: () => Navigator.pop(ctx),
+              child: Text(t('cancel')),
+            ),
             ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: const Color(0xFF22A7F0),
+                foregroundColor: Colors.white,
+              ),
               onPressed: () async {
                 final prefs = await SharedPreferences.getInstance();
                 serverUrl = urlCtrl.text.trim();
@@ -689,7 +731,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 await prefs.setString('username', username);
                 await prefs.setString('password', password);
                 await prefs.setString('m3uUrl', m3uUrl);
-                if (mounted) Navigator.pop(context);
+                if (mounted) Navigator.pop(ctx);
                 if (serverUrl.isNotEmpty && username.isNotEmpty) {
                   _connectXtream();
                 } else if (m3uUrl.isNotEmpty) {
@@ -738,11 +780,13 @@ class _HomeScreenState extends State<HomeScreen> {
                           setD(() {});
                           _savePrefs();
                         },
-                        child: Container(
+                        builder: (isFocused) => Container(
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(12),
                             gradient: LinearGradient(colors: w.colors),
-                            border: selected ? Border.all(color: Colors.white, width: 2) : null,
+                            border: isFocused
+                                ? Border.all(color: Colors.white, width: 3)
+                                : (selected ? Border.all(color: const Color(0xFF42C2F5), width: 2) : null),
                           ),
                           child: Center(
                             child: Text(
@@ -998,46 +1042,51 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
+  // البطاقات الخمسة: لون أساسي فضي موحّد للجميع + لون مخصص لكل بطاقة عند التمرير بالريموت
   Widget _appleCard({
     required String title,
     required String subtitle,
     required IconData icon,
     required String badgeText,
+    required List<Color> focusColors,
     required VoidCallback onTap,
-    bool isPrimary = false,
-    bool isFavoriteCard = false,
+    bool autofocus = false,
   }) {
     return Expanded(
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 5),
         child: TvFocusable(
-          autofocus: isPrimary,
+          autofocus: autofocus,
           borderRadius: BorderRadius.circular(24),
           onTap: onTap,
-          child: Container(
+          builder: (isFocused) => Container(
             height: 185,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(21),
-              gradient: isPrimary
-                  ? const LinearGradient(
-                      colors: [Color(0xFF42C2F5), Color(0xFF1A8FE3)],
+              gradient: isFocused
+                  ? LinearGradient(
+                      colors: focusColors,
                       begin: Alignment.topCenter,
                       end: Alignment.bottomCenter,
                     )
-                  : LinearGradient(
-                      colors: [
-                        const Color(0xFF232533).withOpacity(0.90),
-                        const Color(0xFF171923).withOpacity(0.94),
-                      ],
+                  : const LinearGradient(
+                      colors: [Color(0xFF4A5060), Color(0xFF2B303C)],
                       begin: Alignment.topCenter,
                       end: Alignment.bottomCenter,
                     ),
               border: Border.all(
-                color: isPrimary
-                    ? Colors.white.withOpacity(0.45)
-                    : Colors.white.withOpacity(0.10),
-                width: 1.0,
+                color: isFocused ? Colors.white : Colors.white.withOpacity(0.18),
+                width: isFocused ? 2.5 : 1.0,
               ),
+              boxShadow: isFocused
+                  ? [
+                      BoxShadow(
+                        color: focusColors.first.withOpacity(0.70),
+                        blurRadius: 18,
+                        spreadRadius: 1,
+                      ),
+                    ]
+                  : null,
             ),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
@@ -1046,15 +1095,15 @@ class _HomeScreenState extends State<HomeScreen> {
                   width: 48,
                   height: 48,
                   decoration: BoxDecoration(
-                    color: isPrimary
-                        ? Colors.white.withOpacity(0.22)
-                        : Colors.white.withOpacity(0.08),
+                    color: isFocused
+                        ? Colors.white.withOpacity(0.24)
+                        : Colors.white.withOpacity(0.12),
                     borderRadius: BorderRadius.circular(14),
                   ),
                   child: Icon(
                     icon,
                     size: 26,
-                    color: isFavoriteCard ? const Color(0xFFFFD54F) : Colors.white,
+                    color: Colors.white,
                   ),
                 ),
                 const SizedBox(height: 12),
@@ -1071,18 +1120,14 @@ class _HomeScreenState extends State<HomeScreen> {
                   subtitle,
                   style: TextStyle(
                     fontSize: 12,
-                    color: isPrimary ? Colors.white.withOpacity(0.9) : Colors.white60,
+                    color: isFocused ? Colors.white.withOpacity(0.95) : Colors.white70,
                   ),
                 ),
                 const SizedBox(height: 10),
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
                   decoration: BoxDecoration(
-                    color: isPrimary
-                        ? Colors.white
-                        : isFavoriteCard
-                            ? const Color(0xFF4A3D1C)
-                            : Colors.black.withOpacity(0.35),
+                    color: isFocused ? Colors.white : Colors.black.withOpacity(0.28),
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: Text(
@@ -1090,11 +1135,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     style: TextStyle(
                       fontSize: 10,
                       fontWeight: FontWeight.bold,
-                      color: isPrimary
-                          ? const Color(0xFF0A3254)
-                          : isFavoriteCard
-                              ? const Color(0xFFFFD54F)
-                              : Colors.white70,
+                      color: isFocused ? focusColors.last : Colors.white70,
                     ),
                   ),
                 ),
@@ -1112,17 +1153,30 @@ class _HomeScreenState extends State<HomeScreen> {
       child: TvFocusable(
         borderRadius: BorderRadius.circular(22),
         onTap: onTap,
-        child: Container(
+        builder: (isFocused) => Container(
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
           decoration: BoxDecoration(
-            color: const Color(0xFF171924).withOpacity(0.85),
+            color: isFocused
+                ? const Color(0xFF22A7F0)
+                : const Color(0xFF171924).withOpacity(0.85),
             borderRadius: BorderRadius.circular(19),
-            border: Border.all(color: Colors.white.withOpacity(0.10)),
+            border: Border.all(
+              color: isFocused ? Colors.white : Colors.white.withOpacity(0.10),
+              width: isFocused ? 2.0 : 1.0,
+            ),
+            boxShadow: isFocused
+                ? [
+                    BoxShadow(
+                      color: const Color(0xFF42C2F5).withOpacity(0.55),
+                      blurRadius: 12,
+                    ),
+                  ]
+                : null,
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(icon, size: 15, color: Colors.white70),
+              Icon(icon, size: 15, color: isFocused ? Colors.white : Colors.white70),
               if (label.isNotEmpty) ...[
                 const SizedBox(width: 6),
                 Text(label,
@@ -1240,12 +1294,17 @@ class _HomeScreenState extends State<HomeScreen> {
                     TvFocusable(
                       borderRadius: BorderRadius.circular(20),
                       onTap: _openAddServerDialog,
-                      child: Container(
+                      builder: (isFocused) => Container(
                         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
                         decoration: BoxDecoration(
-                          color: Colors.black.withOpacity(0.30),
+                          color: isFocused
+                              ? const Color(0xFF22A7F0)
+                              : Colors.black.withOpacity(0.30),
                           borderRadius: BorderRadius.circular(17),
-                          border: Border.all(color: Colors.white.withOpacity(0.14)),
+                          border: Border.all(
+                            color: isFocused ? Colors.white : Colors.white.withOpacity(0.14),
+                            width: isFocused ? 2.0 : 1.0,
+                          ),
                         ),
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
@@ -1312,7 +1371,8 @@ class _HomeScreenState extends State<HomeScreen> {
                           subtitle: '${liveList.length} ${t('channels')}',
                           icon: Icons.live_tv_rounded,
                           badgeText: timeStr,
-                          isPrimary: true,
+                          autofocus: true,
+                          focusColors: const [Color(0xFF42C2F5), Color(0xFF1A8FE3)],
                           onTap: () => _openCategoryScreen(t('live'), liveCats, liveList),
                         ),
                         _appleCard(
@@ -1320,6 +1380,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           subtitle: '${filmsList.length} ${t('films_c')}',
                           icon: Icons.movie_creation_outlined,
                           badgeText: timeStr,
+                          focusColors: const [Color(0xFFFF7A45), Color(0xFFD9381E)],
                           onTap: () => _openCategoryScreen(t('films'), vodCats, filmsList, isPoster: true),
                         ),
                         _appleCard(
@@ -1327,6 +1388,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           subtitle: '${seriesList.length} ${t('series_c')}',
                           icon: Icons.video_library_outlined,
                           badgeText: timeStr,
+                          focusColors: const [Color(0xFFB06AB3), Color(0xFF6A1B9A)],
                           onTap: () => _openCategoryScreen(t('series'), seriesCats, seriesList, isPoster: true),
                         ),
                         _appleCard(
@@ -1334,6 +1396,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           subtitle: '${radioList.length} ${t('stations')}',
                           icon: Icons.sensors_rounded,
                           badgeText: timeStr,
+                          focusColors: const [Color(0xFF2ECC71), Color(0xFF138D75)],
                           onTap: () => _openCategoryScreen(t('radio'), [], radioList),
                         ),
                         _appleCard(
@@ -1341,7 +1404,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           subtitle: '${favItems.length} ${t('items')}',
                           icon: Icons.star_rounded,
                           badgeText: '★ ${t('saved')}',
-                          isFavoriteCard: true,
+                          focusColors: const [Color(0xFFFFCA28), Color(0xFFE65100)],
                           onTap: () => _openCategoryScreen(t('favorites'), [], favItems),
                         ),
                       ],
@@ -1522,7 +1585,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
                 children: [
                   ListTile(
                     autofocus: true,
-                    focusColor: const Color(0xFF22A7F0).withOpacity(0.40),
+                    focusColor: const Color(0xFF22A7F0).withOpacity(0.45),
                     selected: selectedCatId == 'ALL',
                     selectedTileColor: const Color(0xFF22A7F0).withOpacity(0.22),
                     title: Text(widget.t('all_cat'),
@@ -1536,7 +1599,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
                     final count = widget.items.where((e) => e.categoryId == c.id).length;
                     final isSel = selectedCatId == c.id;
                     return ListTile(
-                      focusColor: const Color(0xFF22A7F0).withOpacity(0.40),
+                      focusColor: const Color(0xFF22A7F0).withOpacity(0.45),
                       selected: isSel,
                       selectedTileColor: const Color(0xFF22A7F0).withOpacity(0.22),
                       title: Text(c.name,
@@ -1573,55 +1636,71 @@ class _CategoryScreenState extends State<CategoryScreen> {
                           return TvFocusable(
                             borderRadius: BorderRadius.circular(14),
                             onTap: () => _openItem(item, filtered, i),
-                            child: ClipRRect(
-                              borderRadius: BorderRadius.circular(11),
-                              child: Stack(
-                                fit: StackFit.expand,
-                                children: [
-                                  item.logo.isNotEmpty
-                                      ? Image.network(item.logo,
-                                          fit: BoxFit.cover,
-                                          errorBuilder: (_, __, ___) =>
-                                              Container(color: const Color(0xFF1A1E2E), child: const Icon(Icons.movie, size: 38)))
-                                      : Container(color: const Color(0xFF1A1E2E), child: const Icon(Icons.movie, size: 38)),
-                                  Positioned(
-                                    bottom: 0,
-                                    left: 0,
-                                    right: 0,
-                                    child: Container(
-                                      padding: const EdgeInsets.all(7),
-                                      color: Colors.black87,
-                                      child: Text(item.name,
-                                          maxLines: 1,
-                                          overflow: TextOverflow.ellipsis,
-                                          style: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold)),
-                                    ),
-                                  ),
-                                  Positioned(
-                                    top: 4,
-                                    right: 4,
-                                    child: Row(
-                                      mainAxisSize: MainAxisSize.min,
-                                      children: [
-                                        IconButton(
-                                          icon: Icon(isFav ? Icons.star : Icons.star_border, color: Colors.amber, size: 19),
-                                          onPressed: () {
-                                            widget.onToggleFavorite(item.id);
-                                            setState(() {});
-                                          },
+                            builder: (isFocused) => Container(
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(14),
+                                border: isFocused
+                                    ? Border.all(color: Colors.white, width: 3.0)
+                                    : Border.all(color: Colors.transparent, width: 1.0),
+                                boxShadow: isFocused
+                                    ? [
+                                        BoxShadow(
+                                          color: const Color(0xFF42C2F5).withOpacity(0.65),
+                                          blurRadius: 14,
                                         ),
-                                        IconButton(
-                                          icon: Icon(isLocked ? Icons.lock : Icons.lock_open,
-                                              color: isLocked ? Colors.redAccent : Colors.white70, size: 17),
-                                          onPressed: () {
-                                            widget.onToggleLock(item.id);
-                                            setState(() {});
-                                          },
-                                        ),
-                                      ],
+                                      ]
+                                    : null,
+                              ),
+                              child: ClipRRect(
+                                borderRadius: BorderRadius.circular(11),
+                                child: Stack(
+                                  fit: StackFit.expand,
+                                  children: [
+                                    item.logo.isNotEmpty
+                                        ? Image.network(item.logo,
+                                            fit: BoxFit.cover,
+                                            errorBuilder: (_, __, ___) =>
+                                                Container(color: const Color(0xFF1A1E2E), child: const Icon(Icons.movie, size: 38)))
+                                        : Container(color: const Color(0xFF1A1E2E), child: const Icon(Icons.movie, size: 38)),
+                                    Positioned(
+                                      bottom: 0,
+                                      left: 0,
+                                      right: 0,
+                                      child: Container(
+                                        padding: const EdgeInsets.all(7),
+                                        color: Colors.black87,
+                                        child: Text(item.name,
+                                            maxLines: 1,
+                                            overflow: TextOverflow.ellipsis,
+                                            style: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold)),
+                                      ),
                                     ),
-                                  ),
-                                ],
+                                    Positioned(
+                                      top: 4,
+                                      right: 4,
+                                      child: Row(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          IconButton(
+                                            icon: Icon(isFav ? Icons.star : Icons.star_border, color: Colors.amber, size: 19),
+                                            onPressed: () {
+                                              widget.onToggleFavorite(item.id);
+                                              setState(() {});
+                                            },
+                                          ),
+                                          IconButton(
+                                            icon: Icon(isLocked ? Icons.lock : Icons.lock_open,
+                                                color: isLocked ? Colors.redAccent : Colors.white70, size: 17),
+                                            onPressed: () {
+                                              widget.onToggleLock(item.id);
+                                              setState(() {});
+                                            },
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ],
+                                ),
                               ),
                             ),
                           );
@@ -1635,7 +1714,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
                           final isLocked = widget.lockedIds.contains(item.id);
                           return ListTile(
                             autofocus: i == 0 && widget.categories.isEmpty,
-                            focusColor: const Color(0xFF22A7F0).withOpacity(0.35),
+                            focusColor: const Color(0xFF22A7F0).withOpacity(0.45),
                             leading: item.logo.isNotEmpty
                                 ? Image.network(item.logo,
                                     width: 42,
