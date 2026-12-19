@@ -284,10 +284,6 @@ class IptvCategory {
   final String id;
   final String name;
   IptvCategory({required this.id, required this.name});
-
-  Map<String, dynamic> toJson() => {'id': id, 'name': name};
-  factory IptvCategory.fromJson(Map<String, dynamic> j) =>
-      IptvCategory(id: j['id'].toString(), name: j['name'].toString());
 }
 
 class IptvItem {
@@ -308,25 +304,6 @@ class IptvItem {
     required this.category,
     required this.categoryId,
   });
-
-  Map<String, dynamic> toJson() => {
-        'id': id,
-        'streamId': streamId,
-        'name': name,
-        'url': url,
-        'logo': logo,
-        'category': category,
-        'categoryId': categoryId,
-      };
-  factory IptvItem.fromJson(Map<String, dynamic> j) => IptvItem(
-        id: j['id'].toString(),
-        streamId: (j['streamId'] ?? '').toString(),
-        name: j['name'].toString(),
-        url: (j['url'] ?? '').toString(),
-        logo: (j['logo'] ?? '').toString(),
-        category: j['category'].toString(),
-        categoryId: j['categoryId'].toString(),
-      );
 }
 
 // ======================= عنصر قابل للتركيز بالريموت =======================
@@ -643,6 +620,15 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Future<void> _loadPrefsAndCacheOnly() async {
     final prefs = await SharedPreferences.getInstance();
+    // حذف الكاش الضخم القديم تلقائياً لإصلاح التعليق والانهيار
+    await prefs.remove('cache_liveCats');
+    await prefs.remove('cache_vodCats');
+    await prefs.remove('cache_seriesCats');
+    await prefs.remove('cache_liveList');
+    await prefs.remove('cache_radioList');
+    await prefs.remove('cache_filmsList');
+    await prefs.remove('cache_seriesList');
+
     setState(() {
       lang = prefs.getString('lang') ?? 'ar';
       wallpaperIndex = prefs.getInt('wallpaperIndex') ?? 0;
@@ -659,40 +645,19 @@ class _HomeScreenState extends State<HomeScreen> {
       favorites = (prefs.getStringList('favorites') ?? []).toSet();
       lockedIds = (prefs.getStringList('lockedIds') ?? []).toSet();
       hiddenIds = (prefs.getStringList('hiddenIds') ?? []).toSet();
-
-      try {
-        final lc = prefs.getString('cache_liveCats');
-        if (lc != null) liveCats = (jsonDecode(lc) as List).map((e) => IptvCategory.fromJson(e)).toList();
-        final vc = prefs.getString('cache_vodCats');
-        if (vc != null) vodCats = (jsonDecode(vc) as List).map((e) => IptvCategory.fromJson(e)).toList();
-        final sc = prefs.getString('cache_seriesCats');
-        if (sc != null) seriesCats = (jsonDecode(sc) as List).map((e) => IptvCategory.fromJson(e)).toList();
-
-        final ll = prefs.getString('cache_liveList');
-        if (ll != null) liveList = (jsonDecode(ll) as List).map((e) => IptvItem.fromJson(e)).toList();
-        final rl = prefs.getString('cache_radioList');
-        if (rl != null) radioList = (jsonDecode(rl) as List).map((e) => IptvItem.fromJson(e)).toList();
-        final fl = prefs.getString('cache_filmsList');
-        if (fl != null) filmsList = (jsonDecode(fl) as List).map((e) => IptvItem.fromJson(e)).toList();
-        final sl = prefs.getString('cache_seriesList');
-        if (sl != null) seriesList = (jsonDecode(sl) as List).map((e) => IptvItem.fromJson(e)).toList();
-
-        isConnected = liveList.isNotEmpty || filmsList.isNotEmpty || seriesList.isNotEmpty;
-      } catch (_) {}
     });
+
+    if (serverUrl.isNotEmpty && username.isNotEmpty) {
+      _connectXtream();
+    } else if (m3uUrl.isNotEmpty) {
+      _connectM3u();
+    }
   }
 
-  // حفظ جميع القنوات والأفلام والمسلسلات كاملة بدون حد الـ 3000
+  // خفيف وسريع لمنع نفاد الذاكرة (OutOfMemory)
   Future<void> _saveCache() async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString('playlistName', playlistName);
-    await prefs.setString('cache_liveCats', jsonEncode(liveCats.map((e) => e.toJson()).toList()));
-    await prefs.setString('cache_vodCats', jsonEncode(vodCats.map((e) => e.toJson()).toList()));
-    await prefs.setString('cache_seriesCats', jsonEncode(seriesCats.map((e) => e.toJson()).toList()));
-    await prefs.setString('cache_liveList', jsonEncode(liveList.map((e) => e.toJson()).toList()));
-    await prefs.setString('cache_radioList', jsonEncode(radioList.map((e) => e.toJson()).toList()));
-    await prefs.setString('cache_filmsList', jsonEncode(filmsList.map((e) => e.toJson()).toList()));
-    await prefs.setString('cache_seriesList', jsonEncode(seriesList.map((e) => e.toJson()).toList()));
   }
 
   Future<void> _savePrefs() async {
@@ -2485,7 +2450,7 @@ class _MovieDetailsScreenState extends State<MovieDetailsScreen> {
   }
 }
 
-// ======================= مشغل الفيديو (تبديل القنوات بالريموت + تركيز فوري على الترجمة والصوت + Buffer سريع) =======================
+// ======================= مشغل الفيديو =======================
 class PlayerScreen extends StatefulWidget {
   final List<IptvItem> playlist;
   final int initialIndex;
@@ -2524,7 +2489,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
     currentIndex = widget.initialIndex;
     player = Player(
       configuration: const PlayerConfiguration(
-        bufferSize: 12 * 1024 * 1024, // 12MB متوازن وسريع على Chromecast
+        bufferSize: 12 * 1024 * 1024,
       ),
     );
     controller = VideoController(
