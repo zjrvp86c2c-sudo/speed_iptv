@@ -87,6 +87,25 @@ const Map<String, Map<String, String>> kLang = {
     'no_epg': 'لا يوجد دليل برامج لهذه القناة',
     'format_12': '12 ساعة (ص / م)',
     'format_24': '24 ساعة',
+    'connection_error': 'فشل الاتصال بالسيرفر، تحقق من الرابط والإنترنت',
+    'invalid_credentials': 'بيانات الدخول غير صحيحة أو الحساب غير نشط',
+    'connected_ok': 'تم الاتصال بنجاح',
+    'server_required': 'يرجى إدخال بيانات Xtream أو رابط M3U',
+    'disconnect': 'مسح السيرفر',
+    'server_cleared': 'تم مسح بيانات السيرفر',
+    'seasons': 'المواسم',
+    'season': 'الموسم',
+    'episodes': 'الحلقات',
+    'episode': 'الحلقة',
+    'no_episodes': 'لا توجد حلقات متوفرة لهذا المسلسل.',
+    'play_error': 'تعذر تشغيل البث، يرجى المحاولة مرة أخرى',
+    'retry': 'إعادة المحاولة',
+    'unlimited': 'غير محدود',
+    'reset_done': 'تم إلغاء القفل والإخفاء للكل',
+    'speed_error': 'فشل اختبار السرعة',
+    'lock': 'قفل',
+    'hide': 'إخفاء',
+    'screens_fmt': '{active} من {max} شاشات قيد الاستخدام',
   },
   'en': {
     'app': 'Speed iptv',
@@ -159,6 +178,25 @@ const Map<String, Map<String, String>> kLang = {
     'no_epg': 'No programme guide for this channel',
     'format_12': '12-Hour (AM / PM)',
     'format_24': '24-Hour',
+    'connection_error': 'Failed to connect. Check URL and internet connection.',
+    'invalid_credentials': 'Invalid credentials or inactive account.',
+    'connected_ok': 'Connected successfully',
+    'server_required': 'Please enter Xtream credentials or an M3U URL',
+    'disconnect': 'Clear Server',
+    'server_cleared': 'Server data cleared',
+    'seasons': 'Seasons',
+    'season': 'Season',
+    'episodes': 'Episodes',
+    'episode': 'Episode',
+    'no_episodes': 'No episodes available for this series.',
+    'play_error': 'Unable to play stream. Please try again.',
+    'retry': 'Retry',
+    'unlimited': 'Unlimited',
+    'reset_done': 'All channels unlocked and restored',
+    'speed_error': 'Speed test failed',
+    'lock': 'Lock',
+    'hide': 'Hide',
+    'screens_fmt': '{active} of {max} screens in use',
   },
   'nl': {
     'app': 'Speed iptv',
@@ -231,6 +269,25 @@ const Map<String, Map<String, String>> kLang = {
     'no_epg': 'Geen programmagids voor deze zender',
     'format_12': '12-uurs',
     'format_24': '24-uurs',
+    'connection_error': 'Verbinding mislukt. Controleer URL en internet.',
+    'invalid_credentials': 'Ongeldige inloggegevens of inactief account.',
+    'connected_ok': 'Succesvol verbonden',
+    'server_required': 'Vul Xtream-gegevens of een M3U-URL in',
+    'disconnect': 'Server wissen',
+    'server_cleared': 'Servergegevens gewist',
+    'seasons': 'Seizoenen',
+    'season': 'Seizoen',
+    'episodes': 'Afleveringen',
+    'episode': 'Aflevering',
+    'no_episodes': 'Geen afleveringen beschikbaar voor deze serie.',
+    'play_error': 'Kan stream niet afspelen. Probeer opnieuw.',
+    'retry': 'Opnieuw',
+    'unlimited': 'Onbeperkt',
+    'reset_done': 'Alle zenders ontgrendeld en hersteld',
+    'speed_error': 'Snelheidstest mislukt',
+    'lock': 'Vergrendelen',
+    'hide': 'Verbergen',
+    'screens_fmt': '{active} van {max} schermen actief',
   },
   'tr': {
     'app': 'Speed iptv',
@@ -238,7 +295,7 @@ const Map<String, Map<String, String>> kLang = {
     'no_server': 'Bağlı değil',
     'active': 'Aktif',
     'inactive': 'Pasif',
-    'screens_used': 'ekrandan 0 kullanımda',
+    'screens_used': '2 ekrandan kullanımda',
     'live': 'Canlı TV',
     'films': 'Filmler',
     'series': 'Diziler',
@@ -303,6 +360,25 @@ const Map<String, Map<String, String>> kLang = {
     'no_epg': 'Bu kanal için yayın akışı yok',
     'format_12': '12 Saat',
     'format_24': '24 Saat',
+    'connection_error': 'Sunucuya bağlanılamadı. URL ve interneti kontrol edin.',
+    'invalid_credentials': 'Geçersiz kullanıcı bilgileri veya pasif hesap.',
+    'connected_ok': 'Başarıyla bağlandı',
+    'server_required': 'Lütfen Xtream bilgilerini veya M3U bağlantısını girin',
+    'disconnect': 'Sunucuyu Temizle',
+    'server_cleared': 'Sunucu verileri temizlendi',
+    'seasons': 'Sezonlar',
+    'season': 'Sezon',
+    'episodes': 'Bölümler',
+    'episode': 'Bölüm',
+    'no_episodes': 'Bu dizi için bölüm bulunamadı.',
+    'play_error': 'Yayın oynatılamıyor. Lütfen tekrar deneyin.',
+    'retry': 'Tekrar Dene',
+    'unlimited': 'Sınırsız',
+    'reset_done': 'Tüm kilitler ve gizlemeler kaldırıldı',
+    'speed_error': 'Hız testi başarısız',
+    'lock': 'Kilitle',
+    'hide': 'Gizle',
+    'screens_fmt': '{max} ekrandan {active} kullanımda',
   },
 };
 
@@ -348,6 +424,179 @@ class IptvItem {
     required this.category,
     required this.categoryId,
   });
+}
+
+class IptvEpisode {
+  final String id;
+  final String title;
+  final String season;
+  final int episodeNum;
+  final String containerExtension;
+  final String duration;
+  final String plot;
+  final String image;
+
+  IptvEpisode({
+    required this.id,
+    required this.title,
+    required this.season,
+    required this.episodeNum,
+    required this.containerExtension,
+    this.duration = '',
+    this.plot = '',
+    this.image = '',
+  });
+}
+
+// ======================= دوال مساعدة قابلة للاختبار =======================
+const Duration kHttpTimeout = Duration(seconds: 20);
+
+String normalizeServerUrl(String raw) {
+  var value = raw.trim();
+  if (value.isEmpty) return '';
+  if (!value.startsWith('http://') && !value.startsWith('https://')) {
+    value = 'http://$value';
+  }
+  while (value.endsWith('/')) {
+    value = value.substring(0, value.length - 1);
+  }
+  return value;
+}
+
+Uri buildXtreamApiUri(
+  String serverUrl,
+  String username,
+  String password, {
+  Map<String, String> extraParams = const {},
+}) {
+  final base = normalizeServerUrl(serverUrl);
+  final parsed = Uri.parse('$base/player_api.php');
+  return parsed.replace(
+    queryParameters: {
+      'username': username,
+      'password': password,
+      ...extraParams,
+    },
+  );
+}
+
+String formatExpDate(dynamic rawExpDate, {String unlimitedLabel = 'Unlimited'}) {
+  if (rawExpDate == null) return unlimitedLabel;
+  final text = rawExpDate.toString().trim();
+  if (text.isEmpty || text == '0' || text.toLowerCase() == 'null') {
+    return unlimitedLabel;
+  }
+  final seconds = int.tryParse(text);
+  if (seconds == null || seconds <= 0) {
+    return unlimitedLabel;
+  }
+  final dt = DateTime.fromMillisecondsSinceEpoch(seconds * 1000, isUtc: true).toLocal();
+  const months = [
+    'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+    'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
+  ];
+  return '${months[dt.month - 1]} ${dt.day}, ${dt.year}';
+}
+
+String formatDuration(Duration d) {
+  final totalSeconds = d.inSeconds < 0 ? 0 : d.inSeconds;
+  final h = totalSeconds ~/ 3600;
+  final m = (totalSeconds % 3600) ~/ 60;
+  final s = totalSeconds % 60;
+  final mm = m.toString().padLeft(2, '0');
+  final ss = s.toString().padLeft(2, '0');
+  if (h > 0) return '$h:$mm:$ss';
+  return '$mm:$ss';
+}
+
+/// Builds a 4x5 RGBA color filter matrix combining brightness, contrast, and saturation.
+List<double> buildColorFilterMatrix({
+  required double brightness,
+  required double contrast,
+  required double saturation,
+}) {
+  final b = (brightness - 1.0) * 255.0;
+  final c = contrast;
+  final s = saturation;
+  final invSat = 1.0 - s;
+  final rW = 0.2126 * invSat;
+  final gW = 0.7152 * invSat;
+  final bW = 0.0722 * invSat;
+
+  return <double>[
+    c * (rW + s), c * gW,       c * bW,       0, b,
+    c * rW,       c * (gW + s), c * bW,       0, b,
+    c * rW,       c * gW,       c * (bW + s), 0, b,
+    0,            0,            0,            1, 0,
+  ];
+}
+
+typedef ParsedM3uResult = ({
+  List<IptvItem> live,
+  List<IptvItem> radio,
+  List<IptvCategory> categories,
+});
+
+ParsedM3uResult parseM3uPlaylist(String body) {
+  final lines = const LineSplitter().convert(body);
+  final List<IptvItem> live = [];
+  final List<IptvItem> radio = [];
+  final Map<String, IptvCategory> catMap = {};
+
+  final logoRegex = RegExp(r'''tvg-logo=["']([^"']*)["']''', caseSensitive: false);
+  final groupRegex = RegExp(r'''group-title=["']([^"']*)["']''', caseSensitive: false);
+
+  String currentName = '';
+  String currentLogo = '';
+  String currentGroup = 'Other';
+  int c = 0;
+
+  for (final rawLine in lines) {
+    final line = rawLine.trim();
+    if (line.isEmpty) continue;
+
+    if (line.startsWith('#EXTINF')) {
+      final comma = line.lastIndexOf(',');
+      currentName = comma != -1 ? line.substring(comma + 1).trim() : 'Channel ${c + 1}';
+      if (currentName.isEmpty) currentName = 'Channel ${c + 1}';
+      currentLogo = logoRegex.firstMatch(line)?.group(1)?.trim() ?? '';
+      currentGroup = groupRegex.firstMatch(line)?.group(1)?.trim() ?? 'Other';
+      if (currentGroup.isEmpty) currentGroup = 'Other';
+      catMap.putIfAbsent(currentGroup, () => IptvCategory(id: currentGroup, name: currentGroup));
+    } else if (line.startsWith('http://') || line.startsWith('https://')) {
+      final grpLow = currentGroup.toLowerCase();
+      final nmLow = currentName.toLowerCase();
+      final isRadio = grpLow.contains('radio') ||
+          grpLow.contains('fm') ||
+          grpLow.contains('راديو') ||
+          nmLow.contains('radio') ||
+          nmLow.contains(' fm ');
+      catMap.putIfAbsent(currentGroup, () => IptvCategory(id: currentGroup, name: currentGroup));
+      final item = IptvItem(
+        id: 'm3u_${c++}',
+        name: currentName.isEmpty ? 'Channel $c' : currentName,
+        url: line,
+        logo: currentLogo,
+        category: isRadio ? 'radio' : 'live',
+        categoryId: currentGroup,
+      );
+      if (isRadio) {
+        radio.add(item);
+      } else {
+        live.add(item);
+      }
+      // Reset metadata so entries without #EXTINF do not inherit stale values.
+      currentName = '';
+      currentLogo = '';
+      currentGroup = 'Other';
+    }
+  }
+
+  return (live: live, radio: radio, categories: catMap.values.toList());
+}
+
+List<IptvItem> filterPlayablePlaylist(List<IptvItem> items) {
+  return items.where((e) => e.category != 'series' && e.url.isNotEmpty).toList();
 }
 
 // ======================= عنصر قابل للتركيز بالريموت =======================
@@ -404,6 +653,7 @@ Future<String?> showTvPinPadDialog(
   BuildContext context, {
   required String title,
   String? errorMessage,
+  String cancelLabel = 'Cancel',
 }) async {
   String entered = '';
   String error = errorMessage ?? '';
@@ -515,7 +765,7 @@ Future<String?> showTvPinPadDialog(
                         if (entered.isNotEmpty) {
                           setP(() => entered = entered.substring(0, entered.length - 1));
                         }
-                      }, bg: Colors.redAccent.withOpacity(0.45)),
+                      }, bg: Colors.redAccent.withValues(alpha: 0.45)),
                       const SizedBox(width: 8),
                       keyBtn('0', () => addDigit('0')),
                       const SizedBox(width: 8),
@@ -523,7 +773,7 @@ Future<String?> showTvPinPadDialog(
                         if (entered.length == 4) {
                           Navigator.pop(c, entered);
                         }
-                      }, bg: Colors.green.withOpacity(0.65)),
+                      }, bg: Colors.green.withValues(alpha: 0.65)),
                     ],
                   ),
                 ],
@@ -540,7 +790,7 @@ Future<String?> showTvPinPadDialog(
                   color: isF ? Colors.white24 : Colors.transparent,
                   borderRadius: BorderRadius.circular(10),
                 ),
-                child: const Text('Cancel'),
+                child: Text(cancelLabel),
               ),
             ),
           ],
@@ -596,7 +846,9 @@ class _HomeScreenState extends State<HomeScreen> {
   String password = '';
   String m3uUrl = '';
   String playlistName = '';
-  String expDate = 'Dec 31, 2027';
+  String expDate = '';
+  int activeCons = 0;
+  int maxCons = 2;
   bool isConnected = false;
   bool isLoading = false;
 
@@ -620,6 +872,17 @@ class _HomeScreenState extends State<HomeScreen> {
 
   String t(String key) => kLang[lang]?[key] ?? key;
 
+  void _showMessage(String message, {Color backgroundColor = const Color(0xFF22A7F0)}) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(message, textAlign: TextAlign.center),
+        backgroundColor: backgroundColor,
+        behavior: SnackBarBehavior.floating,
+      ),
+    );
+  }
+
   @override
   void initState() {
     super.initState();
@@ -633,18 +896,6 @@ class _HomeScreenState extends State<HomeScreen> {
   void dispose() {
     _clockTimer.cancel();
     super.dispose();
-  }
-
-  Future<bool> _verifyPin() async {
-    final entered = await showTvPinPadDialog(context, title: t('enter_pin'));
-    if (entered == null) return false;
-    if (entered == pinCode) return true;
-    if (mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(t('wrong_pin')), backgroundColor: Colors.redAccent),
-      );
-    }
-    return false;
   }
 
   String _formatTime(DateTime d) {
@@ -680,7 +931,8 @@ class _HomeScreenState extends State<HomeScreen> {
 
     setState(() {
       lang = prefs.getString('lang') ?? 'ar';
-      wallpaperIndex = prefs.getInt('wallpaperIndex') ?? 0;
+      if (!kLang.containsKey(lang)) lang = 'ar';
+      wallpaperIndex = (prefs.getInt('wallpaperIndex') ?? 0).clamp(0, kWallpapers.length - 1);
       bgDim = prefs.getDouble('bgDim') ?? 0.05;
       brightness = prefs.getDouble('brightness') ?? 1.0;
       contrast = prefs.getDouble('contrast') ?? 1.0;
@@ -724,186 +976,233 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Future<List<IptvCategory>> _fetchCats(String base, String action) async {
     try {
-      final res = await http.get(Uri.parse(
-          '$base/player_api.php?username=$username&password=$password&action=$action'));
+      final uri = buildXtreamApiUri(base, username, password, extraParams: {'action': action});
+      final res = await http.get(uri).timeout(kHttpTimeout);
       if (res.statusCode == 200) {
-        final data = jsonDecode(res.body) as List;
-        return data
-            .map((e) => IptvCategory(
-                  id: e['category_id']?.toString() ?? '0',
-                  name: e['category_name']?.toString() ?? 'Other',
-                ))
-            .toList();
+        final decoded = jsonDecode(res.body);
+        if (decoded is List) {
+          return decoded
+              .whereType<Map>()
+              .map((e) => IptvCategory(
+                    id: e['category_id']?.toString() ?? '0',
+                    name: e['category_name']?.toString() ?? 'Other',
+                  ))
+              .toList();
+        }
       }
     } catch (_) {}
     return [];
   }
 
   Future<void> _connectXtream() async {
+    final base = normalizeServerUrl(serverUrl);
+    if (base.isEmpty || username.trim().isEmpty) {
+      _showMessage(t('server_required'), backgroundColor: Colors.orangeAccent);
+      return;
+    }
+
     setState(() => isLoading = true);
     try {
-      final base = serverUrl.endsWith('/')
-          ? serverUrl.substring(0, serverUrl.length - 1)
-          : serverUrl;
+      final authUri = buildXtreamApiUri(base, username, password);
+      final authRes = await http.get(authUri).timeout(kHttpTimeout);
+      if (authRes.statusCode != 200) {
+        throw Exception('HTTP ${authRes.statusCode}');
+      }
 
-      liveCats = await _fetchCats(base, 'get_live_categories');
-      vodCats = await _fetchCats(base, 'get_vod_categories');
-      seriesCats = await _fetchCats(base, 'get_series_categories');
+      final authData = jsonDecode(authRes.body);
+      final userInfo = authData is Map ? authData['user_info'] : null;
+      if (userInfo is! Map) {
+        throw Exception('Invalid server response');
+      }
 
-      final liveRes = await http.get(Uri.parse(
-          '$base/player_api.php?username=$username&password=$password&action=get_live_streams'));
+      final authFlag = userInfo['auth']?.toString();
+      final statusStr = (userInfo['status'] ?? '').toString().toLowerCase();
+      if (authFlag == '0' ||
+          statusStr == 'disabled' ||
+          statusStr == 'banned' ||
+          statusStr == 'expired') {
+        if (!mounted) return;
+        setState(() {
+          isConnected = false;
+          isLoading = false;
+        });
+        _showMessage(t('invalid_credentials'), backgroundColor: Colors.redAccent);
+        return;
+      }
+
+      final parsedExp = formatExpDate(userInfo['exp_date'], unlimitedLabel: t('unlimited'));
+      final parsedActiveCons = int.tryParse(userInfo['active_cons']?.toString() ?? '') ?? 0;
+      final parsedMaxCons = int.tryParse(userInfo['max_connections']?.toString() ?? '') ?? 1;
+
+      final fetchedLiveCats = await _fetchCats(base, 'get_live_categories');
+      final fetchedVodCats = await _fetchCats(base, 'get_vod_categories');
+      final fetchedSeriesCats = await _fetchCats(base, 'get_series_categories');
+
+      final List<IptvItem> newLive = [];
+      final List<IptvItem> newRadio = [];
+      final liveUri = buildXtreamApiUri(base, username, password, extraParams: {'action': 'get_live_streams'});
+      final liveRes = await http.get(liveUri).timeout(kHttpTimeout);
       if (liveRes.statusCode == 200) {
-        final data = jsonDecode(liveRes.body) as List;
-        final List<IptvItem> l = [];
-        final List<IptvItem> r = [];
-        final catNameMap = {for (var c in liveCats) c.id: c.name.toLowerCase()};
+        final decoded = jsonDecode(liveRes.body);
+        if (decoded is List) {
+          final catNameMap = {for (var c in fetchedLiveCats) c.id: c.name.toLowerCase()};
+          for (final e in decoded) {
+            if (e is! Map) continue;
+            final id = e['stream_id']?.toString() ?? '';
+            if (id.isEmpty) continue;
+            final type = (e['stream_type'] ?? '').toString().toLowerCase();
+            final catId = e['category_id']?.toString() ?? '0';
+            final nameStr = (e['name'] ?? 'Channel').toString();
+            final nameLower = nameStr.toLowerCase();
+            final catName = catNameMap[catId] ?? '';
 
-        for (final e in data) {
-          final id = e['stream_id'].toString();
-          final type = (e['stream_type'] ?? '').toString().toLowerCase();
-          final catId = e['category_id']?.toString() ?? '0';
-          final nameLower = (e['name'] ?? '').toString().toLowerCase();
-          final catName = catNameMap[catId] ?? '';
+            final isRadio = type.contains('radio') ||
+                catName.contains('radio') ||
+                catName.contains('fm') ||
+                catName.contains('راديو') ||
+                nameLower.contains('radio') ||
+                nameLower.contains(' fm ');
 
-          final isRadio = type.contains('radio') ||
-              catName.contains('radio') ||
-              catName.contains('fm') ||
-              catName.contains('راديو') ||
-              nameLower.contains('radio') ||
-              nameLower.contains(' fm ');
-
-          final item = IptvItem(
-            id: 'live_$id',
-            streamId: id,
-            name: e['name'] ?? 'Channel',
-            url: '$base/live/$username/$password/$id.$streamFormat',
-            logo: e['stream_icon'] ?? '',
-            category: isRadio ? 'radio' : 'live',
-            categoryId: catId,
-          );
-          if (isRadio) {
-            r.add(item);
-          } else {
-            l.add(item);
+            final item = IptvItem(
+              id: 'live_$id',
+              streamId: id,
+              name: nameStr,
+              url: '$base/live/${Uri.encodeComponent(username)}/${Uri.encodeComponent(password)}/$id.$streamFormat',
+              logo: (e['stream_icon'] ?? '').toString(),
+              category: isRadio ? 'radio' : 'live',
+              categoryId: catId,
+            );
+            if (isRadio) {
+              newRadio.add(item);
+            } else {
+              newLive.add(item);
+            }
           }
         }
-        liveList = l;
-        radioList = r;
       }
 
-      final vodRes = await http.get(Uri.parse(
-          '$base/player_api.php?username=$username&password=$password&action=get_vod_streams'));
+      List<IptvItem> newFilms = [];
+      final vodUri = buildXtreamApiUri(base, username, password, extraParams: {'action': 'get_vod_streams'});
+      final vodRes = await http.get(vodUri).timeout(kHttpTimeout);
       if (vodRes.statusCode == 200) {
-        final data = jsonDecode(vodRes.body) as List;
-        filmsList = data.map((e) {
-          final id = e['stream_id'].toString();
-          final ext = e['container_extension'] ?? 'mp4';
-          return IptvItem(
-            id: 'film_$id',
-            streamId: id,
-            name: e['name'] ?? 'Film',
-            url: '$base/movie/$username/$password/$id.$ext',
-            logo: e['stream_icon'] ?? '',
-            category: 'film',
-            categoryId: e['category_id']?.toString() ?? '0',
-          );
-        }).toList();
+        final decoded = jsonDecode(vodRes.body);
+        if (decoded is List) {
+          newFilms = decoded.whereType<Map>().map((e) {
+            final id = e['stream_id']?.toString() ?? '';
+            final ext = (e['container_extension'] ?? 'mp4').toString();
+            return IptvItem(
+              id: 'film_$id',
+              streamId: id,
+              name: (e['name'] ?? 'Film').toString(),
+              url: '$base/movie/${Uri.encodeComponent(username)}/${Uri.encodeComponent(password)}/$id.$ext',
+              logo: (e['stream_icon'] ?? '').toString(),
+              category: 'film',
+              categoryId: e['category_id']?.toString() ?? '0',
+            );
+          }).where((e) => e.streamId.isNotEmpty).toList();
+        }
       }
 
-      final serRes = await http.get(Uri.parse(
-          '$base/player_api.php?username=$username&password=$password&action=get_series'));
+      List<IptvItem> newSeries = [];
+      final serUri = buildXtreamApiUri(base, username, password, extraParams: {'action': 'get_series'});
+      final serRes = await http.get(serUri).timeout(kHttpTimeout);
       if (serRes.statusCode == 200) {
-        final data = jsonDecode(serRes.body) as List;
-        seriesList = data.map((e) {
-          final id = e['series_id'].toString();
-          return IptvItem(
-            id: 'series_$id',
-            streamId: id,
-            name: e['name'] ?? 'Series',
-            url: '',
-            logo: e['cover'] ?? '',
-            category: 'series',
-            categoryId: e['category_id']?.toString() ?? '0',
-          );
-        }).toList();
+        final decoded = jsonDecode(serRes.body);
+        if (decoded is List) {
+          newSeries = decoded.whereType<Map>().map((e) {
+            final id = e['series_id']?.toString() ?? '';
+            return IptvItem(
+              id: 'series_$id',
+              streamId: id,
+              name: (e['name'] ?? 'Series').toString(),
+              url: '',
+              logo: (e['cover'] ?? '').toString(),
+              category: 'series',
+              categoryId: e['category_id']?.toString() ?? '0',
+            );
+          }).where((e) => e.streamId.isNotEmpty).toList();
+        }
       }
 
+      if (!mounted) return;
       setState(() {
+        serverUrl = base;
+        liveCats = fetchedLiveCats;
+        vodCats = fetchedVodCats;
+        seriesCats = fetchedSeriesCats;
+        liveList = newLive;
+        radioList = newRadio;
+        filmsList = newFilms;
+        seriesList = newSeries;
+        expDate = parsedExp;
+        activeCons = parsedActiveCons;
+        maxCons = parsedMaxCons > 0 ? parsedMaxCons : 1;
         isConnected = true;
         isLoading = false;
         playlistName = username;
       });
       await _savePrefs();
+      _showMessage(t('connected_ok'), backgroundColor: Colors.green);
     } catch (_) {
+      if (!mounted) return;
       setState(() {
         isConnected = false;
         isLoading = false;
       });
+      _showMessage(t('connection_error'), backgroundColor: Colors.redAccent);
     }
   }
 
   Future<void> _connectM3u() async {
+    final normalizedM3u = normalizeServerUrl(m3uUrl);
+    if (normalizedM3u.isEmpty) {
+      _showMessage(t('server_required'), backgroundColor: Colors.orangeAccent);
+      return;
+    }
+
     setState(() => isLoading = true);
     try {
-      final res = await http.get(Uri.parse(m3uUrl));
+      final res = await http.get(Uri.parse(normalizedM3u)).timeout(kHttpTimeout);
       if (res.statusCode == 200) {
-        final lines = const LineSplitter().convert(res.body);
-        final List<IptvItem> parsed = [];
-        final List<IptvItem> parsedRadio = [];
-        final Map<String, IptvCategory> catMap = {};
-        String currentName = '';
-        String currentLogo = '';
-        String currentGroup = 'Other';
-        int c = 0;
-
-        for (final line in lines) {
-          if (line.startsWith('#EXTINF')) {
-            final comma = line.lastIndexOf(',');
-            currentName = comma != -1 ? line.substring(comma + 1).trim() : 'Channel $c';
-            final logoMatch = RegExp(r'tvg-logo="([^"]*)"').firstMatch(line);
-            currentLogo = logoMatch?.group(1) ?? '';
-            final groupMatch = RegExp(r'group-title="([^"]*)"').firstMatch(line);
-            currentGroup = groupMatch?.group(1)?.trim() ?? 'Other';
-            if (currentGroup.isEmpty) currentGroup = 'Other';
-            catMap[currentGroup] = IptvCategory(id: currentGroup, name: currentGroup);
-          } else if (line.startsWith('http')) {
-            final grpLow = currentGroup.toLowerCase();
-            final nmLow = currentName.toLowerCase();
-            final isRadio = grpLow.contains('radio') ||
-                grpLow.contains('fm') ||
-                grpLow.contains('راديو') ||
-                nmLow.contains('radio') ||
-                nmLow.contains(' fm ');
-            final item = IptvItem(
-              id: 'm3u_${c++}',
-              name: currentName,
-              url: line.trim(),
-              logo: currentLogo,
-              category: isRadio ? 'radio' : 'live',
-              categoryId: currentGroup,
-            );
-            if (isRadio) {
-              parsedRadio.add(item);
-            } else {
-              parsed.add(item);
-            }
-          }
-        }
+        final parsed = parseM3uPlaylist(res.body);
+        if (!mounted) return;
         setState(() {
-          liveList = parsed;
-          radioList = parsedRadio;
-          liveCats = catMap.values.toList();
-          isConnected = true;
+          m3uUrl = normalizedM3u;
+          liveList = parsed.live;
+          radioList = parsed.radio;
+          liveCats = parsed.categories;
+          vodCats = [];
+          seriesCats = [];
+          filmsList = [];
+          seriesList = [];
+          expDate = t('unlimited');
+          activeCons = 0;
+          maxCons = 1;
+          isConnected = parsed.live.isNotEmpty || parsed.radio.isNotEmpty;
           isLoading = false;
           playlistName = 'M3U Playlist';
         });
         await _savePrefs();
+        if (isConnected) {
+          _showMessage(t('connected_ok'), backgroundColor: Colors.green);
+        } else {
+          _showMessage(t('connection_error'), backgroundColor: Colors.redAccent);
+        }
+      } else {
+        if (!mounted) return;
+        setState(() {
+          isConnected = false;
+          isLoading = false;
+        });
+        _showMessage(t('connection_error'), backgroundColor: Colors.redAccent);
       }
     } catch (_) {
+      if (!mounted) return;
       setState(() {
         isConnected = false;
         isLoading = false;
       });
+      _showMessage(t('connection_error'), backgroundColor: Colors.redAccent);
     }
   }
 
@@ -922,32 +1221,36 @@ class _HomeScreenState extends State<HomeScreen> {
 
     Future<void> editFieldDialog(String title, TextEditingController ctrl, {bool isPass = false}) async {
       final tempCtrl = TextEditingController(text: ctrl.text);
-      await showDialog(
-        context: context,
-        builder: (c2) => Directionality(
-          textDirection: lang == 'ar' ? TextDirection.rtl : TextDirection.ltr,
-          child: AlertDialog(
-            backgroundColor: const Color(0xFF141826),
-            title: Text(title),
-            content: TextField(
-              controller: tempCtrl,
-              autofocus: true,
-              obscureText: isPass,
-              decoration: const InputDecoration(border: OutlineInputBorder()),
-            ),
-            actions: [
-              TextButton(onPressed: () => Navigator.pop(c2), child: Text(t('cancel'))),
-              ElevatedButton(
-                onPressed: () {
-                  ctrl.text = tempCtrl.text.trim();
-                  Navigator.pop(c2);
-                },
-                child: const Text('OK'),
+      try {
+        await showDialog(
+          context: context,
+          builder: (c2) => Directionality(
+            textDirection: lang == 'ar' ? TextDirection.rtl : TextDirection.ltr,
+            child: AlertDialog(
+              backgroundColor: const Color(0xFF141826),
+              title: Text(title),
+              content: TextField(
+                controller: tempCtrl,
+                autofocus: true,
+                obscureText: isPass,
+                decoration: const InputDecoration(border: OutlineInputBorder()),
               ),
-            ],
+              actions: [
+                TextButton(onPressed: () => Navigator.pop(c2), child: Text(t('cancel'))),
+                ElevatedButton(
+                  onPressed: () {
+                    ctrl.text = tempCtrl.text.trim();
+                    Navigator.pop(c2);
+                  },
+                  child: const Text('OK'),
+                ),
+              ],
+            ),
           ),
-        ),
-      );
+        );
+      } finally {
+        tempCtrl.dispose();
+      }
     }
 
     Widget fieldRow(String label, TextEditingController ctrl, {bool isPass = false, bool auto = false}) {
@@ -959,13 +1262,15 @@ class _HomeScreenState extends State<HomeScreen> {
             borderRadius: BorderRadius.circular(14),
             onTap: () async {
               await editFieldDialog(label, ctrl, isPass: isPass);
-              setR(() {});
+              if (ctx.mounted) setR(() {});
             },
             builder: (isFocused) => Container(
               width: double.infinity,
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
               decoration: BoxDecoration(
-                color: isFocused ? const Color(0xFF22A7F0).withOpacity(0.28) : Colors.white.withOpacity(0.06),
+                color: isFocused
+                    ? const Color(0xFF22A7F0).withValues(alpha: 0.28)
+                    : Colors.white.withValues(alpha: 0.06),
                 borderRadius: BorderRadius.circular(14),
                 border: Border.all(
                   color: isFocused ? Colors.white : Colors.white24,
@@ -1017,6 +1322,49 @@ class _HomeScreenState extends State<HomeScreen> {
           actions: [
             TvFocusable(
               borderRadius: BorderRadius.circular(12),
+              onTap: () async {
+                final prefs = await SharedPreferences.getInstance();
+                await prefs.remove('serverUrl');
+                await prefs.remove('username');
+                await prefs.remove('password');
+                await prefs.remove('m3uUrl');
+                await prefs.remove('playlistName');
+                if (!mounted) return;
+                setState(() {
+                  serverUrl = '';
+                  username = '';
+                  password = '';
+                  m3uUrl = '';
+                  playlistName = '';
+                  expDate = '';
+                  activeCons = 0;
+                  maxCons = 2;
+                  isConnected = false;
+                  liveCats = [];
+                  vodCats = [];
+                  seriesCats = [];
+                  liveList = [];
+                  filmsList = [];
+                  seriesList = [];
+                  radioList = [];
+                });
+                if (ctx.mounted) Navigator.pop(ctx);
+                _showMessage(t('server_cleared'), backgroundColor: Colors.orangeAccent);
+              },
+              builder: (isF) => Container(
+                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                decoration: BoxDecoration(
+                  color: isF ? Colors.redAccent : Colors.transparent,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Text(
+                  t('disconnect'),
+                  style: TextStyle(color: isF ? Colors.white : Colors.redAccent),
+                ),
+              ),
+            ),
+            TvFocusable(
+              borderRadius: BorderRadius.circular(12),
               onTap: () => Navigator.pop(ctx),
               builder: (isF) => Container(
                 padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
@@ -1030,16 +1378,26 @@ class _HomeScreenState extends State<HomeScreen> {
             TvFocusable(
               borderRadius: BorderRadius.circular(12),
               onTap: () async {
+                final newServer = normalizeServerUrl(urlCtrl.text);
+                final newUser = userCtrl.text.trim();
+                final newPass = passCtrl.text.trim();
+                final newM3u = normalizeServerUrl(m3uCtrl.text);
+
+                if ((newServer.isEmpty || newUser.isEmpty) && newM3u.isEmpty) {
+                  _showMessage(t('server_required'), backgroundColor: Colors.orangeAccent);
+                  return;
+                }
+
                 final prefs = await SharedPreferences.getInstance();
-                serverUrl = urlCtrl.text.trim();
-                username = userCtrl.text.trim();
-                password = passCtrl.text.trim();
-                m3uUrl = m3uCtrl.text.trim();
+                serverUrl = newServer;
+                username = newUser;
+                password = newPass;
+                m3uUrl = newM3u;
                 await prefs.setString('serverUrl', serverUrl);
                 await prefs.setString('username', username);
                 await prefs.setString('password', password);
                 await prefs.setString('m3uUrl', m3uUrl);
-                if (mounted) Navigator.pop(ctx);
+                if (ctx.mounted) Navigator.pop(ctx);
                 if (serverUrl.isNotEmpty && username.isNotEmpty) {
                   _connectXtream();
                 } else if (m3uUrl.isNotEmpty) {
@@ -1059,7 +1417,12 @@ class _HomeScreenState extends State<HomeScreen> {
           ],
         ),
       ),
-    );
+    ).whenComplete(() {
+      urlCtrl.dispose();
+      userCtrl.dispose();
+      passCtrl.dispose();
+      m3uCtrl.dispose();
+    });
   }
 
   void _openWallpapersDialog() {
@@ -1132,6 +1495,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   // ======================= شاشة الإعدادات الجديدة (بنفس نظام المربعات) =======================
   void _openSettingsScreen() {
+    final allItems = [...liveList, ...filmsList, ...seriesList, ...radioList];
     Navigator.push(
       context,
       MaterialPageRoute(
@@ -1146,8 +1510,9 @@ class _HomeScreenState extends State<HomeScreen> {
             contrast: contrast,
             saturation: saturation,
             pinCode: pinCode,
-            lockedCount: lockedIds.length,
-            hiddenCount: hiddenIds.length,
+            allItems: allItems,
+            lockedIds: lockedIds,
+            hiddenIds: hiddenIds,
             t: t,
             onStreamFormatChanged: (fmt) {
               setState(() => streamFormat = fmt);
@@ -1175,6 +1540,14 @@ class _HomeScreenState extends State<HomeScreen> {
               setState(() => pinCode = newPin);
               _savePrefs();
             },
+            onUnlockItem: (id) {
+              setState(() => lockedIds.remove(id));
+              _savePrefs();
+            },
+            onUnhideItem: (id) {
+              setState(() => hiddenIds.remove(id));
+              _savePrefs();
+            },
             onResetAll: () {
               setState(() {
                 lockedIds.clear();
@@ -1182,6 +1555,100 @@ class _HomeScreenState extends State<HomeScreen> {
               });
               _savePrefs();
             },
+          ),
+        ),
+      ),
+    );
+  }
+
+  Future<void> _openSearchResultItem(IptvItem item, List<IptvItem> results) async {
+    if (lockedIds.contains(item.id)) {
+      final entered = await showTvPinPadDialog(
+        context,
+        title: t('enter_pin'),
+        cancelLabel: t('cancel'),
+      );
+      if (entered == null) return;
+      if (entered != pinCode) {
+        _showMessage(t('wrong_pin'), backgroundColor: Colors.redAccent);
+        return;
+      }
+    }
+    if (!mounted) return;
+
+    if (item.category == 'film') {
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (_) => Directionality(
+            textDirection: lang == 'ar' ? TextDirection.rtl : TextDirection.ltr,
+            child: MovieDetailsScreen(
+              item: item,
+              serverUrl: serverUrl,
+              username: username,
+              password: password,
+              brightness: brightness,
+              contrast: contrast,
+              saturation: saturation,
+              isFavorite: favorites.contains(item.id),
+              t: t,
+              onToggleFavorite: () {
+                setState(() => favorites.contains(item.id)
+                    ? favorites.remove(item.id)
+                    : favorites.add(item.id));
+                _savePrefs();
+              },
+            ),
+          ),
+        ),
+      );
+      return;
+    }
+
+    if (item.category == 'series') {
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (_) => Directionality(
+            textDirection: lang == 'ar' ? TextDirection.rtl : TextDirection.ltr,
+            child: SeriesDetailsScreen(
+              item: item,
+              serverUrl: serverUrl,
+              username: username,
+              password: password,
+              brightness: brightness,
+              contrast: contrast,
+              saturation: saturation,
+              isFavorite: favorites.contains(item.id),
+              t: t,
+              onToggleFavorite: () {
+                setState(() => favorites.contains(item.id)
+                    ? favorites.remove(item.id)
+                    : favorites.add(item.id));
+                _savePrefs();
+              },
+            ),
+          ),
+        ),
+      );
+      return;
+    }
+
+    final playable = filterPlayablePlaylist(results);
+    final idx = playable.indexWhere((e) => e.id == item.id);
+    if (idx < 0) return;
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => Directionality(
+          textDirection: lang == 'ar' ? TextDirection.rtl : TextDirection.ltr,
+          child: PlayerScreen(
+            playlist: playable,
+            initialIndex: idx,
+            brightness: brightness,
+            contrast: contrast,
+            saturation: saturation,
+            t: t,
           ),
         ),
       ),
@@ -1212,60 +1679,31 @@ class _HomeScreenState extends State<HomeScreen> {
               content: SizedBox(
                 width: 420,
                 height: 300,
-                child: ListView.builder(
-                  itemCount: results.length,
-                  itemBuilder: (_, i) {
-                    final item = results[i];
-                    return ListTile(
-                      leading: const Icon(Icons.play_circle_fill, color: Color(0xFF22A7F0)),
-                      title: Text(item.name, maxLines: 1, overflow: TextOverflow.ellipsis),
-                      onTap: () {
-                        Navigator.pop(ctx);
-                        if (item.category == 'film') {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (_) => Directionality(
-                                textDirection: lang == 'ar' ? TextDirection.rtl : TextDirection.ltr,
-                                child: MovieDetailsScreen(
-                                  item: item,
-                                  serverUrl: serverUrl,
-                                  username: username,
-                                  password: password,
-                                  brightness: brightness,
-                                  contrast: contrast,
-                                  saturation: saturation,
-                                  isFavorite: favorites.contains(item.id),
-                                  t: t,
-                                  onToggleFavorite: () {
-                                    setState(() => favorites.contains(item.id)
-                                        ? favorites.remove(item.id)
-                                        : favorites.add(item.id));
-                                    _savePrefs();
-                                  },
-                                ),
-                              ),
-                            ),
+                child: results.isEmpty
+                    ? Center(child: Text(t('no_items'), style: const TextStyle(color: Colors.white60)))
+                    : ListView.builder(
+                        itemCount: results.length,
+                        itemBuilder: (_, i) {
+                          final item = results[i];
+                          final icon = switch (item.category) {
+                            'film' => Icons.movie_creation_outlined,
+                            'series' => Icons.video_library_outlined,
+                            'radio' => Icons.radio_rounded,
+                            _ => Icons.live_tv_rounded,
+                          };
+                          return ListTile(
+                            leading: Icon(icon, color: const Color(0xFF22A7F0)),
+                            title: Text(item.name, maxLines: 1, overflow: TextOverflow.ellipsis),
+                            trailing: lockedIds.contains(item.id)
+                                ? const Icon(Icons.lock, color: Colors.redAccent, size: 16)
+                                : null,
+                            onTap: () {
+                              Navigator.pop(ctx);
+                              _openSearchResultItem(item, results);
+                            },
                           );
-                        } else if (item.url.isNotEmpty) {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (_) => PlayerScreen(
-                                playlist: results,
-                                initialIndex: i,
-                                brightness: brightness,
-                                contrast: contrast,
-                                saturation: saturation,
-                                t: t,
-                              ),
-                            ),
-                          );
-                        }
-                      },
-                    );
-                  },
-                ),
+                        },
+                      ),
               ),
             ),
           );
@@ -1297,6 +1735,14 @@ class _HomeScreenState extends State<HomeScreen> {
               wallpaperColors: kWallpapers[wallpaperIndex].colors,
               onToggleFavorite: (id) {
                 setState(() => favorites.contains(id) ? favorites.remove(id) : favorites.add(id));
+                _savePrefs();
+              },
+              onToggleLock: (id) {
+                setState(() => lockedIds.contains(id) ? lockedIds.remove(id) : lockedIds.add(id));
+                _savePrefs();
+              },
+              onHide: (id) {
+                setState(() => hiddenIds.add(id));
                 _savePrefs();
               },
               onOpenSettings: _openSettingsScreen,
@@ -1373,11 +1819,11 @@ class _HomeScreenState extends State<HomeScreen> {
                       end: Alignment.bottomCenter,
                     ),
               border: Border.all(
-                color: isFocused ? Colors.white : Colors.white.withOpacity(0.18),
+                color: isFocused ? Colors.white : Colors.white.withValues(alpha: 0.18),
                 width: isFocused ? 2.5 : 1.0,
               ),
               boxShadow: isFocused
-                  ? [BoxShadow(color: focusColors.first.withOpacity(0.70), blurRadius: 18, spreadRadius: 1)]
+                  ? [BoxShadow(color: focusColors.first.withValues(alpha: 0.70), blurRadius: 18, spreadRadius: 1)]
                   : null,
             ),
             child: Column(
@@ -1387,7 +1833,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   width: 48,
                   height: 48,
                   decoration: BoxDecoration(
-                    color: isFocused ? Colors.white.withOpacity(0.24) : Colors.white.withOpacity(0.12),
+                    color: isFocused ? Colors.white.withValues(alpha: 0.24) : Colors.white.withValues(alpha: 0.12),
                     borderRadius: BorderRadius.circular(14),
                   ),
                   child: Icon(icon, size: 26, color: Colors.white),
@@ -1397,13 +1843,13 @@ class _HomeScreenState extends State<HomeScreen> {
                 const SizedBox(height: 4),
                 Text(
                   subtitle,
-                  style: TextStyle(fontSize: 12, color: isFocused ? Colors.white.withOpacity(0.95) : Colors.white70),
+                  style: TextStyle(fontSize: 12, color: isFocused ? Colors.white.withValues(alpha: 0.95) : Colors.white70),
                 ),
                 const SizedBox(height: 10),
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
                   decoration: BoxDecoration(
-                    color: isFocused ? Colors.white : Colors.black.withOpacity(0.28),
+                    color: isFocused ? Colors.white : Colors.black.withValues(alpha: 0.28),
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: Text(
@@ -1432,10 +1878,10 @@ class _HomeScreenState extends State<HomeScreen> {
         builder: (isFocused) => Container(
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
           decoration: BoxDecoration(
-            color: isFocused ? const Color(0xFF22A7F0) : const Color(0xFF171924).withOpacity(0.85),
+            color: isFocused ? const Color(0xFF22A7F0) : const Color(0xFF171924).withValues(alpha: 0.85),
             borderRadius: BorderRadius.circular(19),
             border: Border.all(
-              color: isFocused ? Colors.white : Colors.white.withOpacity(0.10),
+              color: isFocused ? Colors.white : Colors.white.withValues(alpha: 0.10),
               width: isFocused ? 2.0 : 1.0,
             ),
           ),
@@ -1457,7 +1903,7 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     final favItems = [...liveList, ...filmsList, ...seriesList, ...radioList]
-        .where((e) => favorites.contains(e.id))
+        .where((e) => favorites.contains(e.id) && !hiddenIds.contains(e.id))
         .toList();
     final timeStr = _formatTime(_now);
     final dateStr = _formatDate(_now);
@@ -1492,7 +1938,7 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
             ),
             child: Container(
-              color: Colors.black.withOpacity(bgDim),
+              color: Colors.black.withValues(alpha: bgDim),
               child: SafeArea(
                 child: Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
@@ -1506,9 +1952,9 @@ class _HomeScreenState extends State<HomeScreen> {
                           Container(
                             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
                             decoration: BoxDecoration(
-                              color: Colors.black.withOpacity(0.32),
+                              color: Colors.black.withValues(alpha: 0.32),
                               borderRadius: BorderRadius.circular(18),
-                              border: Border.all(color: Colors.white.withOpacity(0.14)),
+                              border: Border.all(color: Colors.white.withValues(alpha: 0.14)),
                             ),
                             child: Row(
                               mainAxisSize: MainAxisSize.min,
@@ -1530,9 +1976,9 @@ class _HomeScreenState extends State<HomeScreen> {
                           Container(
                             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                             decoration: BoxDecoration(
-                              color: Colors.black.withOpacity(0.32),
+                              color: Colors.black.withValues(alpha: 0.32),
                               borderRadius: BorderRadius.circular(18),
-                              border: Border.all(color: Colors.white.withOpacity(0.12)),
+                              border: Border.all(color: Colors.white.withValues(alpha: 0.12)),
                             ),
                             child: Row(
                               mainAxisSize: MainAxisSize.min,
@@ -1576,10 +2022,10 @@ class _HomeScreenState extends State<HomeScreen> {
                         builder: (isFocused) => Container(
                           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
                           decoration: BoxDecoration(
-                            color: isFocused ? const Color(0xFF22A7F0) : Colors.black.withOpacity(0.30),
+                            color: isFocused ? const Color(0xFF22A7F0) : Colors.black.withValues(alpha: 0.30),
                             borderRadius: BorderRadius.circular(17),
                             border: Border.all(
-                              color: isFocused ? Colors.white : Colors.white.withOpacity(0.14),
+                              color: isFocused ? Colors.white : Colors.white.withValues(alpha: 0.14),
                               width: isFocused ? 2.0 : 1.0,
                             ),
                           ),
@@ -1602,9 +2048,9 @@ class _HomeScreenState extends State<HomeScreen> {
                       Container(
                         padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 7),
                         decoration: BoxDecoration(
-                          color: Colors.black.withOpacity(0.32),
+                          color: Colors.black.withValues(alpha: 0.32),
                           borderRadius: BorderRadius.circular(20),
-                          border: Border.all(color: Colors.white.withOpacity(0.10)),
+                          border: Border.all(color: Colors.white.withValues(alpha: 0.10)),
                         ),
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
@@ -1623,14 +2069,22 @@ class _HomeScreenState extends State<HomeScreen> {
                             ),
                             const Icon(Icons.schedule, size: 13, color: Colors.white70),
                             const SizedBox(width: 5),
-                            Text(expDate, style: const TextStyle(fontSize: 11, color: Colors.white)),
+                            Text(
+                              expDate.isEmpty ? '—' : expDate,
+                              style: const TextStyle(fontSize: 11, color: Colors.white),
+                            ),
                             const Padding(
                               padding: EdgeInsets.symmetric(horizontal: 10),
                               child: Text('|', style: TextStyle(color: Colors.white24)),
                             ),
                             const Icon(Icons.devices, size: 13, color: Colors.white70),
                             const SizedBox(width: 5),
-                            Text('0 ${t('screens_used')}', style: const TextStyle(fontSize: 11, color: Colors.white70)),
+                            Text(
+                              t('screens_fmt')
+                                  .replaceAll('{active}', '$activeCons')
+                                  .replaceAll('{max}', '$maxCons'),
+                              style: const TextStyle(fontSize: 11, color: Colors.white70),
+                            ),
                           ],
                         ),
                       ),
@@ -1692,8 +2146,13 @@ class _HomeScreenState extends State<HomeScreen> {
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             _bottomToolPill(Icons.refresh, t('refresh'), () {
-                              if (serverUrl.isNotEmpty) _connectXtream();
-                              if (m3uUrl.isNotEmpty) _connectM3u();
+                              if (serverUrl.isNotEmpty && username.isNotEmpty) {
+                                _connectXtream();
+                              } else if (m3uUrl.isNotEmpty) {
+                                _connectM3u();
+                              } else {
+                                _showMessage(t('server_required'), backgroundColor: Colors.orangeAccent);
+                              }
                             }),
                             _bottomToolPill(Icons.person_outline, t('servers'), _openAddServerDialog),
                             _bottomToolPill(Icons.search, t('search'), _openSearchDialog),
@@ -1732,6 +2191,8 @@ class LiveTvSplitScreen extends StatefulWidget {
   final double saturation;
   final List<Color> wallpaperColors;
   final Function(String) onToggleFavorite;
+  final Function(String) onToggleLock;
+  final Function(String) onHide;
   final VoidCallback onOpenSettings;
 
   const LiveTvSplitScreen({
@@ -1748,6 +2209,8 @@ class LiveTvSplitScreen extends StatefulWidget {
     required this.saturation,
     required this.wallpaperColors,
     required this.onToggleFavorite,
+    required this.onToggleLock,
+    required this.onHide,
     required this.onOpenSettings,
   });
 
@@ -1763,7 +2226,10 @@ class _LiveTvSplitScreenState extends State<LiveTvSplitScreen> {
   late final Player previewPlayer;
   late final VideoController previewController;
   bool isBuffering = false;
+  String? streamError;
+  final Set<String> _hiddenLocal = {};
   StreamSubscription<bool>? _bufSub;
+  StreamSubscription<String>? _errSub;
 
   @override
   void initState() {
@@ -1778,26 +2244,54 @@ class _LiveTvSplitScreenState extends State<LiveTvSplitScreen> {
     _bufSub = previewPlayer.stream.buffering.listen((b) {
       if (mounted) setState(() => isBuffering = b);
     });
+    _errSub = previewPlayer.stream.error.listen((err) {
+      if (mounted && err.isNotEmpty) {
+        setState(() => streamError = err);
+      }
+    });
     if (widget.items.isNotEmpty) {
-      _previewItem(widget.items.first);
+      _previewItem(widget.items.first, force: true);
     }
   }
 
-  void _previewItem(IptvItem item) {
-    if (activeItem?.id == item.id) return;
-    setState(() => activeItem = item);
+  Future<bool> _verifyPin() async {
+    final entered = await showTvPinPadDialog(
+      context,
+      title: widget.t('enter_pin'),
+      cancelLabel: widget.t('cancel'),
+    );
+    if (entered == null) return false;
+    if (entered == widget.pinCode) return true;
+    if (mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(widget.t('wrong_pin')), backgroundColor: Colors.redAccent),
+      );
+    }
+    return false;
+  }
+
+  void _previewItem(IptvItem item, {bool force = false}) {
+    if (!force && activeItem?.id == item.id) return;
+    setState(() {
+      activeItem = item;
+      streamError = null;
+    });
     if (item.url.isNotEmpty && !widget.lockedIds.contains(item.id)) {
       previewPlayer.open(Media(item.url));
+    } else {
+      previewPlayer.stop();
     }
   }
 
   Future<void> _openFullScreen(List<IptvItem> playlist, int index) async {
+    if (playlist.isEmpty || index < 0 || index >= playlist.length) return;
     final item = playlist[index];
     if (widget.lockedIds.contains(item.id)) {
-      final entered = await showTvPinPadDialog(context, title: widget.t('enter_pin'));
-      if (entered != widget.pinCode) return;
+      final ok = await _verifyPin();
+      if (!ok) return;
     }
-    previewPlayer.pause();
+    // Stop preview to avoid holding two simultaneous IPTV connections.
+    await previewPlayer.stop();
     if (!mounted) return;
     await Navigator.push(
       context,
@@ -1812,14 +2306,20 @@ class _LiveTvSplitScreenState extends State<LiveTvSplitScreen> {
         ),
       ),
     );
-    if (mounted && activeItem != null && activeItem!.url.isNotEmpty) {
-      previewPlayer.play();
+    if (mounted &&
+        activeItem != null &&
+        activeItem!.url.isNotEmpty &&
+        !widget.lockedIds.contains(activeItem!.id) &&
+        !_hiddenLocal.contains(activeItem!.id)) {
+      setState(() => streamError = null);
+      previewPlayer.open(Media(activeItem!.url));
     }
   }
 
   @override
   void dispose() {
     _bufSub?.cancel();
+    _errSub?.cancel();
     previewPlayer.dispose();
     super.dispose();
   }
@@ -1830,7 +2330,7 @@ class _LiveTvSplitScreenState extends State<LiveTvSplitScreen> {
       padding: const EdgeInsets.symmetric(horizontal: 10),
       height: 36,
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.08),
+        color: Colors.white.withValues(alpha: 0.08),
         borderRadius: BorderRadius.circular(10),
         border: Border.all(color: Colors.white12),
       ),
@@ -1850,17 +2350,37 @@ class _LiveTvSplitScreenState extends State<LiveTvSplitScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final visibleItems = widget.items.where((e) => !_hiddenLocal.contains(e.id)).toList();
+
     final filteredCats = widget.categories
         .where((c) => c.name.toLowerCase().contains(catSearch.toLowerCase()))
         .toList();
 
     final baseItems = selectedCatId == 'ALL'
-        ? widget.items
-        : widget.items.where((e) => e.categoryId == selectedCatId).toList();
+        ? visibleItems
+        : visibleItems.where((e) => e.categoryId == selectedCatId).toList();
 
     final filteredItems = chSearch.isEmpty
         ? baseItems
         : baseItems.where((e) => e.name.toLowerCase().contains(chSearch.toLowerCase())).toList();
+
+    void launchActiveFullscreen() {
+      final current = activeItem;
+      if (current == null) return;
+      final idx = filteredItems.indexWhere((e) => e.id == current.id);
+      if (idx >= 0) {
+        _openFullScreen(filteredItems, idx);
+      } else {
+        final fallbackIdx = visibleItems.indexWhere((e) => e.id == current.id);
+        if (fallbackIdx >= 0) {
+          _openFullScreen(visibleItems, fallbackIdx);
+        } else {
+          _openFullScreen([current], 0);
+        }
+      }
+    }
+
+    final isActiveLocked = activeItem != null && widget.lockedIds.contains(activeItem!.id);
 
     return Scaffold(
       body: Container(
@@ -1872,7 +2392,7 @@ class _LiveTvSplitScreenState extends State<LiveTvSplitScreen> {
           ),
         ),
         child: Container(
-          color: Colors.black.withOpacity(0.55),
+          color: Colors.black.withValues(alpha: 0.55),
           child: SafeArea(
             child: Column(
               children: [
@@ -1880,7 +2400,7 @@ class _LiveTvSplitScreenState extends State<LiveTvSplitScreen> {
                 Container(
                   height: 52,
                   padding: const EdgeInsets.symmetric(horizontal: 16),
-                  color: Colors.black.withOpacity(0.35),
+                  color: Colors.black.withValues(alpha: 0.35),
                   child: Row(
                     children: [
                       TvFocusable(
@@ -1921,7 +2441,7 @@ class _LiveTvSplitScreenState extends State<LiveTvSplitScreen> {
                       // 1. عمود الباقات
                       Container(
                         width: 215,
-                        color: Colors.black.withOpacity(0.38),
+                        color: Colors.black.withValues(alpha: 0.38),
                         child: Column(
                           children: [
                             _miniSearchBar(widget.t('search_cat'), (v) => setState(() => catSearch = v)),
@@ -1929,9 +2449,9 @@ class _LiveTvSplitScreenState extends State<LiveTvSplitScreen> {
                               child: ListView(
                                 padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                                 children: [
-                                  _catBtn('ALL', widget.t('all_cat'), widget.items.length, auto: true),
+                                  _catBtn('ALL', widget.t('all_cat'), visibleItems.length, auto: true),
                                   ...filteredCats.map((c) {
-                                    final cnt = widget.items.where((e) => e.categoryId == c.id).length;
+                                    final cnt = visibleItems.where((e) => e.categoryId == c.id).length;
                                     return _catBtn(c.id, c.name, cnt);
                                   }),
                                 ],
@@ -1945,7 +2465,7 @@ class _LiveTvSplitScreenState extends State<LiveTvSplitScreen> {
                       Expanded(
                         flex: 4,
                         child: Container(
-                          color: Colors.black.withOpacity(0.22),
+                          color: Colors.black.withValues(alpha: 0.22),
                           child: Column(
                             children: [
                               _miniSearchBar(widget.t('search_ch'), (v) => setState(() => chSearch = v)),
@@ -1959,6 +2479,7 @@ class _LiveTvSplitScreenState extends State<LiveTvSplitScreen> {
                                           final item = filteredItems[i];
                                           final isSel = activeItem?.id == item.id;
                                           final isFav = widget.favorites.contains(item.id);
+                                          final isLocked = widget.lockedIds.contains(item.id);
                                           return Padding(
                                             padding: const EdgeInsets.symmetric(vertical: 2),
                                             child: TvFocusable(
@@ -1975,7 +2496,7 @@ class _LiveTvSplitScreenState extends State<LiveTvSplitScreen> {
                                                 decoration: BoxDecoration(
                                                   color: isF
                                                       ? const Color(0xFF22A7F0)
-                                                      : (isSel ? const Color(0xFF22A7F0).withOpacity(0.32) : Colors.transparent),
+                                                      : (isSel ? const Color(0xFF22A7F0).withValues(alpha: 0.32) : Colors.transparent),
                                                   borderRadius: BorderRadius.circular(10),
                                                   border: Border.all(
                                                     color: isF ? Colors.white : Colors.transparent,
@@ -2002,6 +2523,11 @@ class _LiveTvSplitScreenState extends State<LiveTvSplitScreen> {
                                                           overflow: TextOverflow.ellipsis,
                                                           style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),
                                                     ),
+                                                    if (isLocked)
+                                                      const Padding(
+                                                        padding: EdgeInsets.symmetric(horizontal: 4),
+                                                        child: Icon(Icons.lock, size: 15, color: Colors.redAccent),
+                                                      ),
                                                     GestureDetector(
                                                       onTap: () {
                                                         widget.onToggleFavorite(item.id);
@@ -2038,12 +2564,7 @@ class _LiveTvSplitScreenState extends State<LiveTvSplitScreen> {
                                 aspectRatio: 16 / 9,
                                 child: TvFocusable(
                                   borderRadius: BorderRadius.circular(14),
-                                  onTap: () {
-                                    if (activeItem != null) {
-                                      final idx = filteredItems.indexWhere((e) => e.id == activeItem!.id);
-                                      _openFullScreen(filteredItems, idx >= 0 ? idx : 0);
-                                    }
-                                  },
+                                  onTap: launchActiveFullscreen,
                                   builder: (isF) => Container(
                                     decoration: BoxDecoration(
                                       color: Colors.black,
@@ -2056,8 +2577,42 @@ class _LiveTvSplitScreenState extends State<LiveTvSplitScreen> {
                                     clipBehavior: Clip.antiAlias,
                                     child: Stack(
                                       children: [
-                                        Video(controller: previewController),
-                                        if (isBuffering)
+                                        Video(controller: previewController, controls: NoVideoControls),
+                                        if (isActiveLocked)
+                                          Container(
+                                            color: Colors.black87,
+                                            alignment: Alignment.center,
+                                            child: const Icon(Icons.lock_rounded, color: Colors.redAccent, size: 48),
+                                          )
+                                        else if (streamError != null)
+                                          Container(
+                                            color: Colors.black87,
+                                            alignment: Alignment.center,
+                                            padding: const EdgeInsets.all(12),
+                                            child: Column(
+                                              mainAxisSize: MainAxisSize.min,
+                                              children: [
+                                                const Icon(Icons.error_outline, color: Colors.redAccent, size: 32),
+                                                const SizedBox(height: 6),
+                                                Text(
+                                                  widget.t('play_error'),
+                                                  textAlign: TextAlign.center,
+                                                  style: const TextStyle(fontSize: 12, color: Colors.white70),
+                                                ),
+                                                const SizedBox(height: 8),
+                                                TextButton.icon(
+                                                  onPressed: () {
+                                                    if (activeItem != null) {
+                                                      _previewItem(activeItem!, force: true);
+                                                    }
+                                                  },
+                                                  icon: const Icon(Icons.refresh, size: 16),
+                                                  label: Text(widget.t('retry')),
+                                                ),
+                                              ],
+                                            ),
+                                          )
+                                        else if (isBuffering)
                                           const Center(child: CircularProgressIndicator(color: Color(0xFF42C2F5))),
                                       ],
                                     ),
@@ -2086,29 +2641,94 @@ class _LiveTvSplitScreenState extends State<LiveTvSplitScreen> {
                                   style: const TextStyle(fontSize: 12, color: Colors.white60)),
                               const Spacer(),
                               if (activeItem != null)
-                                TvFocusable(
-                                  borderRadius: BorderRadius.circular(12),
-                                  onTap: () {
-                                    final idx = filteredItems.indexWhere((e) => e.id == activeItem!.id);
-                                    _openFullScreen(filteredItems, idx >= 0 ? idx : 0);
-                                  },
-                                  builder: (isF) => Container(
-                                    padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-                                    decoration: BoxDecoration(
-                                      color: isF ? const Color(0xFF42C2F5) : const Color(0xFF22A7F0),
+                                Wrap(
+                                  spacing: 10,
+                                  runSpacing: 8,
+                                  children: [
+                                    TvFocusable(
                                       borderRadius: BorderRadius.circular(12),
-                                      border: Border.all(color: isF ? Colors.white : Colors.transparent, width: 2),
+                                      onTap: launchActiveFullscreen,
+                                      builder: (isF) => Container(
+                                        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+                                        decoration: BoxDecoration(
+                                          color: isF ? const Color(0xFF42C2F5) : const Color(0xFF22A7F0),
+                                          borderRadius: BorderRadius.circular(12),
+                                          border: Border.all(color: isF ? Colors.white : Colors.transparent, width: 2),
+                                        ),
+                                        child: Row(
+                                          mainAxisSize: MainAxisSize.min,
+                                          children: [
+                                            const Icon(Icons.fullscreen_rounded, size: 20),
+                                            const SizedBox(width: 6),
+                                            Text(widget.t('fullscreen'),
+                                                style: const TextStyle(fontWeight: FontWeight.bold)),
+                                          ],
+                                        ),
+                                      ),
                                     ),
-                                    child: Row(
-                                      mainAxisSize: MainAxisSize.min,
-                                      children: [
-                                        const Icon(Icons.fullscreen_rounded, size: 20),
-                                        const SizedBox(width: 6),
-                                        Text(widget.t('fullscreen'),
-                                            style: const TextStyle(fontWeight: FontWeight.bold)),
-                                      ],
+                                    TvFocusable(
+                                      borderRadius: BorderRadius.circular(12),
+                                      onTap: () async {
+                                        final current = activeItem;
+                                        if (current == null) return;
+                                        final ok = await _verifyPin();
+                                        if (!ok || !mounted) return;
+                                        widget.onToggleLock(current.id);
+                                        setState(() {});
+                                        _previewItem(current, force: true);
+                                      },
+                                      builder: (isF) => Container(
+                                        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                                        decoration: BoxDecoration(
+                                          color: isF ? Colors.white24 : Colors.white10,
+                                          borderRadius: BorderRadius.circular(12),
+                                          border: Border.all(color: isF ? Colors.white : Colors.transparent, width: 2),
+                                        ),
+                                        child: Row(
+                                          mainAxisSize: MainAxisSize.min,
+                                          children: [
+                                            Icon(
+                                              isActiveLocked ? Icons.lock : Icons.lock_open,
+                                              size: 18,
+                                              color: isActiveLocked ? Colors.redAccent : Colors.white,
+                                            ),
+                                            const SizedBox(width: 6),
+                                            Text(widget.t(isActiveLocked ? 'unlock' : 'lock')),
+                                          ],
+                                        ),
+                                      ),
                                     ),
-                                  ),
+                                    TvFocusable(
+                                      borderRadius: BorderRadius.circular(12),
+                                      onTap: () {
+                                        final current = activeItem;
+                                        if (current == null) return;
+                                        widget.onHide(current.id);
+                                        setState(() {
+                                          _hiddenLocal.add(current.id);
+                                          activeItem = null;
+                                          streamError = null;
+                                        });
+                                        previewPlayer.stop();
+                                      },
+                                      builder: (isF) => Container(
+                                        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                                        decoration: BoxDecoration(
+                                          color: isF ? Colors.white24 : Colors.white10,
+                                          borderRadius: BorderRadius.circular(12),
+                                          border: Border.all(color: isF ? Colors.white : Colors.transparent, width: 2),
+                                        ),
+                                        child: Row(
+                                          mainAxisSize: MainAxisSize.min,
+                                          children: [
+                                            const Icon(Icons.visibility_off, size: 18, color: Colors.white70),
+                                            const SizedBox(width: 6),
+                                            Text(widget.t('hide')),
+                                          ],
+                                        ),
+                                      ),
+                                    ),
+                                  ],
                                 ),
                             ],
                           ),
@@ -2137,7 +2757,7 @@ class _LiveTvSplitScreenState extends State<LiveTvSplitScreen> {
         decoration: BoxDecoration(
           color: isF
               ? const Color(0xFF22A7F0)
-              : (isSel ? const Color(0xFF22A7F0).withOpacity(0.32) : Colors.transparent),
+              : (isSel ? const Color(0xFF22A7F0).withValues(alpha: 0.32) : Colors.transparent),
           borderRadius: BorderRadius.circular(8),
           border: Border.all(color: isF ? Colors.white : Colors.transparent, width: 1.5),
         ),
@@ -2167,14 +2787,17 @@ class SettingsGridScreen extends StatefulWidget {
   final double contrast;
   final double saturation;
   final String pinCode;
-  final int lockedCount;
-  final int hiddenCount;
+  final List<IptvItem> allItems;
+  final Set<String> lockedIds;
+  final Set<String> hiddenIds;
   final String Function(String) t;
   final Function(String) onStreamFormatChanged;
   final Function(bool) onTimeFormatChanged;
   final VoidCallback onCycleLanguage;
   final Function(double, double, double) onDisplayChanged;
   final Function(String) onChangePin;
+  final Function(String) onUnlockItem;
+  final Function(String) onUnhideItem;
   final VoidCallback onResetAll;
 
   const SettingsGridScreen({
@@ -2187,14 +2810,17 @@ class SettingsGridScreen extends StatefulWidget {
     required this.contrast,
     required this.saturation,
     required this.pinCode,
-    required this.lockedCount,
-    required this.hiddenCount,
+    required this.allItems,
+    required this.lockedIds,
+    required this.hiddenIds,
     required this.t,
     required this.onStreamFormatChanged,
     required this.onTimeFormatChanged,
     required this.onCycleLanguage,
     required this.onDisplayChanged,
     required this.onChangePin,
+    required this.onUnlockItem,
+    required this.onUnhideItem,
     required this.onResetAll,
   });
 
@@ -2208,6 +2834,11 @@ class _SettingsGridScreenState extends State<SettingsGridScreen> {
   late double _b;
   late double _c;
   late double _s;
+  late String _pin;
+  late Set<String> _locked;
+  late Set<String> _hidden;
+  bool _testingSpeed = false;
+  String? _lastSpeed;
 
   @override
   void initState() {
@@ -2217,6 +2848,83 @@ class _SettingsGridScreenState extends State<SettingsGridScreen> {
     _b = widget.brightness;
     _c = widget.contrast;
     _s = widget.saturation;
+    _pin = widget.pinCode;
+    _locked = Set<String>.from(widget.lockedIds);
+    _hidden = Set<String>.from(widget.hiddenIds);
+  }
+
+  Future<bool> _verifyPin() async {
+    final entered = await showTvPinPadDialog(
+      context,
+      title: widget.t('enter_pin'),
+      cancelLabel: widget.t('cancel'),
+    );
+    if (entered == null) return false;
+    if (entered == _pin) return true;
+    if (mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(widget.t('wrong_pin')), backgroundColor: Colors.redAccent),
+      );
+    }
+    return false;
+  }
+
+  void _showManageIdsDialog({required bool isLockedList}) {
+    showDialog(
+      context: context,
+      builder: (_) => StatefulBuilder(
+        builder: (ctx, setD) {
+          final targetIds = isLockedList ? _locked : _hidden;
+          final itemsById = {for (final i in widget.allItems) i.id: i};
+          final idsList = targetIds.toList();
+
+          return AlertDialog(
+            backgroundColor: const Color(0xFF1F2336),
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22)),
+            title: Text(widget.t(isLockedList ? 'locked_list' : 'hidden_list')),
+            content: SizedBox(
+              width: 380,
+              height: 280,
+              child: idsList.isEmpty
+                  ? Center(child: Text(widget.t('no_items'), style: const TextStyle(color: Colors.white60)))
+                  : ListView.builder(
+                      itemCount: idsList.length,
+                      itemBuilder: (_, i) {
+                        final id = idsList[i];
+                        final name = itemsById[id]?.name ?? id;
+                        return ListTile(
+                          leading: Icon(
+                            isLockedList ? Icons.lock : Icons.visibility_off,
+                            color: isLockedList ? Colors.redAccent : Colors.white54,
+                          ),
+                          title: Text(name, maxLines: 1, overflow: TextOverflow.ellipsis),
+                          trailing: TextButton(
+                            onPressed: () {
+                              if (isLockedList) {
+                                widget.onUnlockItem(id);
+                                setState(() => _locked.remove(id));
+                              } else {
+                                widget.onUnhideItem(id);
+                                setState(() => _hidden.remove(id));
+                              }
+                              setD(() {});
+                            },
+                            child: Text(widget.t(isLockedList ? 'unlock' : 'restore')),
+                          ),
+                        );
+                      },
+                    ),
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(ctx),
+                child: Text(widget.t('close'), style: const TextStyle(color: Color(0xFF42C2F5))),
+              ),
+            ],
+          );
+        },
+      ),
+    );
   }
 
   void _showStreamFormatDialog() {
@@ -2227,32 +2935,29 @@ class _SettingsGridScreenState extends State<SettingsGridScreen> {
           backgroundColor: const Color(0xFF1F2336),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22)),
           title: Text(widget.t('stream_format')),
-          content: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              RadioListTile<String>(
-                activeColor: const Color(0xFF42C2F5),
-                title: const Text('HLS (.m3u8)'),
-                value: 'm3u8',
-                groupValue: _fmt,
-                onChanged: (v) {
-                  setState(() => _fmt = v!);
-                  setD(() {});
-                  widget.onStreamFormatChanged(_fmt);
-                },
-              ),
-              RadioListTile<String>(
-                activeColor: const Color(0xFF42C2F5),
-                title: const Text('MPEG-TS (.ts)'),
-                value: 'ts',
-                groupValue: _fmt,
-                onChanged: (v) {
-                  setState(() => _fmt = v!);
-                  setD(() {});
-                  widget.onStreamFormatChanged(_fmt);
-                },
-              ),
-            ],
+          content: RadioGroup<String>(
+            groupValue: _fmt,
+            onChanged: (v) {
+              if (v == null) return;
+              setState(() => _fmt = v);
+              setD(() {});
+              widget.onStreamFormatChanged(_fmt);
+            },
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: const [
+                RadioListTile<String>(
+                  activeColor: Color(0xFF42C2F5),
+                  title: Text('HLS (.m3u8)'),
+                  value: 'm3u8',
+                ),
+                RadioListTile<String>(
+                  activeColor: Color(0xFF42C2F5),
+                  title: Text('MPEG-TS (.ts)'),
+                  value: 'ts',
+                ),
+              ],
+            ),
           ),
           actions: [
             TextButton(
@@ -2273,32 +2978,29 @@ class _SettingsGridScreenState extends State<SettingsGridScreen> {
           backgroundColor: const Color(0xFF1F2336),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22)),
           title: Text(widget.t('time_format')),
-          content: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              RadioListTile<bool>(
-                activeColor: const Color(0xFF42C2F5),
-                title: Text(widget.t('format_12')),
-                value: false,
-                groupValue: _is24,
-                onChanged: (v) {
-                  setState(() => _is24 = v!);
-                  setD(() {});
-                  widget.onTimeFormatChanged(_is24);
-                },
-              ),
-              RadioListTile<bool>(
-                activeColor: const Color(0xFF42C2F5),
-                title: Text(widget.t('format_24')),
-                value: true,
-                groupValue: _is24,
-                onChanged: (v) {
-                  setState(() => _is24 = v!);
-                  setD(() {});
-                  widget.onTimeFormatChanged(_is24);
-                },
-              ),
-            ],
+          content: RadioGroup<bool>(
+            groupValue: _is24,
+            onChanged: (v) {
+              if (v == null) return;
+              setState(() => _is24 = v);
+              setD(() {});
+              widget.onTimeFormatChanged(_is24);
+            },
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                RadioListTile<bool>(
+                  activeColor: const Color(0xFF42C2F5),
+                  title: Text(widget.t('format_12')),
+                  value: false,
+                ),
+                RadioListTile<bool>(
+                  activeColor: const Color(0xFF42C2F5),
+                  title: Text(widget.t('format_24')),
+                  value: true,
+                ),
+              ],
+            ),
           ),
           actions: [
             TextButton(
@@ -2331,6 +3033,7 @@ class _SettingsGridScreenState extends State<SettingsGridScreen> {
                   max: 1.5,
                   onChanged: (v) {
                     setD(() => _b = v);
+                    setState(() {});
                     widget.onDisplayChanged(_b, _c, _s);
                   },
                 ),
@@ -2341,6 +3044,7 @@ class _SettingsGridScreenState extends State<SettingsGridScreen> {
                   max: 1.5,
                   onChanged: (v) {
                     setD(() => _c = v);
+                    setState(() {});
                     widget.onDisplayChanged(_b, _c, _s);
                   },
                 ),
@@ -2351,6 +3055,7 @@ class _SettingsGridScreenState extends State<SettingsGridScreen> {
                   max: 2.0,
                   onChanged: (v) {
                     setD(() => _s = v);
+                    setState(() {});
                     widget.onDisplayChanged(_b, _c, _s);
                   },
                 ),
@@ -2365,6 +3070,36 @@ class _SettingsGridScreenState extends State<SettingsGridScreen> {
     );
   }
 
+  Future<void> _runSpeedTest() async {
+    if (_testingSpeed) return;
+    setState(() => _testingSpeed = true);
+    try {
+      final sw = Stopwatch()..start();
+      final res = await http
+          .get(Uri.parse('https://speed.cloudflare.com/__down?bytes=2500000'))
+          .timeout(const Duration(seconds: 15));
+      sw.stop();
+      if (res.statusCode != 200) throw Exception('HTTP ${res.statusCode}');
+      final secs = sw.elapsedMilliseconds / 1000.0;
+      final mbps = ((res.bodyBytes.length * 8) / 1000000.0) / (secs > 0 ? secs : 0.1);
+      final label = '${mbps.toStringAsFixed(1)} Mbps';
+      if (!mounted) return;
+      setState(() {
+        _lastSpeed = label;
+        _testingSpeed = false;
+      });
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(label), backgroundColor: Colors.green),
+      );
+    } catch (_) {
+      if (!mounted) return;
+      setState(() => _testingSpeed = false);
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(widget.t('speed_error')), backgroundColor: Colors.redAccent),
+      );
+    }
+  }
+
   Widget _tile(IconData icon, String title, String subtitle, VoidCallback onTap, {bool auto = false}) {
     return TvFocusable(
       autofocus: auto,
@@ -2376,7 +3111,10 @@ class _SettingsGridScreenState extends State<SettingsGridScreen> {
           gradient: isF
               ? const LinearGradient(colors: [Color(0xFF42C2F5), Color(0xFF1A8FE3)])
               : LinearGradient(
-                  colors: [Colors.white.withOpacity(0.14), Colors.white.withOpacity(0.06)],
+                  colors: [
+                    Colors.white.withValues(alpha: 0.14),
+                    Colors.white.withValues(alpha: 0.06),
+                  ],
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                 ),
@@ -2387,7 +3125,13 @@ class _SettingsGridScreenState extends State<SettingsGridScreen> {
           children: [
             Icon(icon, size: 38, color: Colors.white),
             const SizedBox(height: 12),
-            Text(title, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.white)),
+            Text(
+              title,
+              textAlign: TextAlign.center,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: Colors.white),
+            ),
             const SizedBox(height: 4),
             Text(subtitle, style: const TextStyle(fontSize: 11, color: Colors.white70)),
           ],
@@ -2404,7 +3148,7 @@ class _SettingsGridScreenState extends State<SettingsGridScreen> {
           gradient: LinearGradient(colors: widget.wallpaperColors, begin: Alignment.topLeft, end: Alignment.bottomRight),
         ),
         child: Container(
-          color: Colors.black.withOpacity(0.45),
+          color: Colors.black.withValues(alpha: 0.45),
           child: SafeArea(
             child: Column(
               children: [
@@ -2430,16 +3174,21 @@ class _SettingsGridScreenState extends State<SettingsGridScreen> {
                     childAspectRatio: 1.25,
                     children: [
                       _tile(Icons.family_restroom_rounded, widget.t('parental'), 'PIN', () async {
-                        final entered = await showTvPinPadDialog(context, title: widget.t('enter_pin'));
-                        if (entered == widget.pinCode && mounted) {
-                          final np = await showTvPinPadDialog(context, title: widget.t('new_pin'));
-                          if (np != null && np.length == 4) {
-                            widget.onChangePin(np);
-                            if (mounted) {
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                SnackBar(content: Text(widget.t('pin_changed')), backgroundColor: Colors.green),
-                              );
-                            }
+                        final ok = await _verifyPin();
+                        if (!ok || !context.mounted) return;
+                        final np = await showTvPinPadDialog(
+                          context,
+                          title: widget.t('new_pin'),
+                          cancelLabel: widget.t('cancel'),
+                        );
+                        if (np != null && np.length == 4) {
+                          if (!mounted) return;
+                          setState(() => _pin = np);
+                          widget.onChangePin(np);
+                          if (context.mounted) {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(content: Text(widget.t('pin_changed')), backgroundColor: Colors.green),
+                            );
                           }
                         }
                       }, auto: true),
@@ -2450,26 +3199,32 @@ class _SettingsGridScreenState extends State<SettingsGridScreen> {
                         Navigator.pop(context);
                       }),
                       _tile(Icons.tune_rounded, widget.t('display'), '${(_b * 100).round()}%', _showDisplayDialog),
-                      _tile(Icons.speed_rounded, widget.t('speed_test'), 'Cloudflare', () async {
-                        try {
-                          final sw = Stopwatch()..start();
-                          final res = await http.get(Uri.parse('https://speed.cloudflare.com/__down?bytes=2500000'));
-                          sw.stop();
-                          final secs = sw.elapsedMilliseconds / 1000.0;
-                          final mbps = ((res.bodyBytes.length * 8) / 1000000.0) / (secs > 0 ? secs : 0.1);
-                          if (mounted) {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              SnackBar(content: Text('${mbps.toStringAsFixed(1)} Mbps'), backgroundColor: Colors.green),
-                            );
-                          }
-                        } catch (_) {}
+                      _tile(
+                        Icons.speed_rounded,
+                        widget.t('speed_test'),
+                        _testingSpeed ? widget.t('testing') : (_lastSpeed ?? 'Cloudflare'),
+                        _runSpeedTest,
+                      ),
+                      _tile(Icons.lock_rounded, widget.t('locked_list'), '${_locked.length}', () async {
+                        final ok = await _verifyPin();
+                        if (!ok || !mounted) return;
+                        _showManageIdsDialog(isLockedList: true);
+                      }),
+                      _tile(Icons.visibility_off_rounded, widget.t('hidden_list'), '${_hidden.length}', () {
+                        _showManageIdsDialog(isLockedList: false);
                       }),
                       _tile(Icons.lock_open_rounded, widget.t('reset_all'),
-                          '${widget.lockedCount} / ${widget.hiddenCount}', () async {
-                        final entered = await showTvPinPadDialog(context, title: widget.t('enter_pin'));
-                        if (entered == widget.pinCode) {
-                          widget.onResetAll();
-                        }
+                          '${_locked.length} / ${_hidden.length}', () async {
+                        final ok = await _verifyPin();
+                        if (!ok || !context.mounted) return;
+                        setState(() {
+                          _locked.clear();
+                          _hidden.clear();
+                        });
+                        widget.onResetAll();
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(content: Text(widget.t('reset_done')), backgroundColor: Colors.green),
+                        );
                       }),
                       _tile(Icons.info_outline_rounded, widget.t('about'), 'Speed iptv v2.0', () {
                         showDialog(
@@ -2543,9 +3298,14 @@ class CategoryScreen extends StatefulWidget {
 
 class _CategoryScreenState extends State<CategoryScreen> {
   String selectedCatId = 'ALL';
+  final Set<String> _hiddenLocal = {};
 
   Future<bool> _verifyPin() async {
-    final entered = await showTvPinPadDialog(context, title: widget.t('enter_pin'));
+    final entered = await showTvPinPadDialog(
+      context,
+      title: widget.t('enter_pin'),
+      cancelLabel: widget.t('cancel'),
+    );
     if (entered == null) return false;
     if (entered == widget.pinCode) return true;
     if (mounted) {
@@ -2556,7 +3316,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
     return false;
   }
 
-  Future<void> _openItem(IptvItem item, List<IptvItem> playlist, int index) async {
+  Future<void> _openItem(IptvItem item, List<IptvItem> playlist) async {
     if (widget.lockedIds.contains(item.id)) {
       final ok = await _verifyPin();
       if (!ok) return;
@@ -2587,13 +3347,39 @@ class _CategoryScreenState extends State<CategoryScreen> {
       return;
     }
 
-    if (item.url.isEmpty) return;
+    if (item.category == 'series') {
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (_) => SeriesDetailsScreen(
+            item: item,
+            serverUrl: widget.serverUrl,
+            username: widget.username,
+            password: widget.password,
+            brightness: widget.brightness,
+            contrast: widget.contrast,
+            saturation: widget.saturation,
+            isFavorite: widget.favorites.contains(item.id),
+            t: widget.t,
+            onToggleFavorite: () {
+              widget.onToggleFavorite(item.id);
+              setState(() {});
+            },
+          ),
+        ),
+      );
+      return;
+    }
+
+    final playable = filterPlayablePlaylist(playlist);
+    final idx = playable.indexWhere((e) => e.id == item.id);
+    if (idx < 0) return;
     Navigator.push(
       context,
       MaterialPageRoute(
         builder: (_) => PlayerScreen(
-          playlist: playlist,
-          initialIndex: index,
+          playlist: playable,
+          initialIndex: idx,
           brightness: widget.brightness,
           contrast: widget.contrast,
           saturation: widget.saturation,
@@ -2615,7 +3401,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
         decoration: BoxDecoration(
           color: isF
               ? const Color(0xFF22A7F0)
-              : (isSel ? const Color(0xFF22A7F0).withOpacity(0.28) : Colors.transparent),
+              : (isSel ? const Color(0xFF22A7F0).withValues(alpha: 0.28) : Colors.transparent),
           borderRadius: BorderRadius.circular(10),
           border: Border.all(color: isF ? Colors.white : Colors.transparent, width: isF ? 2.0 : 1.0),
         ),
@@ -2650,7 +3436,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
         builder: (isF) => Container(
           padding: const EdgeInsets.all(6),
           decoration: BoxDecoration(
-            color: isF ? const Color(0xFF22A7F0) : Colors.white.withOpacity(0.08),
+            color: isF ? const Color(0xFF22A7F0) : Colors.white.withValues(alpha: 0.08),
             borderRadius: BorderRadius.circular(10),
             border: Border.all(color: isF ? Colors.white : Colors.transparent, width: isF ? 2.0 : 1.0),
           ),
@@ -2662,9 +3448,10 @@ class _CategoryScreenState extends State<CategoryScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final visibleItems = widget.items.where((e) => !_hiddenLocal.contains(e.id)).toList();
     final filtered = selectedCatId == 'ALL'
-        ? widget.items
-        : widget.items.where((e) => e.categoryId == selectedCatId).toList();
+        ? visibleItems
+        : visibleItems.where((e) => e.categoryId == selectedCatId).toList();
 
     return Scaffold(
       backgroundColor: const Color(0xFF0A0D18),
@@ -2681,10 +3468,10 @@ class _CategoryScreenState extends State<CategoryScreen> {
               child: ListView(
                 padding: const EdgeInsets.symmetric(vertical: 6),
                 children: [
-                  _catRow('ALL', widget.t('all_cat'), widget.items.length, auto: true),
+                  _catRow('ALL', widget.t('all_cat'), visibleItems.length, auto: true),
                   const Divider(height: 8, color: Colors.white12),
                   ...widget.categories.map((c) {
-                    final count = widget.items.where((e) => e.categoryId == c.id).length;
+                    final count = visibleItems.where((e) => e.categoryId == c.id).length;
                     return _catRow(c.id, c.name, count);
                   }),
                 ],
@@ -2709,7 +3496,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
                           final isLocked = widget.lockedIds.contains(item.id);
                           return TvFocusable(
                             borderRadius: BorderRadius.circular(14),
-                            onTap: () => _openItem(item, filtered, i),
+                            onTap: () => _openItem(item, filtered),
                             builder: (isFocused) => Container(
                               decoration: BoxDecoration(
                                 borderRadius: BorderRadius.circular(14),
@@ -2727,10 +3514,20 @@ class _CategoryScreenState extends State<CategoryScreen> {
                                             fit: BoxFit.cover,
                                             errorBuilder: (_, __, ___) => Container(
                                                 color: const Color(0xFF1A1E2E),
-                                                child: const Icon(Icons.movie, size: 38)))
+                                                child: Icon(
+                                                  item.category == 'series'
+                                                      ? Icons.video_library
+                                                      : Icons.movie,
+                                                  size: 38,
+                                                )))
                                         : Container(
                                             color: const Color(0xFF1A1E2E),
-                                            child: const Icon(Icons.movie, size: 38)),
+                                            child: Icon(
+                                              item.category == 'series'
+                                                  ? Icons.video_library
+                                                  : Icons.movie,
+                                              size: 38,
+                                            )),
                                     Positioned(
                                       bottom: 0,
                                       left: 0,
@@ -2769,6 +3566,12 @@ class _CategoryScreenState extends State<CategoryScreen> {
                           final item = filtered[i];
                           final isFav = widget.favorites.contains(item.id);
                           final isLocked = widget.lockedIds.contains(item.id);
+                          final fallbackIcon = switch (item.category) {
+                            'film' => Icons.movie,
+                            'series' => Icons.video_library,
+                            'radio' => Icons.radio,
+                            _ => Icons.tv,
+                          };
                           return Padding(
                             padding: const EdgeInsets.symmetric(vertical: 3),
                             child: Row(
@@ -2777,11 +3580,13 @@ class _CategoryScreenState extends State<CategoryScreen> {
                                   child: TvFocusable(
                                     autofocus: i == 0 && widget.categories.isEmpty,
                                     borderRadius: BorderRadius.circular(12),
-                                    onTap: () => _openItem(item, filtered, i),
+                                    onTap: () => _openItem(item, filtered),
                                     builder: (isF) => Container(
                                       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
                                       decoration: BoxDecoration(
-                                        color: isF ? const Color(0xFF22A7F0) : Colors.white.withOpacity(0.05),
+                                        color: isF
+                                            ? const Color(0xFF22A7F0)
+                                            : Colors.white.withValues(alpha: 0.05),
                                         borderRadius: BorderRadius.circular(12),
                                         border: Border.all(
                                           color: isF ? Colors.white : Colors.transparent,
@@ -2794,8 +3599,8 @@ class _CategoryScreenState extends State<CategoryScreen> {
                                               ? Image.network(item.logo,
                                                   width: 36,
                                                   height: 36,
-                                                  errorBuilder: (_, __, ___) => const Icon(Icons.tv, size: 28))
-                                              : const Icon(Icons.tv, size: 28),
+                                                  errorBuilder: (_, __, ___) => Icon(fallbackIcon, size: 28))
+                                              : Icon(fallbackIcon, size: 28),
                                           const SizedBox(width: 12),
                                           Expanded(
                                             child: Text(
@@ -2839,7 +3644,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
                                   Colors.white54,
                                   () {
                                     widget.onHide(item.id);
-                                    setState(() => widget.items.remove(item));
+                                    setState(() => _hiddenLocal.add(item.id));
                                   },
                                 ),
                               ],
@@ -2904,18 +3709,24 @@ class _MovieDetailsScreenState extends State<MovieDetailsScreen> {
 
   Future<void> _fetchMovieInfo() async {
     if (widget.serverUrl.isEmpty || widget.item.streamId.isEmpty) {
-      setState(() => isLoading = false);
+      if (mounted) setState(() => isLoading = false);
       return;
     }
     try {
-      final base = widget.serverUrl.endsWith('/')
-          ? widget.serverUrl.substring(0, widget.serverUrl.length - 1)
-          : widget.serverUrl;
-      final res = await http.get(Uri.parse(
-          '$base/player_api.php?username=${widget.username}&password=${widget.password}&action=get_vod_info&vod_id=${widget.item.streamId}'));
+      final uri = buildXtreamApiUri(
+        widget.serverUrl,
+        widget.username,
+        widget.password,
+        extraParams: {
+          'action': 'get_vod_info',
+          'vod_id': widget.item.streamId,
+        },
+      );
+      final res = await http.get(uri).timeout(kHttpTimeout);
       if (res.statusCode == 200) {
         final data = jsonDecode(res.body);
-        final info = data['info'] ?? {};
+        final info = data is Map && data['info'] is Map ? data['info'] as Map : const {};
+        if (!mounted) return;
         setState(() {
           plot = (info['plot'] ?? info['description'] ?? '').toString();
           cast = (info['cast'] ?? '').toString();
@@ -2928,7 +3739,7 @@ class _MovieDetailsScreenState extends State<MovieDetailsScreen> {
         return;
       }
     } catch (_) {}
-    setState(() => isLoading = false);
+    if (mounted) setState(() => isLoading = false);
   }
 
   @override
@@ -2944,9 +3755,9 @@ class _MovieDetailsScreenState extends State<MovieDetailsScreen> {
             decoration: BoxDecoration(
               gradient: LinearGradient(
                 colors: [
-                  const Color(0xFF0A0D18).withOpacity(0.95),
-                  const Color(0xFF0A0D18).withOpacity(0.80),
-                  const Color(0xFF0A0D18).withOpacity(0.98),
+                  const Color(0xFF0A0D18).withValues(alpha: 0.95),
+                  const Color(0xFF0A0D18).withValues(alpha: 0.80),
+                  const Color(0xFF0A0D18).withValues(alpha: 0.98),
                 ],
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
@@ -2999,7 +3810,7 @@ class _MovieDetailsScreenState extends State<MovieDetailsScreen> {
                                     children: [
                                       if (rating.isNotEmpty && rating != '0')
                                         Chip(
-                                          backgroundColor: Colors.amber.withOpacity(0.2),
+                                          backgroundColor: Colors.amber.withValues(alpha: 0.2),
                                           label: Text('⭐ $rating', style: const TextStyle(color: Colors.amber)),
                                         ),
                                       if (releaseDate.isNotEmpty) Chip(label: Text(releaseDate)),
@@ -3093,6 +3904,412 @@ class _MovieDetailsScreenState extends State<MovieDetailsScreen> {
   }
 }
 
+// ======================= شاشة تفاصيل وحلقات المسلسل =======================
+class SeriesDetailsScreen extends StatefulWidget {
+  final IptvItem item;
+  final String serverUrl;
+  final String username;
+  final String password;
+  final double brightness;
+  final double contrast;
+  final double saturation;
+  final bool isFavorite;
+  final String Function(String) t;
+  final VoidCallback onToggleFavorite;
+
+  const SeriesDetailsScreen({
+    super.key,
+    required this.item,
+    required this.serverUrl,
+    required this.username,
+    required this.password,
+    required this.brightness,
+    required this.contrast,
+    required this.saturation,
+    required this.isFavorite,
+    required this.t,
+    required this.onToggleFavorite,
+  });
+
+  @override
+  State<SeriesDetailsScreen> createState() => _SeriesDetailsScreenState();
+}
+
+class _SeriesDetailsScreenState extends State<SeriesDetailsScreen> {
+  bool isLoading = true;
+  String plot = '';
+  String cast = '';
+  String genre = '';
+  String releaseDate = '';
+  String rating = '';
+  String selectedSeason = '';
+  Map<String, List<IptvEpisode>> episodesBySeason = {};
+  late bool fav;
+
+  @override
+  void initState() {
+    super.initState();
+    fav = widget.isFavorite;
+    _fetchSeriesInfo();
+  }
+
+  Future<void> _fetchSeriesInfo() async {
+    if (widget.serverUrl.isEmpty || widget.item.streamId.isEmpty) {
+      if (mounted) setState(() => isLoading = false);
+      return;
+    }
+    try {
+      final uri = buildXtreamApiUri(
+        widget.serverUrl,
+        widget.username,
+        widget.password,
+        extraParams: {
+          'action': 'get_series_info',
+          'series_id': widget.item.streamId,
+        },
+      );
+      final res = await http.get(uri).timeout(kHttpTimeout);
+      if (res.statusCode == 200) {
+        final data = jsonDecode(res.body);
+        final info = data is Map && data['info'] is Map ? data['info'] as Map : const {};
+        final rawEpisodes = data is Map ? data['episodes'] : null;
+        final Map<String, List<IptvEpisode>> parsed = {};
+
+        void parseSeasonList(String seasonKey, dynamic list) {
+          if (list is! List) return;
+          final eps = <IptvEpisode>[];
+          for (final e in list) {
+            if (e is! Map) continue;
+            final id = e['id']?.toString() ?? '';
+            if (id.isEmpty) continue;
+            final epInfo = e['info'] is Map ? e['info'] as Map : const {};
+            final numVal = int.tryParse(e['episode_num']?.toString() ?? '') ?? (eps.length + 1);
+            eps.add(
+              IptvEpisode(
+                id: id,
+                title: (e['title'] ?? '${widget.t('episode')} $numVal').toString(),
+                season: seasonKey,
+                episodeNum: numVal,
+                containerExtension: (e['container_extension'] ?? 'mp4').toString(),
+                duration: (epInfo['duration'] ?? '').toString(),
+                plot: (epInfo['plot'] ?? '').toString(),
+                image: (epInfo['movie_image'] ?? widget.item.logo).toString(),
+              ),
+            );
+          }
+          if (eps.isNotEmpty) {
+            parsed[seasonKey] = eps;
+          }
+        }
+
+        if (rawEpisodes is Map) {
+          rawEpisodes.forEach((key, value) => parseSeasonList(key.toString(), value));
+        } else if (rawEpisodes is List) {
+          for (var i = 0; i < rawEpisodes.length; i++) {
+            parseSeasonList('${i + 1}', rawEpisodes[i]);
+          }
+        }
+
+        final sortedKeys = parsed.keys.toList()
+          ..sort((a, b) {
+            final na = int.tryParse(a);
+            final nb = int.tryParse(b);
+            if (na != null && nb != null) return na.compareTo(nb);
+            return a.compareTo(b);
+          });
+        final ordered = {for (final k in sortedKeys) k: parsed[k]!};
+
+        if (!mounted) return;
+        setState(() {
+          plot = (info['plot'] ?? info['description'] ?? '').toString();
+          cast = (info['cast'] ?? '').toString();
+          genre = (info['genre'] ?? '').toString();
+          releaseDate = (info['releaseDate'] ?? info['releasedate'] ?? '').toString();
+          rating = (info['rating'] ?? '').toString();
+          episodesBySeason = ordered;
+          selectedSeason = ordered.isNotEmpty ? ordered.keys.first : '';
+          isLoading = false;
+        });
+        return;
+      }
+    } catch (_) {}
+    if (mounted) setState(() => isLoading = false);
+  }
+
+  void _playEpisode(List<IptvEpisode> seasonEpisodes, int index) {
+    final base = normalizeServerUrl(widget.serverUrl);
+    final user = Uri.encodeComponent(widget.username);
+    final pass = Uri.encodeComponent(widget.password);
+    final playlist = seasonEpisodes
+        .map(
+          (ep) => IptvItem(
+            id: 'ep_${ep.id}',
+            streamId: ep.id,
+            name: ep.title,
+            url: '$base/series/$user/$pass/${ep.id}.${ep.containerExtension}',
+            logo: ep.image.isNotEmpty ? ep.image : widget.item.logo,
+            category: 'film',
+            categoryId: widget.item.categoryId,
+          ),
+        )
+        .toList();
+
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => PlayerScreen(
+          playlist: playlist,
+          initialIndex: index,
+          brightness: widget.brightness,
+          contrast: widget.contrast,
+          saturation: widget.saturation,
+          t: widget.t,
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final seasons = episodesBySeason.keys.toList();
+    final currentEpisodes = episodesBySeason[selectedSeason] ?? const [];
+
+    return Scaffold(
+      backgroundColor: const Color(0xFF0A0D18),
+      body: Stack(
+        fit: StackFit.expand,
+        children: [
+          if (widget.item.logo.isNotEmpty)
+            Image.network(widget.item.logo, fit: BoxFit.cover, errorBuilder: (_, __, ___) => const SizedBox()),
+          Container(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                colors: [
+                  const Color(0xFF0A0D18).withValues(alpha: 0.95),
+                  const Color(0xFF0A0D18).withValues(alpha: 0.84),
+                  const Color(0xFF0A0D18).withValues(alpha: 0.98),
+                ],
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+              ),
+            ),
+          ),
+          SafeArea(
+            child: Padding(
+              padding: const EdgeInsets.all(24),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      IconButton(
+                        icon: const Icon(Icons.arrow_back, color: Colors.white, size: 28),
+                        onPressed: () => Navigator.pop(context),
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          widget.item.name,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: Colors.white),
+                        ),
+                      ),
+                      TvFocusable(
+                        borderRadius: BorderRadius.circular(14),
+                        onTap: () {
+                          widget.onToggleFavorite();
+                          setState(() => fav = !fav);
+                        },
+                        builder: (isF) => Container(
+                          padding: const EdgeInsets.all(10),
+                          decoration: BoxDecoration(
+                            color: isF ? Colors.white24 : Colors.white10,
+                            borderRadius: BorderRadius.circular(14),
+                            border: Border.all(color: isF ? Colors.white : Colors.transparent, width: 2),
+                          ),
+                          child: Icon(fav ? Icons.star : Icons.star_border, color: Colors.amber, size: 24),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 12),
+                  Expanded(
+                    child: isLoading
+                        ? const Center(child: CircularProgressIndicator(color: Color(0xFF42C2F5)))
+                        : Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              SizedBox(
+                                width: 240,
+                                child: SingleChildScrollView(
+                                  child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      ClipRRect(
+                                        borderRadius: BorderRadius.circular(16),
+                                        child: SizedBox(
+                                          width: 170,
+                                          height: 240,
+                                          child: widget.item.logo.isNotEmpty
+                                              ? Image.network(widget.item.logo,
+                                                  fit: BoxFit.cover,
+                                                  errorBuilder: (_, __, ___) => Container(
+                                                      color: const Color(0xFF1A1E2E),
+                                                      child: const Icon(Icons.video_library, size: 48)))
+                                              : Container(
+                                                  color: const Color(0xFF1A1E2E),
+                                                  child: const Icon(Icons.video_library, size: 48)),
+                                        ),
+                                      ),
+                                      const SizedBox(height: 12),
+                                      Wrap(
+                                        spacing: 8,
+                                        runSpacing: 6,
+                                        children: [
+                                          if (rating.isNotEmpty && rating != '0')
+                                            Chip(
+                                              backgroundColor: Colors.amber.withValues(alpha: 0.2),
+                                              label: Text('⭐ $rating', style: const TextStyle(color: Colors.amber)),
+                                            ),
+                                          if (releaseDate.isNotEmpty) Chip(label: Text(releaseDate)),
+                                          if (genre.isNotEmpty) Chip(label: Text(genre)),
+                                        ],
+                                      ),
+                                      if (plot.isNotEmpty) ...[
+                                        const SizedBox(height: 10),
+                                        Text(plot, style: const TextStyle(fontSize: 13, height: 1.5, color: Colors.white70)),
+                                      ],
+                                      if (cast.isNotEmpty) ...[
+                                        const SizedBox(height: 10),
+                                        Text('${widget.t('cast')}: $cast',
+                                            style: const TextStyle(fontSize: 12, color: Colors.white54)),
+                                      ],
+                                    ],
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(width: 24),
+                              Expanded(
+                                child: seasons.isEmpty
+                                    ? Center(
+                                        child: Text(widget.t('no_episodes'),
+                                            style: const TextStyle(color: Colors.white60, fontSize: 15)),
+                                      )
+                                    : Column(
+                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        children: [
+                                          Text(widget.t('seasons'),
+                                              style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold)),
+                                          const SizedBox(height: 8),
+                                          SingleChildScrollView(
+                                            scrollDirection: Axis.horizontal,
+                                            child: Row(
+                                              children: seasons.map((s) {
+                                                final isSel = s == selectedSeason;
+                                                return Padding(
+                                                  padding: const EdgeInsets.only(right: 8, left: 4),
+                                                  child: TvFocusable(
+                                                    autofocus: isSel,
+                                                    borderRadius: BorderRadius.circular(12),
+                                                    onTap: () => setState(() => selectedSeason = s),
+                                                    builder: (isF) => Container(
+                                                      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                                                      decoration: BoxDecoration(
+                                                        color: isF
+                                                            ? const Color(0xFF42C2F5)
+                                                            : (isSel ? const Color(0xFF22A7F0) : Colors.white12),
+                                                        borderRadius: BorderRadius.circular(12),
+                                                        border: Border.all(
+                                                          color: isF ? Colors.white : Colors.transparent,
+                                                          width: 2,
+                                                        ),
+                                                      ),
+                                                      child: Text(
+                                                        '${widget.t('season')} $s',
+                                                        style: const TextStyle(fontWeight: FontWeight.bold),
+                                                      ),
+                                                    ),
+                                                  ),
+                                                );
+                                              }).toList(),
+                                            ),
+                                          ),
+                                          const SizedBox(height: 16),
+                                          Text('${widget.t('episodes')} (${currentEpisodes.length})',
+                                              style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold)),
+                                          const SizedBox(height: 8),
+                                          Expanded(
+                                            child: ListView.builder(
+                                              itemCount: currentEpisodes.length,
+                                              itemBuilder: (_, i) {
+                                                final ep = currentEpisodes[i];
+                                                return Padding(
+                                                  padding: const EdgeInsets.symmetric(vertical: 4),
+                                                  child: TvFocusable(
+                                                    borderRadius: BorderRadius.circular(12),
+                                                    onTap: () => _playEpisode(currentEpisodes, i),
+                                                    builder: (isF) => Container(
+                                                      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                                                      decoration: BoxDecoration(
+                                                        color: isF
+                                                            ? const Color(0xFF22A7F0)
+                                                            : Colors.white.withValues(alpha: 0.06),
+                                                        borderRadius: BorderRadius.circular(12),
+                                                        border: Border.all(
+                                                          color: isF ? Colors.white : Colors.white12,
+                                                          width: isF ? 2 : 1,
+                                                        ),
+                                                      ),
+                                                      child: Row(
+                                                        children: [
+                                                          const Icon(Icons.play_circle_fill,
+                                                              color: Colors.white, size: 28),
+                                                          const SizedBox(width: 12),
+                                                          Expanded(
+                                                            child: Column(
+                                                              crossAxisAlignment: CrossAxisAlignment.start,
+                                                              children: [
+                                                                Text(
+                                                                  ep.title,
+                                                                  maxLines: 1,
+                                                                  overflow: TextOverflow.ellipsis,
+                                                                  style: const TextStyle(
+                                                                      fontSize: 14, fontWeight: FontWeight.bold),
+                                                                ),
+                                                                if (ep.duration.isNotEmpty)
+                                                                  Text(ep.duration,
+                                                                      style: const TextStyle(
+                                                                          fontSize: 11, color: Colors.white70)),
+                                                              ],
+                                                            ),
+                                                          ),
+                                                          Text('${widget.t('episode')} ${ep.episodeNum}',
+                                                              style: const TextStyle(fontSize: 11, color: Colors.white60)),
+                                                        ],
+                                                      ),
+                                                    ),
+                                                  ),
+                                                );
+                                              },
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                              ),
+                            ],
+                          ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 // ======================= مشغل الفيديو بملء الشاشة =======================
 class PlayerScreen extends StatefulWidget {
   final List<IptvItem> playlist;
@@ -3119,17 +4336,35 @@ class PlayerScreen extends StatefulWidget {
 class _PlayerScreenState extends State<PlayerScreen> {
   late final Player player;
   late final VideoController controller;
+  late final List<IptvItem> _playable;
   late int currentIndex;
   bool showOverlay = true;
   bool isBuffering = true;
+  bool isPlaying = true;
+  Duration _position = Duration.zero;
+  Duration _duration = Duration.zero;
+  String? streamError;
   Timer? _hideTimer;
   StreamSubscription<bool>? _bufferSub;
-  final FocusNode _subBtnFocus = FocusNode();
+  StreamSubscription<bool>? _playingSub;
+  StreamSubscription<Duration>? _posSub;
+  StreamSubscription<Duration>? _durSub;
+  StreamSubscription<String>? _errSub;
+  final FocusNode _playBtnFocus = FocusNode();
 
   @override
   void initState() {
     super.initState();
-    currentIndex = widget.initialIndex;
+    _playable = filterPlayablePlaylist(widget.playlist);
+    if (_playable.isEmpty) {
+      currentIndex = 0;
+    } else {
+      final requested = widget.initialIndex.clamp(0, widget.playlist.length - 1);
+      final targetId = widget.playlist[requested].id;
+      final mapped = _playable.indexWhere((e) => e.id == targetId);
+      currentIndex = mapped >= 0 ? mapped : 0;
+    }
+
     player = Player(
       configuration: const PlayerConfiguration(
         bufferSize: 12 * 1024 * 1024,
@@ -3144,40 +4379,80 @@ class _PlayerScreenState extends State<PlayerScreen> {
     _bufferSub = player.stream.buffering.listen((b) {
       if (mounted) setState(() => isBuffering = b);
     });
+    _playingSub = player.stream.playing.listen((p) {
+      if (mounted) setState(() => isPlaying = p);
+    });
+    _posSub = player.stream.position.listen((p) {
+      if (mounted) setState(() => _position = p);
+    });
+    _durSub = player.stream.duration.listen((d) {
+      if (mounted) setState(() => _duration = d);
+    });
+    _errSub = player.stream.error.listen((err) {
+      if (mounted && err.isNotEmpty) {
+        setState(() {
+          streamError = err;
+          isBuffering = false;
+        });
+      }
+    });
     _playCurrent();
   }
 
   void _playCurrent() {
-    final item = widget.playlist[currentIndex];
-    if (item.url.isNotEmpty) {
-      player.open(Media(item.url));
-    }
-    _showOverlayTemp();
+    if (_playable.isEmpty) return;
+    final item = _playable[currentIndex];
+    setState(() {
+      streamError = null;
+      isBuffering = true;
+      _position = Duration.zero;
+      _duration = Duration.zero;
+    });
+    player.open(Media(item.url));
+    _showOverlayTemp(focusDefault: true);
   }
 
   void _nextChannel() {
-    if (widget.playlist.length <= 1) return;
-    setState(() => currentIndex = (currentIndex + 1) % widget.playlist.length);
+    if (_playable.length <= 1) return;
+    setState(() => currentIndex = (currentIndex + 1) % _playable.length);
     _playCurrent();
   }
 
   void _prevChannel() {
-    if (widget.playlist.length <= 1) return;
-    setState(() => currentIndex = (currentIndex - 1 + widget.playlist.length) % widget.playlist.length);
+    if (_playable.length <= 1) return;
+    setState(() => currentIndex = (currentIndex - 1 + _playable.length) % _playable.length);
     _playCurrent();
   }
 
-  void _showOverlayTemp() {
+  void _seekRelative(Duration offset) {
+    if (_duration <= Duration.zero) return;
+    var next = _position + offset;
+    if (next < Duration.zero) next = Duration.zero;
+    if (next > _duration) next = _duration;
+    player.seek(next);
+    _resetHideTimer();
+  }
+
+  void _resetHideTimer() {
     _hideTimer?.cancel();
-    setState(() => showOverlay = true);
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted && showOverlay) {
-        _subBtnFocus.requestFocus();
-      }
-    });
     _hideTimer = Timer(const Duration(seconds: 7), () {
       if (mounted) setState(() => showOverlay = false);
     });
+  }
+
+  void _showOverlayTemp({bool focusDefault = false}) {
+    final wasHidden = !showOverlay;
+    if (wasHidden || focusDefault) {
+      setState(() => showOverlay = true);
+    }
+    if (wasHidden || focusDefault) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted && showOverlay) {
+          _playBtnFocus.requestFocus();
+        }
+      });
+    }
+    _resetHideTimer();
   }
 
   void _showSubtitleDialog() {
@@ -3255,8 +4530,13 @@ class _PlayerScreenState extends State<PlayerScreen> {
             ],
           ),
         ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx), child: Text(widget.t('close'))),
+        ],
       ),
-    ).then((_) => _showOverlayTemp());
+    ).then((_) {
+      if (mounted) _showOverlayTemp();
+    });
   }
 
   void _showAudioDialog() {
@@ -3307,8 +4587,13 @@ class _PlayerScreenState extends State<PlayerScreen> {
                   }).toList(),
                 ),
         ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx), child: Text(widget.t('close'))),
+        ],
       ),
-    ).then((_) => _showOverlayTemp());
+    ).then((_) {
+      if (mounted) _showOverlayTemp();
+    });
   }
 
   Widget _playerBtn(IconData icon, VoidCallback onTap,
@@ -3319,12 +4604,14 @@ class _PlayerScreenState extends State<PlayerScreen> {
         focusNode: focusNode,
         autofocus: auto,
         onKeyEvent: (node, event) {
-          if (event is KeyDownEvent &&
-              (event.logicalKey == LogicalKeyboardKey.select ||
-                  event.logicalKey == LogicalKeyboardKey.enter ||
-                  event.logicalKey == LogicalKeyboardKey.gameButtonA)) {
-            onTap();
-            return KeyEventResult.handled;
+          if (event is KeyDownEvent) {
+            _resetHideTimer();
+            if (event.logicalKey == LogicalKeyboardKey.select ||
+                event.logicalKey == LogicalKeyboardKey.enter ||
+                event.logicalKey == LogicalKeyboardKey.gameButtonA) {
+              onTap();
+              return KeyEventResult.handled;
+            }
           }
           return KeyEventResult.ignored;
         },
@@ -3339,11 +4626,11 @@ class _PlayerScreenState extends State<PlayerScreen> {
                 child: Container(
                   padding: const EdgeInsets.all(10),
                   decoration: BoxDecoration(
-                    color: isF ? const Color(0xFF22A7F0) : Colors.white.withOpacity(0.14),
+                    color: isF ? const Color(0xFF22A7F0) : Colors.white.withValues(alpha: 0.14),
                     borderRadius: BorderRadius.circular(12),
                     border: Border.all(color: isF ? Colors.white : Colors.transparent, width: 2.2),
                   ),
-                  child: Icon(icon, color: isF ? Colors.white : color, size: 24),
+                  child: Icon(icon, color: isF ? Colors.white : color, size: 22),
                 ),
               ),
             );
@@ -3357,35 +4644,68 @@ class _PlayerScreenState extends State<PlayerScreen> {
   void dispose() {
     _hideTimer?.cancel();
     _bufferSub?.cancel();
-    _subBtnFocus.dispose();
+    _playingSub?.cancel();
+    _posSub?.cancel();
+    _durSub?.cancel();
+    _errSub?.cancel();
+    _playBtnFocus.dispose();
     player.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    final item = widget.playlist[currentIndex];
-    final b = (widget.brightness - 1.0) * 255.0;
-    final c = widget.contrast;
+    if (_playable.isEmpty) {
+      return Scaffold(
+        backgroundColor: Colors.black,
+        body: Center(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(widget.t('play_error'), style: const TextStyle(color: Colors.white70)),
+              const SizedBox(height: 12),
+              ElevatedButton(
+                onPressed: () => Navigator.pop(context),
+                child: Text(widget.t('close')),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
+
+    final item = _playable[currentIndex];
+    final isVod = _duration > Duration.zero;
+    final maxMs = isVod ? _duration.inMilliseconds.toDouble() : 1.0;
+    final posMs = isVod ? _position.inMilliseconds.toDouble().clamp(0.0, maxMs) : 0.0;
 
     return Focus(
       autofocus: true,
       onKeyEvent: (node, event) {
         if (event is KeyDownEvent) {
-          if (event.logicalKey == LogicalKeyboardKey.arrowUp ||
-              event.logicalKey == LogicalKeyboardKey.channelUp) {
+          if (showOverlay) {
+            _resetHideTimer();
+          }
+          if (event.logicalKey == LogicalKeyboardKey.channelUp ||
+              (!isVod && event.logicalKey == LogicalKeyboardKey.arrowUp)) {
             _nextChannel();
             return KeyEventResult.handled;
-          } else if (event.logicalKey == LogicalKeyboardKey.arrowDown ||
-              event.logicalKey == LogicalKeyboardKey.channelDown) {
+          } else if (event.logicalKey == LogicalKeyboardKey.channelDown ||
+              (!isVod && event.logicalKey == LogicalKeyboardKey.arrowDown)) {
             _prevChannel();
+            return KeyEventResult.handled;
+          } else if (event.logicalKey == LogicalKeyboardKey.mediaPlayPause) {
+            player.playOrPause();
+            _showOverlayTemp();
             return KeyEventResult.handled;
           } else if (!showOverlay &&
               (event.logicalKey == LogicalKeyboardKey.select ||
                   event.logicalKey == LogicalKeyboardKey.enter ||
                   event.logicalKey == LogicalKeyboardKey.arrowLeft ||
-                  event.logicalKey == LogicalKeyboardKey.arrowRight)) {
-            _showOverlayTemp();
+                  event.logicalKey == LogicalKeyboardKey.arrowRight ||
+                  event.logicalKey == LogicalKeyboardKey.arrowUp ||
+                  event.logicalKey == LogicalKeyboardKey.arrowDown)) {
+            _showOverlayTemp(focusDefault: true);
             return KeyEventResult.handled;
           }
         }
@@ -3394,21 +4714,57 @@ class _PlayerScreenState extends State<PlayerScreen> {
       child: Scaffold(
         backgroundColor: Colors.black,
         body: GestureDetector(
-          onTap: _showOverlayTemp,
+          onTap: () => _showOverlayTemp(focusDefault: !showOverlay),
           child: Stack(
             children: [
               Center(
                 child: ColorFiltered(
-                  colorFilter: ColorFilter.matrix([
-                    c, 0, 0, 0, b,
-                    0, c, 0, 0, b,
-                    0, 0, c, 0, b,
-                    0, 0, 0, 1, 0,
-                  ]),
-                  child: Video(controller: controller),
+                  colorFilter: ColorFilter.matrix(
+                    buildColorFilterMatrix(
+                      brightness: widget.brightness,
+                      contrast: widget.contrast,
+                      saturation: widget.saturation,
+                    ),
+                  ),
+                  child: Video(controller: controller, controls: NoVideoControls),
                 ),
               ),
-              if (isBuffering)
+              if (streamError != null)
+                Center(
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 18),
+                    decoration: BoxDecoration(
+                      color: Colors.black87,
+                      borderRadius: BorderRadius.circular(18),
+                      border: Border.all(color: Colors.redAccent),
+                    ),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Icon(Icons.error_outline, color: Colors.redAccent, size: 42),
+                        const SizedBox(height: 10),
+                        Text(widget.t('play_error'), style: const TextStyle(color: Colors.white, fontSize: 15)),
+                        const SizedBox(height: 14),
+                        Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            ElevatedButton.icon(
+                              onPressed: _playCurrent,
+                              icon: const Icon(Icons.refresh),
+                              label: Text(widget.t('retry')),
+                            ),
+                            const SizedBox(width: 10),
+                            OutlinedButton(
+                              onPressed: () => Navigator.pop(context),
+                              child: Text(widget.t('close')),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                )
+              else if (isBuffering)
                 const Center(
                   child: CircularProgressIndicator(color: Color(0xFF42C2F5)),
                 ),
@@ -3420,37 +4776,78 @@ class _PlayerScreenState extends State<PlayerScreen> {
                   child: Container(
                     padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
                     decoration: BoxDecoration(
-                      color: Colors.black.withOpacity(0.84),
+                      color: Colors.black.withValues(alpha: 0.84),
                       borderRadius: BorderRadius.circular(18),
                       border: Border.all(color: Colors.white24),
                     ),
-                    child: Row(
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
                       children: [
-                        if (widget.playlist.length > 1)
-                          _playerBtn(Icons.skip_previous, _prevChannel),
-                        const SizedBox(width: 8),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            mainAxisSize: MainAxisSize.min,
+                        if (isVod) ...[
+                          Row(
                             children: [
-                              Text(
-                                item.name,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.white),
+                              Text(formatDuration(_position),
+                                  style: const TextStyle(fontSize: 11, color: Colors.white70)),
+                              Expanded(
+                                child: Slider(
+                                  value: posMs,
+                                  min: 0.0,
+                                  max: maxMs,
+                                  activeColor: const Color(0xFF42C2F5),
+                                  onChanged: (v) {
+                                    player.seek(Duration(milliseconds: v.round()));
+                                    _resetHideTimer();
+                                  },
+                                ),
                               ),
-                              if (widget.playlist.length > 1)
-                                Text('${currentIndex + 1} / ${widget.playlist.length}',
-                                    style: const TextStyle(fontSize: 12, color: Colors.white60)),
+                              Text(formatDuration(_duration),
+                                  style: const TextStyle(fontSize: 11, color: Colors.white70)),
                             ],
                           ),
+                          const SizedBox(height: 4),
+                        ],
+                        Row(
+                          children: [
+                            if (_playable.length > 1)
+                              _playerBtn(Icons.skip_previous, _prevChannel),
+                            if (isVod)
+                              _playerBtn(Icons.replay_10, () => _seekRelative(const Duration(seconds: -10))),
+                            _playerBtn(
+                              isPlaying ? Icons.pause_rounded : Icons.play_arrow_rounded,
+                              () {
+                                player.playOrPause();
+                                _resetHideTimer();
+                              },
+                              focusNode: _playBtnFocus,
+                              auto: true,
+                            ),
+                            if (isVod)
+                              _playerBtn(Icons.forward_10, () => _seekRelative(const Duration(seconds: 10))),
+                            const SizedBox(width: 8),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Text(
+                                    item.name,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: const TextStyle(fontSize: 17, fontWeight: FontWeight.bold, color: Colors.white),
+                                  ),
+                                  if (_playable.length > 1)
+                                    Text('${currentIndex + 1} / ${_playable.length}',
+                                        style: const TextStyle(fontSize: 12, color: Colors.white60)),
+                                ],
+                              ),
+                            ),
+                            _playerBtn(Icons.subtitles, _showSubtitleDialog),
+                            _playerBtn(Icons.audiotrack, _showAudioDialog),
+                            if (_playable.length > 1)
+                              _playerBtn(Icons.skip_next, _nextChannel),
+                            _playerBtn(Icons.close, () => Navigator.pop(context), color: Colors.redAccent),
+                          ],
                         ),
-                        _playerBtn(Icons.subtitles, _showSubtitleDialog, focusNode: _subBtnFocus, auto: true),
-                        _playerBtn(Icons.audiotrack, _showAudioDialog),
-                        if (widget.playlist.length > 1)
-                          _playerBtn(Icons.skip_next, _nextChannel),
-                        _playerBtn(Icons.close, () => Navigator.pop(context), color: Colors.redAccent),
                       ],
                     ),
                   ),

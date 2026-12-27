@@ -1,0 +1,21 @@
+# Flutter/Dart build and tool artifacts
+.dart_tool/
+.packages
+.flutter-plugins
+.flutter-plugins-dependencies
+build/
+pubspec.lock
+
+# Generated platform files (created in CI)
+android/
+ios/
+linux/
+macos/
+web/
+windows/
+
+# IDE & OS files
+.idea/
+.vscode/
+*.iml
+.DS_Store

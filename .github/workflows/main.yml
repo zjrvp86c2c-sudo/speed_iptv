@@ -14,7 +14,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Set up Java
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: 'zulu'
           java-version: '17'
@@ -24,18 +24,64 @@ jobs:
         with:
           channel: 'stable'
 
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Analyze & Test
+        run: |
+          flutter analyze --no-fatal-infos
+          flutter test
+
       - name: Generate Android project files
         run: flutter create . --platforms=android --org=com.speediptv
 
       - name: Configure AndroidManifest for IPTV & Android TV
         run: |
-          MANIFEST="android/app/src/main/AndroidManifest.xml"
-          sed -i 's/<application/<uses-permission android:name="android.permission.INTERNET" \/>\n    <uses-feature android:name="android.hardware.touchscreen" android:required="false" \/>\n    <uses-feature android:name="android.software.leanback" android:required="false" \/>\n    <application android:usesCleartextTraffic="true"/g' "$MANIFEST"
-          sed -i 's/android:label="[^"]*"/android:label="Speed iptv"/g' "$MANIFEST"
-          sed -i 's|<category android:name="android.intent.category.LAUNCHER"/>|<category android:name="android.intent.category.LAUNCHER"/>\n                <category android:name="android.intent.category.LEANBACK_LAUNCHER"/>|g' "$MANIFEST"
+          python3 - <<'PY'
+          import re
+          path = "android/app/src/main/AndroidManifest.xml"
+          with open(path, "r", encoding="utf-8") as f:
+              text = f.read()
 
-      - name: Install dependencies
-        run: flutter pub get
+          perms = [
+              '<uses-permission android:name="android.permission.INTERNET" />',
+              '<uses-feature android:name="android.hardware.touchscreen" android:required="false" />',
+              '<uses-feature android:name="android.software.leanback" android:required="false" />',
+          ]
+          missing = [p for p in perms if p not in text]
+          if missing:
+              text = text.replace(
+                  "<application",
+                  "\n    ".join(missing) + "\n    <application",
+                  1,
+              )
+
+          if 'android:usesCleartextTraffic="true"' not in text:
+              text = text.replace(
+                  "<application",
+                  '<application android:usesCleartextTraffic="true"',
+                  1,
+              )
+
+          text = re.sub(
+              r'(<application\b[^>]*android:label=")[^"]*(")',
+              r'\1Speed iptv\2',
+              text,
+              count=1,
+          )
+
+          leanback = '<category android:name="android.intent.category.LEANBACK_LAUNCHER"/>'
+          launcher = '<category android:name="android.intent.category.LAUNCHER"/>'
+          if leanback not in text and launcher in text:
+              text = text.replace(
+                  launcher,
+                  launcher + "\n                " + leanback,
+                  1,
+              )
+
+          with open(path, "w", encoding="utf-8") as f:
+              f.write(text)
+          PY
 
       - name: Build APK
         run: flutter build apk --release
